@@ -1,5 +1,5 @@
 import { useReducedMotion } from 'framer-motion'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { pegaFlow as caseStudy, type ChatLine } from '../content'
 import { usePrinting } from '../hooks/usePrinting'
 
@@ -10,7 +10,8 @@ import { usePrinting } from '../hooks/usePrinting'
  *   B+1          the before path collapses
  *   B+2..B+1+A   chat lines type out one at a time
  *   DONE         final state
- * Autoplays once when scrolled into view. Reduced motion shows the final state.
+ * Starts at the final state so the panel is never empty, and only animates when
+ * Replay is pressed. Reduced motion hides Replay and never animates.
  */
 const STEP_MS = 480
 const COLLAPSE_MS = 800
@@ -28,45 +29,20 @@ export function FlowDiagram() {
   const COLLAPSE = B + 1
   const DONE = B + 2 + A
 
-  const [phase, setPhase] = useState(reduce ? DONE : 0)
+  const [phase, setPhase] = useState(DONE)
   const [running, setRunning] = useState(false)
   /** Characters shown of the chat line that is typing. */
   const [typed, setTyped] = useState(0)
-  const playedRef = useRef(false)
-  const rootRef = useRef<HTMLElement>(null)
-
-  const run = useCallback(() => {
-    if (reduce) {
-      setPhase(DONE)
-      return
-    }
+  const replay = useCallback(() => {
     setPhase(0)
     setTyped(0)
     setRunning(true)
-  }, [reduce, DONE])
+  }, [])
 
   const skip = useCallback(() => {
     setRunning(false)
     setPhase(DONE)
   }, [DONE])
-
-  // Autoplay once when half the figure is on screen.
-  useEffect(() => {
-    const el = rootRef.current
-    if (!el || playedRef.current) return
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting) && !playedRef.current) {
-          playedRef.current = true
-          io.disconnect()
-          run()
-        }
-      },
-      { threshold: 0.5 },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [run])
 
   // Advance on a timer while running: one character at a time inside a chat line, else one phase.
   useEffect(() => {
@@ -97,10 +73,9 @@ export function FlowDiagram() {
 
   const shown = printing ? DONE : phase
   const collapsed = shown >= COLLAPSE
-  const status = running ? 'Running' : shown >= DONE ? 'Done' : 'Ready'
 
   return (
-    <figure ref={rootRef} className="print-hidden rounded-xl border border-line bg-surface/60 p-4 sm:p-6">
+    <figure className="print-hidden rounded-xl border border-line bg-surface/60 p-4 sm:p-6">
       <figcaption className="sr-only">
         Before: {caseStudy.before.steps.join(', ')}, taking {caseStudy.before.time}. After: a guided chat,{' '}
         {caseStudy.after.time}. {caseStudy.after.tag}: {chat.map((l) => l.text).join(' ')}
@@ -121,7 +96,7 @@ export function FlowDiagram() {
           className={`h-px flex-1 transition-colors duration-500 ${collapsed ? 'bg-accent/60' : 'bg-line'}`}
         />
         <span
-          className={`font-mono text-[11px] uppercase tracking-[0.18em] transition-colors duration-500 ${
+          className={`font-mono text-xs uppercase tracking-[0.18em] transition-colors duration-500 ${
             collapsed ? 'text-accent-ink' : 'text-muted/60'
           }`}
         >
@@ -139,30 +114,25 @@ export function FlowDiagram() {
         noteShown={shown >= DONE}
       />
 
-      <div className="print-hidden mt-5 flex items-center justify-between gap-3 border-t border-line pt-4">
-        <span className="font-mono text-[11px] text-muted" aria-live="polite">
-          {status}
-        </span>
-        <div className="flex gap-2">
+      {!reduce && (
+        <div className="print-hidden mt-5 flex items-center justify-between gap-3 border-t border-line pt-4">
+          <span className="font-mono text-xs text-muted" aria-live="polite">
+            {running ? 'Running' : 'Done'}
+          </span>
           {running ? (
             <button type="button" onClick={skip} className={btn}>
               Skip
             </button>
           ) : (
-            <button
-              type="button"
-              onClick={run}
-              className={btn}
-              aria-label={shown >= DONE ? 'Replay animation' : 'Run animation'}
-            >
+            <button type="button" onClick={replay} className={btn} aria-label="Replay animation">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M7 4v16l13-8z" />
               </svg>
-              {shown >= DONE ? 'Replay' : 'Run'}
+              Replay
             </button>
           )}
         </div>
-      </div>
+      )}
     </figure>
   )
 }
@@ -225,9 +195,7 @@ function Row({ label, steps, note, tone, lit, noteShown, collapsed }: RowProps) 
                   on ? 'translate-y-0' : 'translate-y-1'
                 }`}
               >
-                <span
-                  className={`mr-2 font-mono text-[11px] ${on && accent ? 'text-accent-ink' : 'text-muted'}`}
-                >
+                <span className={`mr-2 font-mono text-xs ${on && accent ? 'text-accent-ink' : 'text-muted'}`}>
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 {step}
@@ -265,7 +233,7 @@ function ChatDemo({ lines, active, typed, noteShown }: ChatProps) {
           <span className="font-mono text-xs uppercase tracking-[0.18em] text-accent-ink">
             {caseStudy.after.label}
           </span>
-          <span className="rounded-full border border-line px-2 py-px font-mono text-[10px] text-muted">
+          <span className="rounded-full border border-line px-2 py-px font-mono text-xs text-muted">
             {caseStudy.after.tag}
           </span>
         </span>
@@ -282,7 +250,7 @@ function ChatDemo({ lines, active, typed, noteShown }: ChatProps) {
           <span className="h-2 w-2 rounded-full bg-accent/80" />
           <span className="h-2 w-2 rounded-full bg-accent-2/70" />
           <span className="h-2 w-2 rounded-full bg-muted/50" />
-          <span className="ml-1.5 font-mono text-[11px] text-muted">guided sizing chat</span>
+          <span className="ml-1.5 font-mono text-xs text-muted">guided sizing chat</span>
         </div>
         <ol className="flex flex-col gap-2.5 p-3 sm:p-4">
           {lines.map((line, i) => {

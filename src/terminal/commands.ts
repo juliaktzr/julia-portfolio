@@ -5,7 +5,6 @@ import {
   education,
   experience,
   hero,
-  interests,
   nav,
   site,
   skills,
@@ -135,7 +134,7 @@ export function runCommand(raw: string, ctx: Context): Result {
       }
     }
     case 'about':
-      return { lines: [out(site.tagline), out(hero.meta), out(hero.status), out(''), out(interests.body)] }
+      return { lines: [out(site.tagline), out(hero.meta), out(hero.status)] }
     case 'projects':
       return {
         lines: caseStudies.flatMap((c) => [

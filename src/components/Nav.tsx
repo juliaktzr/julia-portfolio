@@ -42,7 +42,7 @@ export function Nav({ theme, onToggleTheme, onOpenPalette }: Props) {
       onFocus={() => setFocused(true)}
       onBlur={onBlur}
       aria-hidden={shown ? undefined : true}
-      className={`fixed inset-x-0 top-0 z-40 border-b border-line bg-bg/80 backdrop-blur transition-[transform,opacity] duration-300 ease-out motion-reduce:translate-y-0 ${
+      className={`fixed inset-x-0 top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-sm transition-[transform,opacity] duration-300 ease-out motion-reduce:translate-y-0 ${
         shown ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-full opacity-0'
       }`}
     >
@@ -74,7 +74,7 @@ export function Nav({ theme, onToggleTheme, onOpenPalette }: Props) {
             onClick={onOpenPalette}
             aria-label="Open command palette"
             title="Command palette"
-            className="hidden h-8 items-center rounded-md border border-line px-2 font-mono text-[11px] text-muted transition-colors hover:border-accent hover:text-accent-ink sm:inline-flex"
+            className="hidden h-8 items-center rounded-md border border-line px-2 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent-ink sm:inline-flex"
           >
             ⌘K
           </button>

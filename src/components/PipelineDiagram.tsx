@@ -20,12 +20,12 @@ export function PipelineDiagram({ title, steps }: { title: string; steps: Pipeli
               }`}
             >
               <span className="flex items-baseline gap-1.5">
-                <span aria-hidden="true" className="font-mono text-[0.6875rem] text-accent-ink">
+                <span aria-hidden="true" className="font-mono text-xs text-accent-ink">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className="text-sm font-medium leading-snug">{s.name}</span>
               </span>
-              <span className="mt-1 text-xs leading-snug text-muted">{s.desc}</span>
+              <span className="mt-1 text-[0.8125rem] leading-snug text-muted">{s.desc}</span>
             </div>
             {i < steps.length - 1 && (
               <span

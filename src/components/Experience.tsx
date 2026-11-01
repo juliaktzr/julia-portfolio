@@ -5,14 +5,11 @@ import { usePrinting } from '../hooks/usePrinting'
 import { Section, Tag } from './Section'
 
 /** The axis runs from the start of the first year to the end of the last. */
-const AXIS_START = 2019
+const AXIS_START = 2024
 const AXIS_END = 2027
 const YEARS = Array.from({ length: AXIS_END - AXIS_START + 1 }, (_, i) => AXIS_START + i)
-/** Years before this are squeezed into a narrow strip, so the busy recent years get most of the width. */
-const SQUEEZE_UNTIL = 2024
-const SQUEEZED_SHARE = 22
 /** Bars that start past this share of the axis get their name to the left, in the empty space. */
-const LABEL_LEFT_FROM = 22
+const LABEL_LEFT_FROM = 15
 
 const now = new Date()
 const NOW = now.getFullYear() + now.getMonth() / 12
@@ -23,11 +20,8 @@ function toYear(ym: string, inclusive = false) {
   return y + (mo - 1 + (inclusive ? 1 : 0)) / 12
 }
 
-/** Position on the axis as a percentage, with the early years compressed. */
-function pct(year: number) {
-  if (year < SQUEEZE_UNTIL) return ((year - AXIS_START) / (SQUEEZE_UNTIL - AXIS_START)) * SQUEEZED_SHARE
-  return SQUEEZED_SHARE + ((year - SQUEEZE_UNTIL) / (AXIS_END - SQUEEZE_UNTIL)) * (100 - SQUEEZED_SHARE)
-}
+/** Position on the axis as a percentage. */
+const pct = (year: number) => ((year - AXIS_START) / (AXIS_END - AXIS_START)) * 100
 
 /** Oldest first, so overlapping roles stack into a staircase. */
 const rows = [...experience].sort((a, b) => a.start.localeCompare(b.start))
@@ -77,11 +71,7 @@ function Timeline({ selected, onSelect }: { selected: number; onSelect: (i: numb
         {/* Year gridlines and the "now" marker sit behind the bars. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           {YEARS.map((y) => (
-            <span
-              key={y}
-              className={`absolute inset-y-0 w-px ${y < SQUEEZE_UNTIL ? 'bg-line/40' : 'bg-line/70'}`}
-              style={{ left: `${pct(y)}%` }}
-            />
+            <span key={y} className="absolute inset-y-0 w-px bg-line/70" style={{ left: `${pct(y)}%` }} />
           ))}
           <span className="absolute inset-y-0 w-px bg-accent/60" style={{ left: `${nowLeft}%` }} />
         </div>
@@ -125,9 +115,9 @@ function Timeline({ selected, onSelect }: { selected: number; onSelect: (i: numb
         </ol>
       </div>
 
-      {/* Year labels: the first squeezed year, then each full-size year. The axis end is left to the "now" pill. */}
-      <div aria-hidden="true" className="relative mt-2 h-4 font-mono text-[10px] text-muted sm:text-[11px]">
-        {YEARS.filter((y) => y === AXIS_START || (y >= SQUEEZE_UNTIL && y < AXIS_END)).map((y) => (
+      {/* Year labels; the axis end is left to the "now" pill. */}
+      <div aria-hidden="true" className="relative mt-2 h-4 font-mono text-xs text-muted">
+        {YEARS.filter((y) => y < AXIS_END).map((y) => (
           <span
             key={y}
             className={`absolute ${y === AXIS_START ? '' : '-translate-x-1/2'}`}

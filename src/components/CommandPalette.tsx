@@ -151,7 +151,7 @@ function Panel({ reduce, onClose, theme, onToggleTheme, onOpenTerminal }: PanelP
           spellCheck={false}
           className="h-12 w-full bg-transparent font-mono text-sm outline-none placeholder:text-muted"
         />
-        <kbd className="hidden rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-muted sm:block">
+        <kbd className="hidden rounded border border-line px-1.5 py-0.5 font-mono text-xs text-muted sm:block">
           esc
         </kbd>
       </div>
@@ -182,7 +182,7 @@ function Panel({ reduce, onClose, theme, onToggleTheme, onOpenTerminal }: PanelP
               }`}
             >
               {showGroup && (
-                <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.18em] text-accent-2">
+                <span className="mb-1 block font-mono text-xs uppercase tracking-[0.18em] text-accent-2">
                   {c.group}
                 </span>
               )}
@@ -194,7 +194,7 @@ function Panel({ reduce, onClose, theme, onToggleTheme, onOpenTerminal }: PanelP
           )
         })}
       </ul>
-      <div className="flex items-center justify-between border-t border-line px-4 py-2 font-mono text-[11px] text-muted">
+      <div className="flex items-center justify-between border-t border-line px-4 py-2 font-mono text-xs text-muted">
         <span aria-live="polite">{status || 'Use arrow keys, Enter to run'}</span>
         <span>⌘K</span>
       </div>

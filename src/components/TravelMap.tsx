@@ -276,7 +276,7 @@ export function TravelMap({ active, onActive, onOpen }: Props) {
                 <span className="block text-sm font-semibold text-text">
                   {group.map((g) => g.city).join(', ')}
                 </span>
-                <span className="font-mono text-[11px] text-muted">
+                <span className="font-mono text-xs text-muted">
                   {current.city === home.city ? 'Home base' : current.country}
                 </span>
               </p>

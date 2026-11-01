@@ -40,14 +40,14 @@ export function AboutMe() {
 
 const cardLabel = 'font-mono text-xs uppercase tracking-[0.18em] text-muted'
 
-/** Favorite photos on the left, with favorite author and languages stacked beside them. */
+/** Favorite photos on the left, with languages beside them. */
 function Favorites({ onOpen }: { onOpen: (gallery: Gallery) => void }) {
-  const { favoritePhotos: favs, favoriteAuthor: author, languages } = about
+  const { favoritePhotos: favs, languages } = about
 
   return (
     <div className="mt-6 grid gap-4 md:grid-cols-2">
-      <figure className="flex flex-col overflow-hidden rounded-xl border border-line bg-surface/60 md:row-span-2">
-        {/* Absolutely placed so the cards beside it, not the photos, set the row height. */}
+      <figure className="flex flex-col overflow-hidden rounded-xl border border-line bg-surface/60">
+        {/* Absolutely placed so the card beside it, not the photos, sets the row height. */}
         <div className="relative h-72 md:h-auto md:min-h-64 md:flex-1">
           <div className="absolute inset-0 grid grid-cols-3 grid-rows-2 gap-1 p-1">
             {favs.photos.map((ph, i) => (
@@ -77,21 +77,17 @@ function Favorites({ onOpen }: { onOpen: (gallery: Gallery) => void }) {
         </figcaption>
       </figure>
 
-      <div className="rounded-xl border border-line bg-surface/60 p-4">
-        <p className={cardLabel}>{author.label}</p>
-        <p className="mt-2 font-display text-lg font-semibold leading-tight">{author.name}</p>
-      </div>
-
-      <div className="rounded-xl border border-line bg-surface/60 p-4">
+      {/* Languages spread down the card so it fills the photos' height without a blank bottom. */}
+      <div className="flex flex-col rounded-xl border border-line bg-surface/60 p-4">
         <p className={cardLabel}>{languages.label}</p>
-        <ul className="mt-3 space-y-3">
+        <ul className="mt-3 flex flex-1 flex-col justify-around gap-3">
           {languages.items.map((l) => (
             <li key={l.name} className="flex items-baseline justify-between gap-3">
               <span>
                 <span className="font-display text-lg font-semibold">{l.hello}</span>
                 <span className="ml-2 text-sm text-muted">{l.name}</span>
               </span>
-              <span className="font-mono text-[11px] text-accent-ink">{l.level}</span>
+              <span className="font-mono text-xs text-accent-ink">{l.level}</span>
             </li>
           ))}
         </ul>

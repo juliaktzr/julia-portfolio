@@ -8,7 +8,6 @@ import { Education } from './components/Education'
 import { Experience } from './components/Experience'
 import { Grain } from './components/Grain'
 import { Hero } from './components/Hero'
-import { Interests } from './components/Interests'
 import { Leadership } from './components/Leadership'
 import { Nav } from './components/Nav'
 import { Skills } from './components/Skills'
@@ -59,7 +58,6 @@ export default function App() {
         <Education />
         <Leadership />
         <Skills />
-        <Interests />
         <AboutMe />
         <Contact />
       </main>

@@ -76,7 +76,7 @@ function MetaLine({ study }: { study: CaseStudyData }) {
         </>
       )}
       {study.status && (
-        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-[11px] text-accent-ink">
+        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-xs text-accent-ink">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
           {study.status}
         </span>
@@ -215,7 +215,7 @@ function CompactArticle({ study }: { study: CaseStudyData }) {
             {study.stack.map((t) => (
               <li
                 key={t}
-                className="rounded-full border border-line px-2 font-mono text-[0.625rem] leading-5 text-muted"
+                className="rounded-full border border-line px-2 font-mono text-xs leading-5 text-muted"
               >
                 {t}
               </li>
@@ -256,7 +256,7 @@ function CompactArticle({ study }: { study: CaseStudyData }) {
           {study.decisions?.map((d, i) => (
             <li key={d.chose} className="rounded-lg border border-line bg-surface/60 p-3.5 print:p-2">
               <p className="flex gap-2 text-sm font-medium leading-snug text-text">
-                <span aria-hidden="true" className="font-mono text-[0.6875rem] leading-5 text-accent-ink">
+                <span aria-hidden="true" className="font-mono text-xs leading-5 text-accent-ink">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span>
@@ -264,7 +264,7 @@ function CompactArticle({ study }: { study: CaseStudyData }) {
                   {d.chose}
                 </span>
               </p>
-              <p className="mt-1 pl-6 text-xs leading-snug text-muted line-through decoration-accent-2/60">
+              <p className="mt-1 pl-6 text-[0.8125rem] leading-snug text-muted line-through decoration-accent-2/60">
                 <span className="sr-only">Over: </span>
                 {d.over}
               </p>
@@ -309,7 +309,7 @@ function BrowserFrame({ shot }: { shot: CaseStudyScreenshot }) {
         <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-accent/80" />
         <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-accent-2/70" />
         <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-muted/50" />
-        <figcaption className="ml-2 truncate font-mono text-[11px] text-muted">{shot.caption}</figcaption>
+        <figcaption className="ml-2 truncate font-mono text-xs text-muted">{shot.caption}</figcaption>
       </div>
       <img
         src={shot.src}
@@ -360,15 +360,13 @@ function SideProjects() {
               )}
               <dl className="mt-5 space-y-4 leading-relaxed">
                 <div>
-                  <dt className="mb-1 font-mono text-[11px] uppercase tracking-[0.18em] text-accent-2">
+                  <dt className="mb-1 font-mono text-xs uppercase tracking-[0.18em] text-accent-2">
                     Problem
                   </dt>
                   <dd className="text-muted">{p.problem}</dd>
                 </div>
                 <div>
-                  <dt className="mb-1 font-mono text-[11px] uppercase tracking-[0.18em] text-accent-ink">
-                    Fix
-                  </dt>
+                  <dt className="mb-1 font-mono text-xs uppercase tracking-[0.18em] text-accent-ink">Fix</dt>
                   <dd className="text-muted">{p.solution}</dd>
                 </div>
               </dl>
@@ -419,7 +417,7 @@ function Stats({ items, className }: { items: string[]; className: string }) {
 function Decisions({ items, className }: { items: string[]; className: string }) {
   return (
     <div className={className}>
-      <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Product decisions</p>
+      <p className="mb-2 font-mono text-xs uppercase tracking-[0.18em] text-muted">Product decisions</p>
       <ul className="space-y-2 text-sm leading-relaxed text-muted">
         {items.map((d) => (
           <li key={d} className="flex gap-3">

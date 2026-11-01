@@ -16,7 +16,7 @@
   --bg: #faf6f1;
   --surface: #f1e8df;
   --text: #2b1d17;
-  --muted: #7a6358;
+  --muted: #6e5850; /* passes WCAG AA on bg and surface */
   --accent: #b86b77;
   --accent-ink: #9a4c59; /* darker rose for small text on cream: passes WCAG AA */
   --accent-2: #8a5a44;

@@ -197,7 +197,7 @@ export const caseStudies: CaseStudy[] = [
     role: PEGA_TITLE,
     period: 'June 2026 to Present',
     title: 'Cutting infrastructure sizing from 40 hours to under 40 minutes',
-    stats: ['40 hrs → <40 min', 'Within 5% of legacy', '12 test cases', '3 teammates using it'],
+    stats: ['4 delivery paths compared', 'Within 5% of legacy', '12 test cases', '3 teammates using it'],
     summary:
       'Pega’s Government Consulting team sized infrastructure for each deployment in a set of legacy Excel workbooks. I rebuilt the calculations in Python and put an AI-guided interface on top, so my team can now produce the same estimate in under 40 minutes.',
     sections: [
@@ -211,7 +211,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: 'How I decided',
-        body: 'There were four reasonable ways to deliver it:',
+        body: 'I came up with four ways to deliver it and have worked through three so far. Pega asked me to explore all of them before choosing, so the recommendation isn’t final yet. I’m comparing them on product fit, user experience, and implementation effort.',
         steps: [
           'Claude conversational skill',
           'Claude Code with MCP tools calling the engine',
@@ -221,7 +221,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: 'Result',
-        body: 'Three people on my team use it today. Pega asked me to keep working on it remotely through the school year.',
+        body: 'Three people on my team use it today. I presented the work to the Government Consulting team and the full intern cohort in August. Pega asked me to keep working on it remotely through the school year.',
       },
     ],
     photos: {
@@ -270,7 +270,7 @@ export const caseStudies: CaseStudy[] = [
     problem:
       'Students usually learn how history turned out before they learn what people were deciding, so every choice looks obvious. Our team of four Education students and two engineers wanted students to feel how uncertain those choices were at the time.',
     builtIntro:
-      'I led the engineering and built the game engine, the content pipeline, and the interface. Writers on the Education team fill in a Google Sheet, and my pipeline turns it into game content and flags mistakes in plain English, so they never touch code. The game runs in any browser with no install or login, and includes read-aloud and full keyboard navigation.',
+      'I led the engineering and built the game engine, the content pipeline, and the interface. Writers on the Education team fill in a Google Sheet, and my pipeline turns it into game content and flags mistakes in plain English, so they never touch code. The game runs in any browser with no install or login, and includes read-aloud and full keyboard navigation. I also ran our weekly check-ins, set the build order, and handed work between the engineers and the Education students.',
     progress: {
       done: 'The game engine, content pipeline, dialogue and sources, read-aloud, town map, and character creator all work in the live build.',
       next: 'More scenarios and polish before the course ends in December.',
@@ -334,7 +334,7 @@ export type Role = {
   period: string
   start: string // YYYY-MM
   end?: string // YYYY-MM, omitted while the role is current
-  tag: 'Engineering' | 'Research' | 'AI evaluation' | 'Teaching' | 'Leadership'
+  tag: 'Engineering' | 'Research' | 'AI evaluation' | 'Teaching'
   summary: string
   bullets: string[]
 }
@@ -349,11 +349,11 @@ export const experience: Role[] = [
     period: 'June 2026 to Present',
     start: '2026-06',
     tag: 'Engineering',
-    summary: 'Built an AI tool that cut a 40-hour sizing process to under 40 minutes.',
+    summary: 'Built an AI-guided sizing tool for the Government Consulting team.',
     bullets: [
       'Rebuilt the Government Consulting team’s Excel-based infrastructure sizing model as a Python engine that matches the original within 5% across 12 test cases.',
       'Built AI-guided ways to run the model with Claude Code, MCP, Python, and React, cutting a roughly 40-hour process to under 40 minutes.',
-      'Compared four delivery approaches on product fit, user experience, and implementation effort, and shared recommendations that are shaping the roadmap.',
+      'Came up with four ways to deliver the tool, worked through three of them, and am now building the fourth as a native Pega build. Presented the work to the Government Consulting team and the full intern cohort.',
       'Asked to continue the work remotely during the school year.',
     ],
   },
@@ -417,21 +417,7 @@ export const experience: Role[] = [
       'Built test data and edge-case scenarios that caught validation failures.',
       'Sent weekly QA reports that helped engineers decide what to fix first and kept changing requirements clear.',
     ],
-  },  {
-    org: 'Read for Those in Need',
-    short: 'Read for Those in Need',
-    title: 'Founder and CEO',
-    period: 'March 2019 to July 2023',
-    start: '2019-03',
-    end: '2023-07',
-    tag: 'Leadership',
-    summary: 'Started a nonprofit that got 3,000+ books to underserved K-8 students.',
-    bullets: [
-      'Started a nonprofit to get books to underserved K-8 students and ran outreach, fundraising, logistics, and partnerships.',
-      'Over four years, our 25 volunteers distributed more than 3,000 books across five public schools.',
-    ],
-  },
-]
+  },]
 
 /* -------------------------------------------------------------------------
    Education
@@ -478,10 +464,6 @@ export const about = {
     'If you want to know me outside of work, I love reading, cooking, traveling, and photography. Here are some places I explored during my semester in Madrid.',
   hobbies: ['Reading', 'Cooking', 'Traveling', 'Photography'],
   /** Cards under the travel map. */
-  favoriteAuthor: {
-    label: 'Favorite author',
-    name: 'Freida McFadden',
-  },
   /** The first photo shows large; the rest stack beside it. */
   favoritePhotos: {
     label: 'Favorite photos',
@@ -657,14 +639,6 @@ export const skills = {
       ],
     },
   ],
-}
-
-/* -------------------------------------------------------------------------
-   Interests
-------------------------------------------------------------------------- */
-export const interests = {
-  eyebrow: 'What I want next',
-  body: 'My favorite part of any project is figuring out what’s actually worth building. At Pega, that meant building four versions of the same tool to see which one fit best. I want to keep doing that with AI: talking to the people who’ll use it, learning what they need, and making something that still works after the demo.',
 }
 
 /* -------------------------------------------------------------------------
