@@ -43,9 +43,10 @@ export function Education() {
       </dl>
 
       <div className="mt-10 grid gap-6 border-t border-text/15 pt-8 sm:grid-cols-3">
-        <div className="sm:col-span-2">
+        <div>
           <p className="text-[0.8125rem] uppercase tracking-[0.12em] text-muted">
-            {education.abroad.label} · {education.abroad.period} · {education.abroad.location}
+            {education.abroad.label} · {education.abroad.period} ·{' '}
+            <span className="whitespace-nowrap">{education.abroad.location}</span>
           </p>
           <h3 className="mt-2 font-display text-[1.375rem] font-semibold leading-snug">
             {education.abroad.school}
