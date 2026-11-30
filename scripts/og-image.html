@@ -3,32 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <title>OG image</title>
-    <!-- Source for public/og-image.png. Render it with `npm run og`. Fonts load from node_modules. Matches the hero. -->
+    <!-- Source for public/og-image.png. Render it with `npm run og`. Fonts load from public/fonts. Matches the hero. -->
     <style>
       @font-face {
-        font-family: 'Fraunces';
-        src: url('../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');
-        font-weight: 100 900;
+        font-family: 'Gambetta';
+        src: url('../public/fonts/gambetta-600.woff2') format('woff2');
+        font-weight: 600;
       }
       @font-face {
-        font-family: 'Fraunces';
-        src: url('../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2') format('woff2');
-        font-weight: 100 900;
+        font-family: 'Gambetta';
+        src: url('../public/fonts/gambetta-400-italic.woff2') format('woff2');
+        font-weight: 400;
         font-style: italic;
       }
       @font-face {
-        font-family: 'Inter';
-        src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
-        font-weight: 100 900;
+        font-family: 'Switzer';
+        src: url('../public/fonts/switzer-400.woff2') format('woff2');
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: 'Switzer';
+        src: url('../public/fonts/switzer-500.woff2') format('woff2');
+        font-weight: 500;
       }
 
       :root {
-        --bg: #faf6f1;
-        --surface: #f1e8df;
-        --text: #2b1d17;
-        --muted: #7a6358;
-        --accent: #b86b77;
-        --accent-ink: #9a4c59;
+        --bg: #f7f2ec;
+        --surface: #f2e2dd;
+        --text: #1b2236;
+        --muted: #565b6d;
+        --accent: #7a2e3a;
+        --accent-ink: #7a2e3a;
+        --line: #ddd3ca;
       }
 
       * {
@@ -42,7 +48,7 @@
         overflow: hidden;
         background: var(--bg);
         color: var(--text);
-        font-family: 'Inter', sans-serif;
+        font-family: 'Switzer', sans-serif;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -51,7 +57,7 @@
       .card {
         width: 1120px;
         height: 550px;
-        border-radius: 40px;
+        border-radius: 12px;
         background: var(--surface);
         display: flex;
         align-items: center;
@@ -73,7 +79,7 @@
         inset: 0;
       }
       .portrait text {
-        font-family: 'Inter', sans-serif;
+        font-family: 'Switzer', sans-serif;
         font-size: 13px;
         font-weight: 500;
         letter-spacing: 4.4px;
@@ -96,7 +102,7 @@
         border-radius: 50%;
         object-fit: cover;
         object-position: 50% 30%;
-        box-shadow: 0 18px 40px rgb(43 29 23 / 0.18);
+        box-shadow: 0 14px 32px rgb(27 34 54 / 0.18);
       }
 
       .copy {
@@ -104,37 +110,23 @@
         flex-direction: column;
       }
       .hi {
-        font-family: 'Fraunces', serif;
+        font-family: 'Gambetta', serif;
         font-style: italic;
         font-size: 34px;
         color: var(--muted);
       }
       h1 {
         margin-top: 4px;
-        font-family: 'Fraunces', serif;
+        font-family: 'Gambetta', serif;
         font-size: 112px;
         font-weight: 600;
         line-height: 0.92;
-        letter-spacing: -0.045em;
-        font-variation-settings:
-          'opsz' 144,
-          'SOFT' 30,
-          'WONK' 1;
-      }
-      h1 span {
-        color: var(--accent);
-      }
-      .tagline {
-        margin-top: 26px;
-        font-family: 'Fraunces', serif;
-        font-style: italic;
-        font-size: 42px;
-        color: var(--accent-ink);
+        letter-spacing: -0.02em;
       }
       .meta {
-        margin-top: 30px;
+        margin-top: 40px;
         padding-top: 24px;
-        border-top: 1px solid rgb(43 29 23 / 0.14);
+        border-top: 1px solid var(--line);
         display: flex;
         justify-content: space-between;
         gap: 40px;
@@ -156,7 +148,7 @@
             cy="150"
             r="146"
             fill="none"
-            stroke="#9a4c59"
+            stroke="#7a2e3a"
             stroke-width="1.5"
             stroke-dasharray="1 9"
             stroke-linecap="round"
@@ -167,8 +159,13 @@
           <defs><path id="ring" d="M150,150 m-124,0 a124,124 0 1,1 248,0 a124,124 0 1,1 -248,0" /></defs>
           <text>
             <textPath href="#ring" textLength="779" lengthAdjust="spacing">
-              VANDERBILT M.S. ’28 <tspan class="star">✦</tspan> BUSINESS + TECH <tspan class="star">✦</tspan> CS + APPLIED MATH
-              <tspan class="star">✦</tspan> AI SOLUTIONS <tspan class="star">✦</tspan> STRATEGY
+              CS + APPLIED MATH
+              <tspan class="star">✦</tspan>
+              VANDERBILT
+              <tspan class="star">✦</tspan>
+              BUSINESS + TECH
+              <tspan class="star">✦</tspan>
+              AI SOLUTIONS
               <tspan class="star">✦</tspan>
             </textPath>
           </text>
@@ -179,8 +176,7 @@
 
       <div class="copy">
         <p class="hi">Hi, I’m</p>
-        <h1>Julia<br />Kantzer<span>.</span></h1>
-        <p class="tagline">Making AI useful.</p>
+        <h1>Julia<br />Kantzer</h1>
         <p class="meta"><span>Vanderbilt M.S. ’28</span><b>juliakantzer.com</b></p>
       </div>
     </div>

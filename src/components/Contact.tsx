@@ -1,9 +1,29 @@
-import { contact, footer, site } from '../content'
+import { contact, contactPhoto, footer, site } from '../content'
 import { Section } from './Section'
 
 export function Contact() {
   return (
-    <Section id={contact.id} title={contact.title} intro={contact.body} tone="burgundy">
+    <Section
+      id={contact.id}
+      title={contact.title}
+      intro={contact.body}
+      tone="burgundy"
+      backdrop={
+        <div aria-hidden="true" className="print-hidden absolute inset-0">
+          <img
+            src={contactPhoto.src}
+            srcSet={`${contactPhoto.srcSmall} 1200w, ${contactPhoto.src} ${contactPhoto.width}w`}
+            sizes="100vw"
+            alt=""
+            width={contactPhoto.width}
+            height={contactPhoto.height}
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-burgundy/85" />
+        </div>
+      }
+    >
       <ul className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-10">
         {contact.links.map((l) => {
           const external = l.href.startsWith('http')

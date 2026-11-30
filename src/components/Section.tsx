@@ -10,17 +10,20 @@ type Props = {
   tone?: Tone
   children: ReactNode
   className?: string
+  /** Optional full-bleed layer behind the content, such as a photo. */
+  backdrop?: ReactNode
 }
 
 /** Shared section frame: a full-width band in its tone, a heading, and an optional intro line. */
-export function Section({ id, title, intro, tone = 'ivory', children, className = '' }: Props) {
+export function Section({ id, title, intro, tone = 'ivory', children, className = '', backdrop }: Props) {
   return (
     <section
       id={id}
-      className={`scroll-mt-14 py-10 md:py-[70px] ${tone === 'ivory' ? '' : `tone-${tone}`} ${className}`}
+      className={`relative scroll-mt-14 py-10 md:py-[70px] ${backdrop ? 'overflow-hidden' : ''} ${tone === 'ivory' ? '' : `tone-${tone}`} ${className}`}
       aria-labelledby={`${id}-title`}
     >
-      <div className="mx-auto max-w-content px-4 sm:px-6">
+      {backdrop}
+      <div className="relative mx-auto max-w-content px-4 sm:px-6">
         <Reveal>
           <h2
             id={`${id}-title`}

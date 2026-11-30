@@ -599,6 +599,49 @@ export const photos: Photo[] = [
 ]
 
 /* Travel map. Arcs fly out from `home` in list order, or from `from` when a place was part of a longer trip. */
+/** Looks up a photo above by file name, so each photo's alt text lives in one place. */
+const photo = (name: string): Photo => {
+  const found = photos.find((ph) => ph.src === `/photos/${name}.webp`)
+  if (!found) throw new Error(`Missing photo: ${name}`)
+  return found
+}
+
+/** A full-width photo band between sections, cropped 3:1, in two sizes. */
+export type WidePhoto = { src: string; srcSmall: string; alt: string; width: number; height: number }
+
+export const dividers = {
+  // TODO(Julia): name the building in the alt text if you'd like
+  education: {
+    src: '/photos/vanderbilt-wide.webp',
+    srcSmall: '/photos/vanderbilt-wide-sm.webp',
+    alt: 'White blossoming trees in front of brick buildings on Vanderbilt’s campus',
+    width: 2400,
+    height: 800,
+  },
+  about: {
+    src: '/photos/madrid-5-wide.webp',
+    srcSmall: '/photos/madrid-5-wide-sm.webp',
+    alt: photo('madrid-5').alt,
+    width: 2400,
+    height: 800,
+  },
+} satisfies Record<string, WidePhoto>
+
+/** About's right column: one larger photo, then a row of three. */
+export const aboutPhotos = {
+  lead: photo('crete-1'),
+  strip: [photo('capri-1'), photo('copenhagen-2'), photo('segovia-4')],
+}
+
+/** Contact's background, under a burgundy overlay. Cropped 2:1, in two sizes. */
+export const contactPhoto: WidePhoto = {
+  src: '/photos/segovia-2-wide.webp',
+  srcSmall: '/photos/segovia-2-wide-sm.webp',
+  alt: '',
+  width: 2400,
+  height: 1200,
+}
+
 export type Place = { city: string; country: string; lat: number; lon: number; from?: string }
 
 export const travel = {

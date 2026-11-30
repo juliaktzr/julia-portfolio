@@ -8,8 +8,9 @@ import { Experience } from './components/Experience'
 import { Grain } from './components/Grain'
 import { Hero } from './components/Hero'
 import { Nav } from './components/Nav'
+import { PhotoDivider } from './components/PhotoDivider'
 import { Work } from './components/Work'
-import { pegaPage, witnessPage } from './content'
+import { dividers, pegaPage, witnessPage } from './content'
 
 /** The path without a trailing slash, so /work/pega/ matches too. */
 const path = window.location.pathname.replace(/\/+$/, '') || '/'
@@ -37,8 +38,10 @@ function Home() {
     <>
       <Hero />
       <Work />
+      <PhotoDivider photo={dividers.education} />
       <Education />
       <Experience />
+      <PhotoDivider photo={dividers.about} />
       <AboutMe />
       <Contact />
     </>

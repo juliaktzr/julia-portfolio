@@ -258,6 +258,7 @@ export function TravelMap({ active, onActive, onOpen }: Props) {
                         alt=""
                         width={ph.width}
                         height={ph.height}
+                        loading="lazy"
                         className={`block w-full rounded-xl object-cover ${preview.length === 1 ? 'h-36' : 'h-32'}`}
                       />
                       {extra > 0 && i === preview.length - 1 && (

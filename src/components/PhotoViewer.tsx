@@ -98,6 +98,7 @@ export function PhotoViewer({ gallery, onClose }: Props) {
                 alt={photo.alt}
                 width={photo.width}
                 height={photo.height}
+                loading="lazy"
                 draggable={false}
                 custom={dir}
                 variants={{
@@ -166,7 +167,14 @@ export function PhotoViewer({ gallery, onClose }: Props) {
                       i === index ? 'ring-white' : 'opacity-55 ring-transparent hover:opacity-100'
                     }`}
                   >
-                    <img src={p.src} alt="" className="h-14 w-14 object-cover sm:h-16 sm:w-16" />
+                    <img
+                      src={p.src}
+                      alt=""
+                      width={p.width}
+                      height={p.height}
+                      loading="lazy"
+                      className="h-14 w-14 object-cover sm:h-16 sm:w-16"
+                    />
                   </button>
                 </m.li>
               ))}
