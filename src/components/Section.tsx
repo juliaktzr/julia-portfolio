@@ -1,3 +1,4 @@
+import { m, useReducedMotion } from 'framer-motion'
 import type { ReactNode } from 'react'
 import { Reveal } from './Reveal'
 
@@ -14,6 +15,8 @@ type Props = {
   backdrop?: ReactNode
   /** Show the heading without the scroll fade, for a heading that is on screen at load. */
   staticTitle?: boolean
+  /** Turns the heading into a link with a down arrow after it, such as a scroll cue. */
+  titleLink?: { href: string; label: string }
 }
 
 /** Shared section frame: a full-width band in its tone, a heading, and an optional intro line. */
@@ -26,6 +29,7 @@ export function Section({
   className = '',
   backdrop,
   staticTitle = false,
+  titleLink,
 }: Props) {
   const Head = staticTitle ? 'div' : Reveal
   return (
@@ -41,7 +45,13 @@ export function Section({
             id={`${id}-title`}
             className="font-display text-[2.25rem] font-semibold leading-tight md:text-5xl"
           >
-            {title}
+            {titleLink ? (
+              <a href={titleLink.href} aria-label={titleLink.label} className="rounded-sm">
+                {title} <ScrollArrow />
+              </a>
+            ) : (
+              title
+            )}
           </h2>
           {intro && <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-muted">{intro}</p>}
         </Head>
@@ -50,5 +60,25 @@ export function Section({
         </Reveal>
       </div>
     </section>
+  )
+}
+
+/**
+ * A small down arrow that fades in a second after load. No bounce or loop. With reduced
+ * motion it shows right away (and the global smooth scroll becomes a jump).
+ */
+function ScrollArrow() {
+  const reduce = useReducedMotion() ?? false
+  return (
+    <m.span
+      data-cue
+      aria-hidden="true"
+      className="inline-block text-[0.6em]"
+      initial={reduce ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6, delay: 1 }}
+    >
+      ↓
+    </m.span>
   )
 }

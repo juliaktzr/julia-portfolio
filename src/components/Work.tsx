@@ -4,8 +4,15 @@ import { Section } from './Section'
 /** Two featured projects that link to their case studies, then the smaller projects. */
 export function Work() {
   return (
-    <Section id={work.id} title={work.title} tone="navy" className="md:pt-10! lg:pt-7!" staticTitle>
-      <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+    <Section
+      id={work.id}
+      title={work.title}
+      tone="navy"
+      className="md:pt-10! lg:pt-7!"
+      staticTitle
+      titleLink={{ href: '#work-cards', label: 'Scroll to selected work' }}
+    >
+      <div id="work-cards" className="grid scroll-mt-20 gap-6 md:grid-cols-2 md:gap-8">
         {featuredWork.map((w) => (
           <FeaturedCard key={w.name} work={w} />
         ))}
