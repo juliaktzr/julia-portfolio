@@ -28,7 +28,7 @@ export const hero = {
     'Starting Vanderbilt’s M.S. in Business and Technology in fall 2027.',
   ],
   /** Words on the ring that circles the headshot. Nothing here repeats the credential line. */
-  ring: ['AI Solutions', 'Strategy', 'Product', 'Programs'],
+  ring: ['AI Solutions', 'Strategy', 'Product', 'Consulting'],
   buttons: [
     { label: 'See my work', href: '#work', kind: 'primary' as const },
     { label: 'Let’s talk', href: '#contact', kind: 'secondary' as const },
