@@ -36,7 +36,7 @@ function FeaturedCard({ work: w }: { work: FeaturedWork }) {
           height={w.image.height}
           loading="lazy"
           style={w.image.position ? { objectPosition: w.image.position } : undefined}
-          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="h-full w-full object-cover object-top"
         />
       </div>
       <div className="flex flex-1 flex-col p-6">
