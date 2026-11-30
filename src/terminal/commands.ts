@@ -1,6 +1,8 @@
 import {
   about,
+  EXPERIENCE_CASE_STUDY_ID,
   caseStudies,
+  sideProjects,
   contact,
   education,
   experience,
@@ -36,7 +38,7 @@ type Command = { name: string; usage?: string; desc: string; group: 'Info' | 'Na
 export const COMMANDS: Command[] = [
   { name: 'help', desc: 'List commands', group: 'Shell' },
   { name: 'about', desc: 'Who I am', group: 'Info' },
-  { name: 'projects', desc: 'Selected work', group: 'Info' },
+  { name: 'projects', desc: 'Projects', group: 'Info' },
   { name: 'experience', desc: 'Roles, newest first', group: 'Info' },
   { name: 'education', desc: 'Schools', group: 'Info' },
   { name: 'skills', desc: 'Grouped skills', group: 'Info' },
@@ -137,10 +139,15 @@ export function runCommand(raw: string, ctx: Context): Result {
       return { lines: [out(site.tagline), out(hero.meta), out(hero.status)] }
     case 'projects':
       return {
-        lines: caseStudies.flatMap((c) => [
-          out(`${c.company}: ${c.title}`),
-          out(`  Stack: ${c.stack.join(', ')}`),
-        ]),
+        lines: [
+          ...caseStudies
+            .filter((c) => c.id !== EXPERIENCE_CASE_STUDY_ID)
+            .flatMap((c) => [out(`${c.company}: ${c.title}`), out(`  Stack: ${c.stack.join(', ')}`)]),
+          ...sideProjects.items.flatMap((p) => [
+            out(`${p.name}: ${p.tagline}`),
+            out(`  Stack: ${p.stack.join(', ')}`),
+          ]),
+        ],
       }
     case 'experience':
       return { lines: experience.map((r) => out(`${r.period.padEnd(30)} ${r.title}, ${r.org}`)) }

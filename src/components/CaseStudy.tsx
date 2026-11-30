@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import {
+  EXPERIENCE_CASE_STUDY_ID,
   caseStudies,
   sideProjects,
   work,
@@ -16,16 +17,18 @@ export function CaseStudy() {
   return (
     <Section id={work.id} eyebrow={work.eyebrow} title={work.title}>
       <div className="space-y-20">
-        {caseStudies.map((c) => (
-          <CaseStudyArticle key={c.id} study={c} />
-        ))}
+        {caseStudies
+          .filter((c) => c.id !== EXPERIENCE_CASE_STUDY_ID)
+          .map((c) => (
+            <CaseStudyArticle key={c.id} study={c} />
+          ))}
       </div>
       <SideProjects />
     </Section>
   )
 }
 
-function CaseStudyArticle({ study }: { study: CaseStudyData }) {
+export function CaseStudyArticle({ study }: { study: CaseStudyData }) {
   if (study.problem) return <CompactArticle study={study} />
   return (
     <article id={study.id} className="scroll-mt-20" aria-labelledby={`${study.id}-title`}>

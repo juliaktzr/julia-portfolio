@@ -1,6 +1,7 @@
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { useState } from 'react'
-import { experience, type Role } from '../content'
+import { EXPERIENCE_CASE_STUDY_ID, caseStudies, experience, type Role } from '../content'
+import { CaseStudyArticle } from './CaseStudy'
 import { usePrinting } from '../hooks/usePrinting'
 import { Section, Tag } from './Section'
 
@@ -25,6 +26,7 @@ const pct = (year: number) => ((year - AXIS_START) / (AXIS_END - AXIS_START)) * 
 
 /** Oldest first, so overlapping roles stack into a staircase. */
 const rows = [...experience].sort((a, b) => a.start.localeCompare(b.start))
+const featured = caseStudies.find((c) => c.id === EXPERIENCE_CASE_STUDY_ID)
 
 /**
  * Roles as bars on one time axis, so overlapping commitments show at a glance.
@@ -57,6 +59,11 @@ export function Experience() {
           {experience.map((r) => (
             <RoleDetails key={r.org} role={r} />
           ))}
+        </div>
+      )}
+      {featured && (
+        <div className="mt-16 border-t border-line pt-12 print:mt-6 print:pt-4">
+          <CaseStudyArticle study={featured} />
         </div>
       )}
     </Section>

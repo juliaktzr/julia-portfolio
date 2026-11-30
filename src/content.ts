@@ -33,7 +33,7 @@ export const hero = {
   /** Words on the ring that circles the headshot. */
   ring: ['Vanderbilt M.S. ’28', 'Business + Tech', 'CS + Applied Math', 'AI Solutions', 'Strategy'],
   buttons: [
-    { label: 'See my work', href: '#work', kind: 'primary' as const },
+    { label: 'See my work', href: '#experience', kind: 'primary' as const },
     { label: 'Let’s talk', href: '#contact', kind: 'secondary' as const },
   ],
   places: {
@@ -43,8 +43,8 @@ export const hero = {
 }
 
 export const nav = [
-  { label: 'Work', href: '#work' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
   { label: 'Education', href: '#education' },
   { label: 'Leadership', href: '#leadership' },
   { label: 'Skills', href: '#skills' },
@@ -108,11 +108,15 @@ export type CaseStudy = {
 /** One step of a pipeline diagram. `highlight` marks the step the diagram is about. */
 export type PipelineStep = { name: string; desc: string; highlight?: boolean }
 
+/** Projects section, after Experience. The Pega case study lives under Experience instead. */
 export const work = {
-  id: 'work',
-  eyebrow: 'Selected work',
+  id: 'projects',
+  eyebrow: 'Projects',
   title: 'What I’ve been building.',
 }
+
+/** The case study shown under the Pegasystems role in Experience rather than in Projects. */
+export const EXPERIENCE_CASE_STUDY_ID = 'work-pega'
 
 /** Smaller projects, shown as compact cards after the case studies. */
 export type SideProject = {

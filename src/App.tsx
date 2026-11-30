@@ -53,8 +53,8 @@ export default function App() {
       <Nav theme={theme} onToggleTheme={toggle} onOpenPalette={() => setPaletteOpen(true)} />
       <main id="main">
         <Hero />
-        <CaseStudy />
         <Experience />
+        <CaseStudy />
         <Education />
         <Leadership />
         <Skills />
