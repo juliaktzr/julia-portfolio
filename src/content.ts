@@ -276,7 +276,7 @@ export const caseStudies: CaseStudy[] = [
       { label: 'Source', href: 'https://github.com/juliaktzr/witness-to-history', kind: 'secondary' },
     ],
     problem:
-      'Students usually learn how history turned out before they learn what people were deciding, so every choice looks obvious. Our team of four education specialists and two engineers wanted students to feel how uncertain those choices were at the time.',
+      'Students usually learn how history turned out before they learn what people were deciding, so every choice looks obvious. Our team of four education students and two engineers wanted students to feel how uncertain those choices were at the time.',
     builtIntro:
       'I led engineering and built the game engine, the content pipeline, and the interface. Each scenario moves through six steps: a briefing built on primary sources, conversations with townspeople, the decision, its outcome, the real history, and a reflection. Writers fill in a Google Sheet, and my pipeline turns it into game content and flags mistakes in plain English, so they never touch code. The game runs in any browser with no install or login, and includes read-aloud, a glossary for hard terms, a journal, and full keyboard navigation. I also ran our weekly check-ins and set the build order.',
     decisionsIntro: 'Three decisions that shaped the project.',
