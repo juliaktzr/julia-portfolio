@@ -340,8 +340,7 @@ export const experience: Role[] = [
 export const education = {
   id: 'education',
   title: 'Education',
-  intro:
-    'I study technology from both sides: how to build it, and how organizations decide what’s worth building.',
+  intro: 'I study technology from both sides: how to build it, and why.',
   /** Shown left to right as a path, undergrad first. */
   degrees: [
     {
