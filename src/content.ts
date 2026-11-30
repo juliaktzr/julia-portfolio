@@ -235,7 +235,7 @@ export const witnessPage = {
   name: 'Witness to History',
   title: 'A history game where students make the decisions',
   role: 'Lead engineer',
-  team: 'Team of 6',
+  team: '6 (4 education students, 2 engineers)',
   stack: ['React', 'Vite', 'Web Speech API', 'Google Sheets', 'Vercel'],
   links: [
     { label: 'Play', href: 'https://witness-to-history.vercel.app/' },
@@ -257,6 +257,11 @@ export const witnessPage = {
       chose: 'An engine that loads any scenario from a single file',
       over: 'Hardcoding the first scenario, which is faster once but slow to change',
       why: 'Writers can add and edit scenarios without waiting on an engineer.',
+    },
+    {
+      chose: 'Composite characters, with a source for every fact',
+      over: 'Made-up quotes from real historical figures',
+      why: 'Accuracy mattered as much as gameplay. We set this rule together with the education team.',
     },
   ] as CaseStudyDecision[],
   pipeline: {
