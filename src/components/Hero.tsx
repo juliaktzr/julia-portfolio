@@ -47,11 +47,11 @@ export function Hero() {
     // Shorter than the viewport so the top of Selected work shows below it.
     <section
       id="top"
-      className="mx-auto flex max-w-content flex-col items-center px-4 pb-14 pt-10 text-center sm:px-6 md:pb-16 md:pt-14 print:py-6"
+      className="mx-auto flex max-w-content flex-col items-center px-4 pb-10 pt-6 text-center sm:px-6 md:pb-10 md:pt-6 print:py-6"
     >
       <Portrait />
 
-      <m.p {...enter(0)} className="mt-6 font-display text-2xl italic text-muted">
+      <m.p {...enter(0)} className="mt-3 font-display text-2xl italic text-muted">
         {hero.greeting}
       </m.p>
       <m.h1
@@ -60,14 +60,21 @@ export function Hero() {
       >
         {site.name}
       </m.h1>
-      <m.p
-        {...enter(2)}
-        className="mt-5 max-w-[46rem] text-[0.8125rem] uppercase leading-relaxed tracking-[0.14em] text-muted"
-      >
-        {hero.credential}
+      <m.p {...enter(2)} className="mt-3 text-[1.0625rem] leading-relaxed text-muted">
+        {hero.credential.map((part, i) => (
+          <span key={part}>
+            {i > 0 && (
+              <span aria-hidden="true" className="mx-2 hidden sm:inline">
+                ·
+              </span>
+            )}
+            {i > 0 && <span className="sr-only">, </span>}
+            <span className="block sm:inline">{part}</span>
+          </span>
+        ))}
       </m.p>
       {/* TODO(Julia): optional one-line tagline in my own words */}
-      <m.p {...enter(3)} className="mt-5 max-w-[44rem] text-lg leading-relaxed">
+      <m.p {...enter(3)} className="mt-3 max-w-[44rem] text-lg leading-relaxed">
         {hero.intro.map((line) => (
           <span key={line} className="block">
             {line}
@@ -75,7 +82,7 @@ export function Hero() {
         ))}
       </m.p>
 
-      <m.div {...enter(4)} className="print-hidden mt-8 flex flex-wrap items-center justify-center gap-3">
+      <m.div {...enter(4)} className="print-hidden mt-6 flex flex-wrap items-center justify-center gap-3">
         {hero.buttons.map((b) => (
           <a key={b.label} href={b.href} className={`${btn} ${buttonStyles[b.kind]}`}>
             {b.label}
@@ -115,7 +122,7 @@ function Portrait() {
   const reduce = useReducedMotion() ?? false
   const intro = (props: object) => (reduce ? {} : props)
   return (
-    <div className="hero-portrait group relative flex aspect-square w-full max-w-[clamp(150px,24svh,210px)] shrink-0 items-center justify-center overflow-hidden rounded-full print:hidden">
+    <div className="hero-portrait group relative flex aspect-square w-full max-w-[clamp(120px,19svh,168px)] shrink-0 items-center justify-center overflow-hidden rounded-full print:hidden">
       {!reduce && (
         <svg className="absolute inset-0 -rotate-90" viewBox={`0 0 ${RING} ${RING}`} aria-hidden="true">
           <m.circle

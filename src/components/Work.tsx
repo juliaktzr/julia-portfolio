@@ -4,7 +4,7 @@ import { Section } from './Section'
 /** Two featured projects that link to their case studies, then the smaller projects. */
 export function Work() {
   return (
-    <Section id={work.id} title={work.title} tone="navy">
+    <Section id={work.id} title={work.title} tone="navy" className="md:pt-10!">
       <div className="grid gap-6 md:grid-cols-2 md:gap-8">
         {featuredWork.map((w) => (
           <FeaturedCard key={w.name} work={w} />

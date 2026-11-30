@@ -20,14 +20,15 @@ export const site = {
 
 export const hero = {
   greeting: 'Hi, I’m',
-  credential: 'Vanderbilt · B.S. Computer Science + B.A. Applied Math ’27 · M.S. Business & Technology ’28',
+  /** Shown on one line, or one part per line on phones. */
+  credential: ['Vanderbilt CS + Applied Math ’27', 'M.S. Business & Tech ’28'],
   /** Each sentence gets its own line. */
   intro: [
     'CS and Applied Math at Vanderbilt, building AI tools at Pegasystems.',
     'Starting Vanderbilt’s M.S. in Business and Technology in fall 2027.',
   ],
-  /** Words on the ring that circles the headshot. */
-  ring: ['CS + Applied Math', 'Vanderbilt', 'Business + Tech', 'AI Solutions'],
+  /** Words on the ring that circles the headshot. Nothing here repeats the credential line. */
+  ring: ['AI Solutions', 'Strategy', 'Product', 'Programs'],
   buttons: [
     { label: 'See my work', href: '#work', kind: 'primary' as const },
     { label: 'Let’s talk', href: '#contact', kind: 'secondary' as const },
@@ -716,8 +717,10 @@ export const footer = {
 
 export const notFound = {
   title: 'Page not found',
+  label: '404',
   body: 'There’s nothing at this address.',
   home: 'Back home',
+  work: { label: 'See my work', href: '/#work' },
 }
 
 /** Printed to the browser console on load. */
@@ -729,5 +732,6 @@ export const consoleGreeting = {
  | |_| | |_| | | | (_| | | . \\ (_| | | | | |_ / /  __/ |
   \\___/ \\__,_|_|_|\\__,_| |_|\\_\\__,_|_| |_|\\__/___\\___|_|
 `,
-  line: `Hi, I'm Julia. I'm looking for AI solutions, consulting, and product roles. Say hi: ${site.email}`,
+  /** The same goals as the Contact section, kept short for the console. */
+  line: `Hi, I’m Julia. I’m looking for a summer 2027 internship before my M.S., and full-time roles starting in 2028. Say hi: ${site.email}`,
 }
