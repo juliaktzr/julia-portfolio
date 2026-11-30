@@ -191,6 +191,15 @@ export const pegaPage = {
     'I came up with four ways to deliver it: a Claude conversational skill, Claude Code with MCP tools calling the engine, a Python and React web app, and a native Pega build. I’ve worked through the first three and am building the native Pega version now.',
     'Pega asked me to explore all of them before choosing, so the recommendation isn’t final yet. I’m comparing them on product fit, user experience, and implementation effort.',
   ],
+  /** One-line results, shown right under the header. */
+  proof: '~40 hours → under 40 minutes · within 5% across 12 test cases · used by 3 people on the team',
+  /** Shown beside the Results section. */
+  presentation: {
+    src: '/work/pega-presentation.webp',
+    alt: 'Julia presenting My Summer at Pega at the Pega podium',
+    width: 1200,
+    height: 1086,
+  },
   results:
     'I tested the engine against 12 cases, and every result came within 5% of the original workbooks. Three people on my team use it today. I presented the work to the Government Consulting team and the full intern cohort in August. Pega asked me to keep working on it remotely through the school year.',
   teamPhoto: {

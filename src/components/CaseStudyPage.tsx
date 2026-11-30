@@ -15,6 +15,7 @@ export function PegaPage() {
         <Fact label="Team">{p.team}</Fact>
         <Fact label="Stack">{p.stack.join(' · ')}</Fact>
       </Header>
+      <p className="mt-5 text-lg font-medium text-accent-ink">{p.proof}</p>
 
       <Block title="The problem">
         <p>{p.problem}</p>
@@ -31,9 +32,15 @@ export function PegaPage() {
         ))}
         {/* TODO(Julia): add detail on each option, and why the fourth is a native Pega build */}
       </Block>
-      <Block title="Results">
-        <p>{p.results}</p>
-      </Block>
+      <Reveal className="mt-12 grid items-start gap-8 md:grid-cols-[3fr_2fr]">
+        <div>
+          <h2 className="font-display text-2xl font-semibold">Results</h2>
+          <div className="mt-3 max-w-[65ch] text-lg leading-relaxed">
+            <p>{p.results}</p>
+          </div>
+        </div>
+        <Figure image={p.presentation} />
+      </Reveal>
 
       <Reveal className="mt-14 grid items-start gap-6 md:grid-cols-[2fr_3fr]">
         <Figure image={p.teamPhoto} />
