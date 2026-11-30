@@ -56,7 +56,7 @@ export function Hero() {
     // On desktop the hero leaves 100px of the first screen for the Selected work heading.
     <section
       id="top"
-      className="mx-auto flex max-w-content flex-col items-center px-4 pb-10 pt-8 text-center sm:px-6 md:pt-10 lg:min-h-[calc(100svh-100px)] lg:justify-center print:min-h-0 print:py-6"
+      className="mx-auto flex max-w-content flex-col items-center px-4 pb-10 pt-8 text-center sm:px-6 md:pt-10 lg:min-h-[calc(100svh-100px)] lg:py-6 lg:justify-center print:min-h-0 print:py-6"
     >
       <Portrait />
 
@@ -121,7 +121,8 @@ export function Hero() {
 /**
  * Headshot inside a slowly turning ring of words. Hovering pauses it. The photo fills 220 of
  * the 300-unit box, so the words sit just outside it (about 270 across) with a small gap.
- * Under 1024px the box is 218px, so the photo is about 160px.
+ * Under 1024px the box is 218px, so the photo is about 160px. On desktop screens shorter than
+ * about 760px it shrinks a little so the Selected work heading still fits on the first screen.
  * On load a line draws around the photo, then the dotted ring and the words fade in.
  */
 /** Even starting layout: word centers a quarter-turn apart, stars halfway between. */
@@ -170,7 +171,7 @@ function Portrait() {
   const intro = (props: object) => (reduce ? {} : props)
   const { refs, layout } = useRingLayout()
   return (
-    <div className="hero-portrait group relative flex aspect-square w-full max-w-[218px] shrink-0 lg:max-w-[300px] items-center justify-center overflow-hidden rounded-full print:hidden">
+    <div className="hero-portrait group relative flex aspect-square w-full max-w-[218px] shrink-0 lg:max-w-[clamp(200px,calc(100svh-460px),300px)] items-center justify-center overflow-hidden rounded-full print:hidden">
       {!reduce && (
         <svg className="absolute inset-0 -rotate-90" viewBox={`0 0 ${RING} ${RING}`} aria-hidden="true">
           <m.circle
