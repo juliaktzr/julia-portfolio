@@ -733,11 +733,18 @@ export const footer = {
 }
 
 export const notFound = {
-  title: 'Page not found',
+  title: 'This page doesn’t exist.',
   label: '404',
-  body: 'There’s nothing at this address.',
+  body: 'Here’s somewhere that does.',
+  photo: photo('capri-1'),
+  caption: 'Capri, spring 2026',
   home: 'Back home',
-  work: { label: 'See my work', href: '/#work' },
+  links: [
+    { label: 'Pegasystems case study', href: '/work/pega' },
+    { label: 'Witness to History', href: '/work/witness-to-history' },
+    { label: 'Resume', href: site.resumeUrl },
+    { label: 'Email me', href: `mailto:${site.email}` },
+  ],
 }
 
 /** Printed to the browser console on load. */

@@ -4,6 +4,13 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/resume", "destination": "/JuliaKantzerResume.pdf", "permanent": false },
+    { "source": "/cv", "destination": "/JuliaKantzerResume.pdf", "permanent": false },
+    { "source": "/pega", "destination": "/work/pega", "permanent": false },
+    { "source": "/witness", "destination": "/work/witness-to-history", "permanent": false },
+    { "source": "/contact", "destination": "/#contact", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/work/pega", "destination": "/" },
     { "source": "/work/witness-to-history", "destination": "/" }
