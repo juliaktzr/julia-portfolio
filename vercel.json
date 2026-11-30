@@ -5,8 +5,8 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/work/pega", "destination": "/index.html" },
-    { "source": "/work/witness-to-history", "destination": "/index.html" }
+    { "source": "/work/pega", "destination": "/" },
+    { "source": "/work/witness-to-history", "destination": "/" }
   ],
   "headers": [
     {
