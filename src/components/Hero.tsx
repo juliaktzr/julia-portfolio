@@ -53,10 +53,10 @@ function useEnter() {
 export function Hero() {
   const enter = useEnter()
   return (
-    // Fills the first screen with the content centered, so Selected work starts below the fold.
+    // Kept short so the top of the Selected work cards shows on a 1280x800 screen.
     <section
       id="top"
-      className="mx-auto flex min-h-svh max-w-content flex-col items-center justify-center px-4 py-10 text-center sm:px-6 print:min-h-0 print:py-6"
+      className="mx-auto flex max-w-content flex-col items-center px-4 pb-10 pt-8 text-center sm:px-6 md:pt-10 print:py-6"
     >
       <Portrait />
 
@@ -168,7 +168,7 @@ function Portrait() {
   const intro = (props: object) => (reduce ? {} : props)
   const { refs, layout } = useRingLayout()
   return (
-    <div className="hero-portrait group relative flex aspect-square w-full max-w-[clamp(120px,19svh,168px)] shrink-0 items-center justify-center overflow-hidden rounded-full print:hidden">
+    <div className="hero-portrait group relative flex aspect-square w-full max-w-[clamp(120px,20svh,160px)] shrink-0 items-center justify-center overflow-hidden rounded-full print:hidden">
       {!reduce && (
         <svg className="absolute inset-0 -rotate-90" viewBox={`0 0 ${RING} ${RING}`} aria-hidden="true">
           <m.circle
