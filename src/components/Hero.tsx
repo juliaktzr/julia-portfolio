@@ -53,10 +53,10 @@ function useEnter() {
 export function Hero() {
   const enter = useEnter()
   return (
-    // On desktop the hero leaves 100px of the first screen for the Selected work heading.
+    // On desktop the hero leaves 120px of the first screen for the Selected work heading.
     <section
       id="top"
-      className="mx-auto flex max-w-content flex-col items-center px-4 pb-10 pt-8 text-center sm:px-6 md:pt-10 lg:min-h-[calc(100svh-100px)] lg:py-6 lg:justify-center print:min-h-0 print:py-6"
+      className="relative mx-auto flex max-w-content flex-col items-center px-4 pb-10 pt-8 text-center sm:px-6 md:pt-10 lg:min-h-[calc(100svh-120px)] lg:justify-center lg:pb-[52px] lg:pt-4 print:min-h-0 print:py-6"
     >
       <Portrait />
 
@@ -114,7 +114,55 @@ export function Hero() {
           })}
         </ul>
       </m.div>
+
+      <ScrollCue />
     </section>
+  )
+}
+
+/**
+ * Desktop-only chevron near the bottom of the hero that scrolls to the work cards. It enters
+ * with the rest of the hero, fades out once the page scrolls past 40px, and stays gone.
+ * With reduced motion it shows and hides without fading, and the global smooth scroll jumps.
+ */
+function ScrollCue() {
+  const enter = useEnter()
+  const [gone, setGone] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (window.scrollY > 40) {
+        setGone(true)
+        window.removeEventListener('scroll', onScroll)
+      }
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  return (
+    <m.div {...enter(4)} className="print-hidden absolute inset-x-0 bottom-4 hidden justify-center lg:flex">
+      <a
+        href="#work-cards"
+        aria-label="Scroll to selected work"
+        aria-hidden={gone || undefined}
+        tabIndex={gone ? -1 : undefined}
+        className={`flex items-center justify-center rounded-full p-2 text-muted transition-opacity duration-500 hover:text-text motion-reduce:transition-none ${
+          gone ? 'pointer-events-none opacity-0' : 'opacity-100'
+        }`}
+      >
+        <svg width="20" height="11" viewBox="0 0 20 11" fill="none" aria-hidden="true">
+          <path
+            d="M1 1l9 9 9-9"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </a>
+    </m.div>
   )
 }
 
@@ -122,7 +170,7 @@ export function Hero() {
  * Headshot inside a slowly turning ring of words. Hovering pauses it. The photo fills 220 of
  * the 300-unit box, so the words sit just outside it (about 270 across) with a small gap.
  * Under 1024px the box is 218px, so the photo is about 160px. On desktop screens shorter than
- * about 760px it shrinks a little so the Selected work heading still fits on the first screen.
+ * about 800px it shrinks a little so the Selected work heading still fits on the first screen.
  * On load a line draws around the photo, then the dotted ring and the words fade in.
  */
 /** Even starting layout: word centers a quarter-turn apart, stars halfway between. */
@@ -171,7 +219,7 @@ function Portrait() {
   const intro = (props: object) => (reduce ? {} : props)
   const { refs, layout } = useRingLayout()
   return (
-    <div className="hero-portrait group relative flex aspect-square w-full max-w-[218px] shrink-0 lg:max-w-[clamp(200px,calc(100svh-460px),300px)] items-center justify-center overflow-hidden rounded-full print:hidden">
+    <div className="hero-portrait group relative flex aspect-square w-full max-w-[218px] shrink-0 lg:max-w-[clamp(200px,calc(100svh-500px),300px)] items-center justify-center overflow-hidden rounded-full print:hidden">
       {!reduce && (
         <svg className="absolute inset-0 -rotate-90" viewBox={`0 0 ${RING} ${RING}`} aria-hidden="true">
           <m.circle
