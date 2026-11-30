@@ -25,11 +25,11 @@ export const site = {
 }
 
 export const hero = {
-  meta: 'CS and Applied Math at Vanderbilt, graduating May 2027',
+  meta: 'CS and Applied Math at Vanderbilt ’27, M.S. in Business and Technology ’28',
   status: 'Currently at Pegasystems',
   greeting: 'Hi, I’m',
   intro:
-    'Senior at Vanderbilt and building AI tools at Pegasystems. I’m looking for new grad roles where I can help teams figure out what’s worth building, then build it.',
+    'Senior at Vanderbilt and building AI tools at Pegasystems. I’m looking for a summer 2027 internship and full-time roles starting in 2028, where I can help teams figure out what’s worth building, then build it.',
   /** Words on the ring that circles the headshot. */
   ring: ['CS + Applied Math', 'Vanderbilt ’27', 'AI Solutions', 'Tech Strategy', 'Product'],
   buttons: [
@@ -429,6 +429,16 @@ export const education = {
   schools: [
     {
       name: 'Vanderbilt University',
+      location: 'New York, NY',
+      period: 'August 2027 to May 2028',
+      degree: 'M.S. Business and Technology',
+      detail: 'Part of the program’s inaugural cohort, as an Innovator Scholar.',
+      logo: '/logos/vanderbilt.png',
+      logoAlt: 'Vanderbilt University',
+      logoStyle: 'mark' as const,
+    },
+    {
+      name: 'Vanderbilt University',
       location: 'Nashville, TN',
       period: 'August 2023 to May 2027',
       degree: 'B.S. Computer Science, B.A. Applied Mathematics',
@@ -442,7 +452,7 @@ export const education = {
     {
       name: 'Universidad Carlos III de Madrid (UC3M)',
       location: 'Madrid, Spain',
-      period: 'January 2026 to June 2026',
+      period: 'January 2026 to May 2026',
       degree: 'Study abroad',
       detail:
         'Took Logic, Applied Machine Learning, and Databases. Spent five months living in Madrid and traveled to 10 countries.',
@@ -648,7 +658,7 @@ export const contact = {
   id: 'contact',
   eyebrow: 'Contact',
   title: 'Let’s talk.',
-  body: 'I’m looking for new grad roles starting summer 2027 in AI solutions engineering, technology consulting and strategy, or product and program management. I’m open to relocating for the right role. Email is the best way to reach me.',
+  body: 'I’m looking for a summer 2027 internship before my M.S., and full-time roles starting in 2028, in AI solutions engineering, technology consulting and strategy, or product and program management. I’m open to relocating for the right role. Email is the best way to reach me.',
   links: [
     { label: 'Email', value: site.email, href: `mailto:${site.email}` },
     { label: 'LinkedIn', value: 'linkedin.com/in/julia-kantzer', href: site.linkedin },
