@@ -73,7 +73,6 @@ export function Hero() {
           </span>
         ))}
       </m.p>
-      {/* TODO(Julia): optional one-line tagline in my own words */}
       <m.p {...enter(3)} className="mt-3 max-w-[44rem] text-lg leading-relaxed">
         {hero.intro.map((line) => (
           <span key={line} className="block">
