@@ -83,11 +83,7 @@ export function Hero() {
         ))}
       </m.p>
       <m.p {...enter(3)} className="mt-3 max-w-[44rem] text-lg leading-relaxed">
-        {hero.intro.map((line) => (
-          <span key={line} className="block">
-            {line}
-          </span>
-        ))}
+        {hero.intro}
       </m.p>
 
       <m.div {...enter(4)} className="print-hidden mt-6 flex flex-wrap items-center justify-center gap-3">

@@ -22,11 +22,7 @@ export const hero = {
   greeting: 'Hi, I’m',
   /** Shown on one line, or one part per line on phones. */
   credential: ['Vanderbilt CS + Applied Math ’27', 'Vanderbilt M.S. Business & Tech ’28'],
-  /** Each sentence gets its own line. */
-  intro: [
-    'CS and Applied Math at Vanderbilt, building AI tools at Pegasystems.',
-    'Starting Vanderbilt’s M.S. in Business and Technology in fall 2027.',
-  ],
+  intro: 'Building AI tools at Pegasystems.',
   /** Words on the ring that circles the headshot. Nothing here repeats the credential line. */
   ring: ['AI Solutions', 'Strategy', 'Product', 'Consulting'],
   buttons: [
