@@ -368,13 +368,23 @@ export const education = {
 }
 
 /* -------------------------------------------------------------------------
-   About: leadership, the travel map and photos, languages, and interests.
+   About: languages, leadership, interests, and the travel map with photos.
 ------------------------------------------------------------------------- */
 export const about = {
   id: 'about',
   title: 'About',
-  interests: 'Outside of work, I love reading, cooking, traveling, and photography.',
-  languages: 'English (native) · Spanish (professional) · Polish (conversational)',
+  interests: {
+    label: 'Outside of work',
+    items: ['Reading', 'Cooking', 'Traveling', 'Photography'],
+  },
+  languages: {
+    title: 'Languages',
+    items: [
+      { name: 'English', level: 'Native' },
+      { name: 'Spanish', level: 'Professional' },
+      { name: 'Polish', level: 'Conversational' },
+    ],
+  },
 }
 
 export type Photo = { src: string; place: string; alt: string; width: number; height: number }

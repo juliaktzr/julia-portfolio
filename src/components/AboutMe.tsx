@@ -6,7 +6,7 @@ import { Section } from './Section'
 // The basemap is about 60 KB of path data, so it loads in its own chunk.
 const TravelMap = lazy(() => import('./TravelMap').then((mod) => ({ default: mod.TravelMap })))
 
-/** Leadership on the left (wider); travel, languages, and interests on the right. */
+/** Languages, leadership, and interests on the left (wider); the travel map and photos on the right. */
 export function AboutMe() {
   const [active, setActive] = useState<string | null>(null)
   const [gallery, setGallery] = useState<Gallery | null>(null)
@@ -19,12 +19,22 @@ export function AboutMe() {
 
   return (
     <Section id={about.id} title={about.title} className="border-t border-line">
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <h3 className="font-display text-2xl font-semibold">{leadership.title}</h3>
+          <h3 className="font-display text-2xl font-semibold">{about.languages.title}</h3>
+          <ul className="mt-4 grid gap-3 border-y border-line py-6 sm:grid-cols-3 sm:gap-4">
+            {about.languages.items.map((l) => (
+              <li key={l.name} className="flex items-baseline justify-between gap-4 sm:block">
+                <p className="font-display text-[1.75rem] font-semibold leading-tight">{l.name}</p>
+                <p className="text-[0.8125rem] uppercase tracking-[0.1em] text-muted sm:mt-1">{l.level}</p>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="mt-14 font-display text-2xl font-semibold">{leadership.title}</h3>
           <ul className="mt-4 border-t border-line">
             {leadership.items.map((item) => (
-              <li key={item.org} className="border-b border-line py-5">
+              <li key={item.org} className="border-b border-line py-6">
                 <p className="font-display text-[1.375rem] font-semibold leading-snug">{item.org}</p>
                 <p className="mt-1 text-[0.8125rem] uppercase tracking-[0.1em] text-muted">
                   {item.role} · {item.period}
@@ -36,6 +46,26 @@ export function AboutMe() {
               </li>
             ))}
           </ul>
+
+          <div className="mt-10">
+            <p className="text-[0.8125rem] uppercase tracking-[0.1em] text-muted">{about.interests.label}</p>
+            <p className="mt-2 font-display text-[1.5rem] italic leading-snug">
+              {about.interests.items.map((item, i) => (
+                <span key={item}>
+                  {i > 0 && (
+                    <>
+                      {' '}
+                      <span aria-hidden="true" className="mx-1.5 text-accent-ink">
+                        ·
+                      </span>
+                      <span className="sr-only">,</span>{' '}
+                    </>
+                  )}
+                  <span className="whitespace-nowrap">{item}</span>
+                </span>
+              ))}
+            </p>
+          </div>
         </div>
 
         <div className="lg:col-span-5">
@@ -43,13 +73,11 @@ export function AboutMe() {
             <TravelMap active={active} onActive={setActive} onOpen={setGallery} />
           </Suspense>
           <div className="print-hidden mt-4 grid grid-cols-3 gap-3">
-            <PhotoButton photo={aboutPhotos.lead} onOpen={open} className="col-span-3 aspect-[2/1]" />
+            <PhotoButton photo={aboutPhotos.lead} onOpen={open} className="col-span-3 aspect-[3/1]" />
             {aboutPhotos.strip.map((ph) => (
-              <PhotoButton key={ph.src} photo={ph} onOpen={open} className="aspect-square" />
+              <PhotoButton key={ph.src} photo={ph} onOpen={open} className="aspect-[4/3]" />
             ))}
           </div>
-          <p className="mt-6 text-sm text-muted">{about.languages}</p>
-          <p className="mt-2 text-sm text-muted">{about.interests}</p>
         </div>
       </div>
       <PhotoViewer gallery={gallery} onClose={() => setGallery(null)} />
