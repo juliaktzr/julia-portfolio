@@ -223,7 +223,7 @@ function Portrait() {
           <defs>
             <path id="hero-ring-path" d={ringPath} />
           </defs>
-          <text className="fill-muted text-[13px] font-medium uppercase tracking-[4.4px] transition-[fill] duration-300 group-hover:fill-accent-ink">
+          <text className="fill-muted text-[15.5px] font-medium uppercase tracking-[4.8px] transition-[fill] duration-300 group-hover:fill-accent-ink">
             {/* Equal gaps between words, with a star centered in each gap. */}
             {hero.ring.map((w, i) => (
               <textPath
