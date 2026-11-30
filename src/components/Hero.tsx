@@ -121,7 +121,7 @@ export function Hero() {
 }
 
 /**
- * Desktop-only chevron near the bottom of the hero that scrolls to the work cards. It enters
+ * Desktop-only chevron near the bottom of the hero that scrolls to Selected work. It enters
  * with the rest of the hero, fades out once the page scrolls past 40px, and stays gone.
  * With reduced motion it shows and hides without fading, and the global smooth scroll jumps.
  */
@@ -144,7 +144,7 @@ function ScrollCue() {
   return (
     <m.div {...enter(4)} className="print-hidden absolute inset-x-0 bottom-4 hidden justify-center lg:flex">
       <a
-        href="#work-cards"
+        href="#work"
         aria-label="Scroll to selected work"
         aria-hidden={gone || undefined}
         tabIndex={gone ? -1 : undefined}
