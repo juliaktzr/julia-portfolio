@@ -60,7 +60,7 @@ export const work = {
 export type FeaturedWork = {
   name: string
   href: string
-  image: { src: string; alt: string; width: number; height: number }
+  image: { src: string; alt: string; width: number; height: number; position?: string }
   meta: string
   title: string
   proof: string
@@ -78,6 +78,8 @@ export const featuredWork: FeaturedWork[] = [
       alt: 'Julia smiling beside a Pega podium in front of a screen showing her slide, My Summer at Pega',
       width: 1200,
       height: 1086,
+      // Crop toward the podium and slide, not the TV and webcam at the top.
+      position: 'center 70%',
     },
     meta: 'Pegasystems · Technology Architect Consulting Intern · 2026',
     title: 'An AI-guided infrastructure sizing tool',
