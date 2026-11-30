@@ -41,7 +41,6 @@ function Home() {
       <PhotoDivider photo={dividers.education} />
       <Education />
       <Experience />
-      <PhotoDivider photo={dividers.about} />
       <AboutMe />
       <Contact />
     </>

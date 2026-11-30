@@ -33,7 +33,7 @@ export function Section({ id, title, intro, tone = 'ivory', children, className 
           </h2>
           {intro && <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-muted">{intro}</p>}
         </Reveal>
-        <Reveal delay={0.1} className="mt-8 md:mt-10">
+        <Reveal delay={0.1} className="mt-8">
           {children}
         </Reveal>
       </div>

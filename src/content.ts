@@ -8,7 +8,6 @@
 
 export const site = {
   name: 'Julia Kantzer',
-  firstName: 'Julia',
   location: 'Nashville, TN',
   email: 'juliakantzer@gmail.com',
   linkedin: 'https://www.linkedin.com/in/julia-kantzer/',
@@ -17,7 +16,6 @@ export const site = {
   resumeFilename: 'JuliaKantzerResume.pdf', // name the browser saves the download as
   headshot: '/headshot.jpg',
   headshotAlt: 'Julia Kantzer smiling, wearing a dark blazer',
-  siteUrl: 'https://www.juliakantzer.com',
 }
 
 export const hero = {
@@ -365,15 +363,15 @@ export const education = {
   ],
   coursework: [
     { group: 'Build', courses: ['Algorithms', 'Operating Systems', 'Intermediate Software Design'] },
-    { group: 'Design', courses: ['User Interface Design', 'Web Design and UX'] },
-    { group: 'Lead', courses: ['Group Work Leadership'] },
+    { group: 'Design', courses: ['User Interface Design', 'User Experience', 'How to Make Anything'] },
+    { group: 'Lead', courses: ['Group Work Leadership', 'Leadership Theory and Practice'] },
   ],
   abroad:
     'Study abroad: Universidad Carlos III de Madrid, spring 2026. Logic, Applied Machine Learning, Databases.',
 }
 
 /* -------------------------------------------------------------------------
-   Interests: hobbies and the travel map with photos. Sits near the end of the page.
+   About: leadership, the travel map and photos, languages, and interests.
 ------------------------------------------------------------------------- */
 export const about = {
   id: 'about',
@@ -610,18 +608,10 @@ const photo = (name: string): Photo => {
 export type WidePhoto = { src: string; srcSmall: string; alt: string; width: number; height: number }
 
 export const dividers = {
-  // TODO(Julia): name the building in the alt text if you'd like
   education: {
     src: '/photos/vanderbilt-wide.webp',
     srcSmall: '/photos/vanderbilt-wide-sm.webp',
-    alt: 'White blossoming trees in front of brick buildings on Vanderbilt’s campus',
-    width: 2400,
-    height: 800,
-  },
-  about: {
-    src: '/photos/madrid-5-wide.webp',
-    srcSmall: '/photos/madrid-5-wide-sm.webp',
-    alt: photo('madrid-5').alt,
+    alt: 'White blossoming trees in front of Rothschild College on Vanderbilt’s campus',
     width: 2400,
     height: 800,
   },
@@ -642,7 +632,7 @@ export const contactPhoto: WidePhoto = {
   height: 1200,
 }
 
-export type Place = { city: string; country: string; lat: number; lon: number; from?: string }
+type Place = { city: string; country: string; lat: number; lon: number; from?: string }
 
 export const travel = {
   label: 'Semester abroad',

@@ -18,7 +18,7 @@ export function AboutMe() {
   }
 
   return (
-    <Section id={about.id} title={about.title}>
+    <Section id={about.id} title={about.title} className="border-t border-line">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <h3 className="font-display text-2xl font-semibold">{leadership.title}</h3>
@@ -43,7 +43,7 @@ export function AboutMe() {
             <TravelMap active={active} onActive={setActive} onOpen={setGallery} />
           </Suspense>
           <div className="print-hidden mt-4 grid grid-cols-3 gap-3">
-            <PhotoButton photo={aboutPhotos.lead} onOpen={open} className="col-span-3 aspect-[16/10]" />
+            <PhotoButton photo={aboutPhotos.lead} onOpen={open} className="col-span-3 aspect-[2/1]" />
             {aboutPhotos.strip.map((ph) => (
               <PhotoButton key={ph.src} photo={ph} onOpen={open} className="aspect-square" />
             ))}

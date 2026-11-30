@@ -224,8 +224,8 @@
     scroll-margin: 0 !important;
   }
 
-  section > div > .mt-10,
-  section > div > div.mt-10 {
+  section > div > .mt-8,
+  section > div > div.mt-8 {
     margin-top: 0.6rem !important;
   }
 

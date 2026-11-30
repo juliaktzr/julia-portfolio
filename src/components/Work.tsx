@@ -11,7 +11,7 @@ export function Work() {
         ))}
       </div>
 
-      <h3 className="mt-16 font-display text-2xl font-semibold md:mt-20">{sideProjects.title}</h3>
+      <h3 className="mt-14 font-display text-2xl font-semibold">{sideProjects.title}</h3>
       <div className="mt-6 grid gap-10 md:grid-cols-2 md:gap-8">
         {sideProjects.items.map((p) => (
           <SmallCard key={p.name} project={p} />
@@ -28,7 +28,7 @@ export function Work() {
 function FeaturedCard({ work: w }: { work: FeaturedWork }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-xl bg-surface transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_18px_40px_rgb(0_0_0/0.3)] motion-reduce:transform-none motion-reduce:transition-none">
-      <div className="aspect-[16/11] overflow-hidden">
+      <div className="aspect-[16/10] overflow-hidden">
         <img
           src={w.image.src}
           alt={w.image.alt}

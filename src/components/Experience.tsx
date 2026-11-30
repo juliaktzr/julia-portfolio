@@ -7,7 +7,7 @@ export function Experience() {
     <Section id="experience" title="Experience">
       <ul className="border-t border-line">
         {experience.map((r) => (
-          <li key={r.org} className="grid gap-x-8 gap-y-2 border-b border-line py-6 md:grid-cols-12">
+          <li key={r.org} className="grid gap-x-8 gap-y-2 border-b border-line py-5 md:grid-cols-12">
             <div className="md:col-span-4">
               <p className="font-medium">{r.org}</p>
               <p className="mt-1 text-[0.8125rem] uppercase tracking-[0.1em] text-muted">{r.period}</p>

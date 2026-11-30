@@ -11,18 +11,17 @@ const HERO_VISIBLE = 0.3
  * away. It also shows while anything inside it has focus or the mobile menu is open.
  */
 export function Nav() {
-  const [pastHero, setPastHero] = useState(false)
+  // Only the homepage has the hero; the case studies show the bar from the start.
+  const [pastHero, setPastHero] = useState(
+    () => (window.location.pathname.replace(/\/+$/, '') || '/') !== '/',
+  )
   const [focused, setFocused] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const hero = document.getElementById('top')
-    // Pages without the hero (the case studies) show the bar from the start.
-    if (!hero) {
-      setPastHero(true)
-      return
-    }
+    if (!hero) return
     const io = new IntersectionObserver(([entry]) => setPastHero(entry.intersectionRatio < HERO_VISIBLE), {
       threshold: HERO_VISIBLE,
     })
