@@ -55,8 +55,7 @@ export type PipelineStep = { name: string; desc: string; highlight?: boolean }
 
 export const work = {
   id: 'work',
-  eyebrow: 'Selected work',
-  title: 'What I’ve been building.',
+  title: 'Selected work',
 }
 
 /** The two large cards at the top of Selected work. Each links to its case study page. */
@@ -344,8 +343,7 @@ export const experience: Role[] = [
 ------------------------------------------------------------------------- */
 export const education = {
   id: 'education',
-  eyebrow: 'Education',
-  title: 'Where I study.',
+  title: 'Education',
   // TODO(Julia): rewrite in my voice if needed
   intro: 'I study how to build technology and how organizations decide what to build.',
   /** Shown left to right as a path, undergrad first. */
@@ -379,8 +377,7 @@ export const education = {
 ------------------------------------------------------------------------- */
 export const about = {
   id: 'about',
-  eyebrow: 'About',
-  title: 'Beyond the tech.',
+  title: 'About',
   interests: 'Outside of work, I love reading, cooking, traveling, and photography.',
   languages: 'English (native) · Spanish (professional) · Polish (conversational)',
 }
@@ -663,7 +660,6 @@ export const leadership = {
 ------------------------------------------------------------------------- */
 export const contact = {
   id: 'contact',
-  eyebrow: 'Contact',
   title: 'Let’s talk.',
   body: 'I’m looking for a summer 2027 internship before my M.S., and full-time roles starting in 2028, in AI solutions engineering, technology consulting and strategy, or product and program management. I’m open to relocating for the right role. Email is the best way to reach me.',
   links: [
@@ -680,8 +676,8 @@ export const footer = {
 
 export const notFound = {
   title: 'Page not found',
-  home: 'cd ~',
-  homeLabel: 'Back to home',
+  body: 'There’s nothing at this address.',
+  home: 'Back home',
 }
 
 /** Printed to the browser console on load. */

@@ -5,38 +5,40 @@ import { Section } from './Section'
 /** The two degrees as a left-to-right path, coursework grouped under it, study abroad as a note. */
 export function Education() {
   return (
-    <Section id={education.id} eyebrow={education.eyebrow} title={education.title} intro={education.intro}>
-      <ol className="flex flex-col items-stretch gap-4 md:flex-row md:items-start md:gap-6">
+    <Section id={education.id} title={education.title} intro={education.intro} tone="blush">
+      <ol className="grid gap-6 md:grid-cols-[1fr_auto_1fr] md:items-start md:gap-8">
         {education.degrees.map((d, i) => (
           <Fragment key={d.degree}>
             {i > 0 && (
-              <li aria-hidden="true" className="flex justify-center text-2xl text-muted md:mt-6">
-                <span className="md:hidden">↓</span>
-                <span className="hidden md:inline">→</span>
+              <li aria-hidden="true" className="flex items-center justify-center text-muted md:mt-10">
+                <span className="h-8 w-px bg-text/30 md:h-px md:w-16" />
+                <span className="-ml-1 hidden text-lg leading-none md:inline">›</span>
               </li>
             )}
-            <li className="flex-1">
-              <h3 className="font-display text-xl font-semibold leading-snug">{d.degree}</h3>
-              <p className="mt-1 text-sm text-muted">
+            <li>
+              <p className="text-[0.8125rem] uppercase tracking-[0.12em] text-muted">
                 {d.school} · {d.period} · {d.location}
               </p>
-              {'detail' in d && <p className="mt-2 text-sm leading-relaxed text-muted">{d.detail}</p>}
-              {'highlight' in d && <p className="mt-2 font-semibold text-accent-ink">{d.highlight}</p>}
+              <h3 className="mt-2 font-display text-[1.75rem] font-semibold leading-tight">{d.degree}</h3>
+              {'detail' in d && <p className="mt-2 text-muted">{d.detail}</p>}
+              {'highlight' in d && (
+                <p className="mt-3 font-display text-xl font-semibold text-accent-ink">{d.highlight}</p>
+              )}
             </li>
           </Fragment>
         ))}
       </ol>
 
-      <dl className="mt-10 grid gap-4 sm:grid-cols-3">
+      <dl className="mt-12 grid gap-6 border-t border-text/15 pt-8 sm:grid-cols-3">
         {education.coursework.map((c) => (
           <div key={c.group}>
-            <dt className="text-sm font-semibold">{c.group}</dt>
-            <dd className="mt-1 text-sm leading-relaxed text-muted">{c.courses.join(', ')}</dd>
+            <dt className="text-[0.8125rem] font-semibold uppercase tracking-[0.12em]">{c.group}</dt>
+            <dd className="mt-2 text-muted">{c.courses.join(', ')}</dd>
           </div>
         ))}
       </dl>
 
-      <p className="mt-8 text-sm text-muted">{education.abroad}</p>
+      <p className="mt-10 text-sm text-muted">{education.abroad}</p>
     </Section>
   )
 }

@@ -6,37 +6,19 @@ import { notFound, site } from './content'
 function NotFound() {
   const path = typeof location !== 'undefined' ? location.pathname : '/'
   return (
-    <main className="mx-auto flex min-h-svh max-w-5xl items-center px-4 py-16 sm:px-6">
-      <div className="w-full max-w-2xl rounded-xl border border-line bg-surface/70">
-        <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-          <span className="h-3 w-3 rounded-full bg-accent/80" aria-hidden="true" />
-          <span className="h-3 w-3 rounded-full bg-accent-2/70" aria-hidden="true" />
-          <span className="h-3 w-3 rounded-full bg-muted/50" aria-hidden="true" />
-          <span className="ml-3 font-mono text-xs text-muted">julia@vanderbilt ~ zsh</span>
-        </div>
-        <div className="space-y-4 px-4 py-6 font-mono text-sm sm:px-6 sm:py-8 sm:text-base">
-          <p className="text-muted">
-            <span className="text-accent-ink" aria-hidden="true">
-              ❯{' '}
-            </span>
-            cat {path}
-          </p>
-          <h1 className="text-text">
-            zsh: no such file or directory: <span className="break-all">{path}</span>
-          </h1>
-          <p className="sr-only">{notFound.title}</p>
-          <p className="text-muted">
-            <span className="text-accent-ink" aria-hidden="true">
-              ❯{' '}
-            </span>
-            <a href="/" className="text-accent-ink underline underline-offset-4 hover:text-text">
-              {notFound.home}
-            </a>
-            <span className="sr-only"> {notFound.homeLabel}</span>
-          </p>
-        </div>
-      </div>
-      <p className="sr-only">{site.name}</p>
+    <main className="mx-auto flex min-h-svh max-w-content flex-col justify-center px-4 py-16 sm:px-6">
+      <p className="text-[0.8125rem] uppercase tracking-[0.12em] text-muted">{site.name}</p>
+      <h1 className="mt-3 font-display text-5xl font-semibold">{notFound.title}</h1>
+      <p className="mt-4 max-w-[65ch] text-lg text-muted">
+        {notFound.body} <span className="break-all">({path})</span>
+      </p>
+      <a
+        href="/"
+        className="mt-8 inline-flex h-12 w-fit items-center rounded-full bg-accent px-6 font-medium text-bg transition-colors hover:bg-text"
+      >
+        <span aria-hidden="true">←&nbsp;</span>
+        {notFound.home}
+      </a>
     </main>
   )
 }

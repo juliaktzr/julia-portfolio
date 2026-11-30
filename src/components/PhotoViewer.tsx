@@ -70,7 +70,7 @@ export function PhotoViewer({ gallery, onClose }: Props) {
           <div className="flex w-full items-baseline justify-between gap-4">
             <div>
               <p className="font-display text-xl font-semibold sm:text-2xl">{gallery.title}</p>
-              {gallery.subtitle && <p className="font-mono text-xs text-white/60">{gallery.subtitle}</p>}
+              {gallery.subtitle && <p className="text-xs text-white/60">{gallery.subtitle}</p>}
             </div>
             <button
               type="button"
@@ -114,7 +114,7 @@ export function PhotoViewer({ gallery, onClose }: Props) {
                 animate="center"
                 exit="exit"
                 transition={{ duration: reduce ? 0.15 : 0.45, ease }}
-                className="max-h-full max-w-full select-none rounded-lg object-contain shadow-2xl"
+                className="max-h-full max-w-full select-none rounded-xl object-contain shadow-2xl"
               />
             </AnimatePresence>
 
@@ -140,7 +140,7 @@ export function PhotoViewer({ gallery, onClose }: Props) {
             )}
           </div>
 
-          <p className="font-mono text-xs text-white/70" aria-live="polite">
+          <p className="text-xs text-white/70" aria-live="polite">
             {photo.place}
             {count > 1 && ` · ${index + 1} / ${count}`}
           </p>
@@ -162,7 +162,7 @@ export function PhotoViewer({ gallery, onClose }: Props) {
                     }}
                     aria-label={`Show photo ${i + 1} of ${count}`}
                     aria-current={i === index}
-                    className={`block overflow-hidden rounded-md ring-2 transition ${
+                    className={`block overflow-hidden rounded-xl ring-2 transition ${
                       i === index ? 'ring-white' : 'opacity-55 ring-transparent hover:opacity-100'
                     }`}
                   >

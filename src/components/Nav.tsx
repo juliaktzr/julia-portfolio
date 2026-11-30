@@ -42,18 +42,18 @@ export function Nav() {
       onFocus={() => setFocused(true)}
       onBlur={onBlur}
       aria-hidden={shown ? undefined : true}
-      className={`fixed inset-x-0 top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-sm transition-[transform,opacity] duration-300 ease-out motion-reduce:translate-y-0 ${
+      className={`fixed inset-x-0 top-0 z-40 border-b border-line bg-ivory/95 backdrop-blur-sm transition-[transform,opacity] duration-300 ease-out motion-reduce:translate-y-0 ${
         shown ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-full opacity-0'
       }`}
     >
       {/* relative wrapper so the mobile menu can hang below the bar */}
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-xl focus:bg-surface focus:px-3 focus:py-2"
       >
         Skip to content
       </a>
-      <div className="relative mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
+      <div className="relative mx-auto flex h-14 max-w-content items-center justify-between px-4 sm:px-6">
         <a href="/" aria-label={site.name} className="font-display text-xl font-semibold tracking-tight">
           JK<span className="text-accent">.</span>
         </a>
@@ -62,7 +62,7 @@ export function Nav() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm text-muted transition-colors hover:text-text"
+              className="text-[0.9375rem] text-muted transition-colors hover:text-text"
             >
               {item.label}
             </a>

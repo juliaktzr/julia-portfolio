@@ -4,19 +4,16 @@ import { Section } from './Section'
 /** Every role as a plain row: org and dates on the left, title and summary on the right. */
 export function Experience() {
   return (
-    <Section id="experience" eyebrow="Experience" title="Where I’ve worked.">
+    <Section id="experience" title="Experience">
       <ul className="border-t border-line">
         {experience.map((r) => (
-          <li
-            key={r.org}
-            className="grid gap-x-10 gap-y-1 border-b border-line py-5 md:grid-cols-[16rem_1fr]"
-          >
-            <div className="text-sm text-muted">
-              <p className="font-medium text-text">{r.org}</p>
-              <p className="mt-0.5">{r.period}</p>
+          <li key={r.org} className="grid gap-x-8 gap-y-2 border-b border-line py-6 md:grid-cols-12">
+            <div className="md:col-span-4">
+              <p className="font-medium">{r.org}</p>
+              <p className="mt-1 text-[0.8125rem] uppercase tracking-[0.1em] text-muted">{r.period}</p>
             </div>
-            <div>
-              <h3 className="font-semibold leading-snug">
+            <div className="md:col-span-8">
+              <h3 className="font-display text-[1.375rem] font-semibold leading-snug">
                 {r.href ? (
                   <a href={r.href} className="underline-offset-4 hover:text-accent-ink hover:underline">
                     {r.title} <span aria-hidden="true">→</span>
@@ -25,7 +22,7 @@ export function Experience() {
                   r.title
                 )}
               </h3>
-              <p className="mt-1 leading-relaxed text-muted">{r.summary}</p>
+              <p className="mt-1 max-w-[65ch] text-muted">{r.summary}</p>
             </div>
           </li>
         ))}

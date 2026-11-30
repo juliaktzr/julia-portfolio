@@ -1,41 +1,36 @@
 import type { ReactNode } from 'react'
 import { Reveal } from './Reveal'
 
+export type Tone = 'ivory' | 'blush' | 'navy' | 'burgundy'
+
 type Props = {
   id: string
-  eyebrow: string
-  title?: string
+  title: string
   intro?: string
-  introClassName?: string
+  tone?: Tone
   children: ReactNode
   className?: string
 }
 
-/** Shared section frame: mono eyebrow, display title, optional intro. */
-export function Section({ id, eyebrow, title, intro, introClassName = '', children, className = '' }: Props) {
+/** Shared section frame: a full-width band in its tone, a heading, and an optional intro line. */
+export function Section({ id, title, intro, tone = 'ivory', children, className = '' }: Props) {
   return (
-    <section id={id} className={`scroll-mt-20 py-14 sm:py-20 ${className}`} aria-labelledby={`${id}-title`}>
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+    <section
+      id={id}
+      className={`scroll-mt-14 py-10 md:py-[70px] ${tone === 'ivory' ? '' : `tone-${tone}`} ${className}`}
+      aria-labelledby={`${id}-title`}
+    >
+      <div className="mx-auto max-w-content px-4 sm:px-6">
         <Reveal>
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent-ink">
-            <span aria-hidden="true">// </span>
-            {eyebrow}
-          </p>
-          {title && (
-            <h2 id={`${id}-title`} className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-              {title}
-            </h2>
-          )}
-          {!title && (
-            <h2 id={`${id}-title`} className="sr-only">
-              {eyebrow}
-            </h2>
-          )}
-          {intro && (
-            <p className={`mt-4 max-w-2xl text-lg leading-relaxed text-muted ${introClassName}`}>{intro}</p>
-          )}
+          <h2
+            id={`${id}-title`}
+            className="font-display text-[2.25rem] font-semibold leading-tight md:text-5xl"
+          >
+            {title}
+          </h2>
+          {intro && <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-muted">{intro}</p>}
         </Reveal>
-        <Reveal delay={0.1} className="mt-10 print:mt-3">
+        <Reveal delay={0.1} className="mt-8 md:mt-10">
           {children}
         </Reveal>
       </div>

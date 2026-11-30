@@ -24,9 +24,9 @@ const socials: { label: string; href: string; icon: ReactNode; download?: string
 ]
 
 const ease = [0.22, 1, 0.36, 1] as const
-/** When the text starts fading up, after the ring around the portrait has drawn in. */
-const TEXT_START = 1.7
-const TEXT_STEP = 0.16
+/** When the text starts fading up, as the ring around the portrait finishes drawing. */
+const TEXT_START = 0.5
+const TEXT_STEP = 0.1
 
 /** Fade-up entrance for the i-th line of hero text. Reduced motion shows everything at once. */
 function useEnter() {
@@ -47,34 +47,37 @@ export function Hero() {
     // Shorter than the viewport so the top of Selected work shows below it.
     <section
       id="top"
-      className="mx-4 mt-4 flex max-w-6xl flex-col items-center justify-center gap-[clamp(0.75rem,2svh,1.25rem)] rounded-[2.25rem] bg-surface px-4 py-[clamp(1.25rem,4svh,3rem)] text-center sm:mx-6 sm:mt-6 sm:px-6 xl:mx-auto print:mx-0 print:py-6"
+      className="mx-auto flex max-w-content flex-col items-center px-4 pb-14 pt-10 text-center sm:px-6 md:pb-16 md:pt-14 print:py-6"
     >
       <Portrait />
 
-      <m.p {...enter(0)} className="-mb-3 mt-2 font-display text-[1.75rem] italic text-muted">
+      <m.p {...enter(0)} className="mt-6 font-display text-2xl italic text-muted">
         {hero.greeting}
       </m.p>
       <m.h1
         {...enter(1)}
-        className="font-display text-[clamp(3rem,10vw,6.875rem)] font-semibold leading-[0.95] tracking-[-0.04em]"
+        className="mt-1 font-display text-[clamp(3.25rem,9.5vw,6.875rem)] font-semibold leading-[0.95] tracking-[-0.02em]"
       >
         {site.name}
       </m.h1>
-      <m.p {...enter(2)} className="text-sm uppercase tracking-[0.12em] text-muted">
+      <m.p
+        {...enter(2)}
+        className="mt-5 max-w-[46rem] text-[0.8125rem] uppercase leading-relaxed tracking-[0.14em] text-muted"
+      >
         {hero.credential}
       </m.p>
       {/* TODO(Julia): optional one-line tagline in my own words */}
-      <m.p {...enter(3)} className="max-w-[36rem] text-lg leading-relaxed text-text/80">
+      <m.p {...enter(3)} className="mt-5 max-w-[44rem] text-lg leading-relaxed">
         {hero.intro}
       </m.p>
 
-      <m.div {...enter(4)} className="print-hidden mt-1 flex flex-wrap items-center justify-center gap-3">
+      <m.div {...enter(4)} className="print-hidden mt-8 flex flex-wrap items-center justify-center gap-3">
         {hero.buttons.map((b) => (
           <a key={b.label} href={b.href} className={`${btn} ${buttonStyles[b.kind]}`}>
             {b.label}
           </a>
         ))}
-        <span aria-hidden="true" className="mx-1.5 hidden h-7 w-px bg-text/25 sm:block" />
+        <span aria-hidden="true" className="mx-1.5 hidden h-7 w-px bg-line sm:block" />
         <ul className="flex gap-3">
           {socials.map((s) => {
             const external = s.href.startsWith('http')
@@ -108,7 +111,7 @@ function Portrait() {
   const reduce = useReducedMotion() ?? false
   const intro = (props: object) => (reduce ? {} : props)
   return (
-    <div className="hero-portrait group relative flex aspect-square w-full max-w-[clamp(120px,30svh,240px)] shrink-0 items-center justify-center overflow-hidden rounded-full print:hidden">
+    <div className="hero-portrait group relative flex aspect-square w-full max-w-[clamp(150px,24svh,210px)] shrink-0 items-center justify-center overflow-hidden rounded-full print:hidden">
       {!reduce && (
         <svg className="absolute inset-0 -rotate-90" viewBox={`0 0 ${RING} ${RING}`} aria-hidden="true">
           <m.circle
@@ -120,7 +123,7 @@ function Portrait() {
             strokeWidth="1.5"
             initial={{ pathLength: 0, opacity: 0.8 }}
             animate={{ pathLength: 1, opacity: 0 }}
-            transition={{ pathLength: { duration: 1.3, ease }, opacity: { duration: 0.6, delay: 1.2 } }}
+            transition={{ pathLength: { duration: 0.9, ease }, opacity: { duration: 0.5, delay: 0.8 } }}
           />
         </svg>
       )}
@@ -130,7 +133,7 @@ function Portrait() {
         {...intro({
           initial: { opacity: 0 },
           animate: { opacity: 1 },
-          transition: { duration: 0.6, delay: 1.1 },
+          transition: { duration: 0.5, delay: 0.6 },
         })}
       >
         <svg className="hero-dots absolute inset-0" viewBox={`0 0 ${RING} ${RING}`} aria-hidden="true">
@@ -152,7 +155,7 @@ function Portrait() {
         {...intro({
           initial: { opacity: 0, rotate: -40 },
           animate: { opacity: 1, rotate: 0 },
-          transition: { duration: 1.4, delay: 0.8, ease },
+          transition: { duration: 1, delay: 0.4, ease },
         })}
       >
         <svg className="hero-ring absolute inset-0" viewBox={`0 0 ${RING} ${RING}`} aria-hidden="true">
@@ -175,14 +178,14 @@ function Portrait() {
         {...intro({
           initial: { opacity: 0, scale: 0.85 },
           animate: { opacity: 1, scale: 1 },
-          transition: { duration: 0.9, delay: 0.2, ease },
+          transition: { duration: 0.7, delay: 0.1, ease },
         })}
         src={site.headshot}
         alt={site.headshotAlt}
         width={800}
         height={800}
         fetchPriority="high"
-        className="relative h-2/3 w-2/3 rounded-full object-cover object-[50%_30%] shadow-[0_18px_40px_rgb(43_29_23/0.18)]"
+        className="relative h-2/3 w-2/3 rounded-full object-cover object-[50%_30%] shadow-[0_14px_32px_rgb(27_34_54/0.18)]"
       />
     </div>
   )

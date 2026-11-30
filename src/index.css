@@ -1,44 +1,131 @@
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/jetbrains-mono';
-@import '@fontsource-variable/fraunces';
-@import '@fontsource-variable/fraunces/wght-italic.css';
+/* Gambetta (headings) and Switzer (body), from Fontshare under the ITF Free Font License. */
+@font-face {
+  font-family: 'Gambetta';
+  src: url('/fonts/gambetta-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gambetta';
+  src: url('/fonts/gambetta-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gambetta';
+  src: url('/fonts/gambetta-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gambetta';
+  src: url('/fonts/gambetta-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/switzer-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/switzer-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/switzer-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 @import 'tailwindcss';
 
 /* ---------------------------------------------------------------------------
-   Design tokens. Light mode only.
+   Palette. Light mode only. Components use the role names below (--bg, --text,
+   --muted, --accent...); the tone classes swap them for dark bands, so the same
+   component reads correctly on ivory, blush, navy, or burgundy.
+   Contrast (WCAG AA): muted on ivory 6.1, on blush tint 5.4; light muted on
+   navy 7.6; burgundy on ivory 8.3; ivory on burgundy 8.3; blush on navy 10.8.
 --------------------------------------------------------------------------- */
 :root {
-  --bg: #faf6f1;
-  --surface: #f1e8df;
-  --text: #2b1d17;
-  --muted: #6e5850; /* passes WCAG AA on bg and surface */
-  --accent: #b86b77;
-  --accent-ink: #9a4c59; /* darker rose for small text on cream: passes WCAG AA */
-  --accent-2: #8a5a44;
-  --pop: #6e4f7a;
-  --line: rgb(43 29 23 / 0.12);
-  --glow: rgb(184 107 119 / 0.18);
+  --ivory: #f7f2ec;
+  --navy: #1b2236;
+  --burgundy: #7a2e3a;
+  --blush: #ebcfcb;
+  --line: #ddd3ca;
+  --blush-tint: #f2e2dd;
+
+  --bg: var(--ivory);
+  --surface: var(--blush-tint);
+  --text: var(--navy);
+  --muted: #565b6d;
+  --accent: var(--burgundy);
+  --accent-ink: var(--burgundy);
 
   color-scheme: light;
 }
 
+.tone-blush {
+  --bg: var(--blush-tint);
+  --surface: var(--ivory);
+  background-color: var(--blush-tint);
+}
+
+.tone-navy {
+  --bg: var(--navy);
+  --surface: #242d45;
+  --text: var(--ivory);
+  --muted: #aeb3c2;
+  --accent: var(--blush);
+  --accent-ink: var(--blush);
+  --line: rgb(247 242 236 / 0.16);
+  background-color: var(--navy);
+  color: var(--ivory);
+}
+
+.tone-burgundy {
+  --bg: var(--burgundy);
+  --text: var(--ivory);
+  --muted: var(--blush);
+  --accent: var(--blush);
+  --accent-ink: var(--blush);
+  --line: rgb(247 242 236 / 0.22);
+  background-color: var(--burgundy);
+  color: var(--ivory);
+}
+
 /* Expose tokens to Tailwind utilities: bg-bg, text-muted, border-line, font-display... */
 @theme inline {
+  --color-ivory: var(--ivory);
+  --color-navy: var(--navy);
+  --color-burgundy: var(--burgundy);
+  --color-blush: var(--blush);
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
-  --color-accent-2: var(--accent-2);
-  --color-pop: var(--pop);
   --color-line: var(--line);
 
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
-  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Switzer', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Gambetta', Georgia, 'Times New Roman', serif;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* max-w-content: the page's content width. */
+  --container-content: 70rem;
 }
 
 @layer base {
@@ -56,16 +143,15 @@
     background-color: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    transition:
-      background-color 250ms ease,
-      color 250ms ease;
   }
 
   ::selection {
-    background: var(--accent);
-    color: #faf6f1;
+    background: var(--burgundy);
+    color: var(--ivory);
   }
 
   /* Visible, consistent focus for keyboard users. */
@@ -76,33 +162,24 @@
   }
 }
 
-@layer utilities {
-  .font-display {
-    font-family: var(--font-display);
-    font-variation-settings:
-      'opsz' 144,
-      'SOFT' 30,
-      'WONK' 1;
-  }
-}
-
 /* ---------------------------------------------------------------------------
    Print: one clean light document. Hide chrome and decoration, expand
    everything, show link targets, tighten spacing.
 --------------------------------------------------------------------------- */
 @media print {
-  :root {
+  :root,
+  .tone-blush,
+  .tone-navy,
+  .tone-burgundy {
     --bg: #ffffff;
     --surface: #ffffff;
-    --text: #1a1310;
-    --muted: #4a3b34;
-    --accent: #9a4c59;
-    --accent-ink: #9a4c59;
-    --accent-2: #8a5a44;
-    --pop: #6e4f7a;
+    --text: #1b2236;
+    --muted: #444a5c;
+    --accent: #7a2e3a;
+    --accent-ink: #7a2e3a;
     --line: rgb(0 0 0 / 0.2);
-    --glow: transparent;
-    color-scheme: light;
+    background: #fff !important;
+    color: var(--text) !important;
   }
 
   @page {
@@ -137,7 +214,7 @@
     display: none !important;
   }
 
-  .max-w-5xl {
+  .max-w-content {
     max-width: none !important;
   }
 
@@ -178,7 +255,6 @@
   a[href^='http']::after,
   a[href^='mailto:']::after {
     content: ' (' attr(href) ')';
-    font-family: var(--font-mono);
     font-size: 0.85em;
     color: var(--muted);
   }

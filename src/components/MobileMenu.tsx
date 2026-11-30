@@ -56,16 +56,16 @@ export function MobileMenu({ open, setOpen }: Props) {
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 1, transition: { duration: 0 } } : { opacity: 0, y: -6 }}
             transition={{ duration: 0.18 }}
-            className="absolute inset-x-0 top-full border-b border-line bg-bg/95 backdrop-blur"
+            className="absolute inset-x-0 top-full border-b border-line bg-ivory/95 backdrop-blur"
           >
-            <ul className="mx-auto max-w-5xl px-4 py-2 sm:px-6">
+            <ul className="mx-auto max-w-content px-4 py-2 sm:px-6">
               {nav.map((item, i) => (
                 <li key={item.href}>
                   <a
                     ref={i === 0 ? firstLink : undefined}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="block rounded-md px-2 py-3 text-base text-text hover:bg-surface"
+                    className="block rounded-xl px-2 py-3 text-base text-text hover:bg-surface"
                   >
                     {item.label}
                   </a>

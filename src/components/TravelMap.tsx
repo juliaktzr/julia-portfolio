@@ -153,17 +153,14 @@ export function TravelMap({ active, onActive, onOpen }: Props) {
   })
 
   return (
-    <figure
-      ref={figureRef}
-      className="print-hidden overflow-hidden rounded-xl border border-line bg-surface/60"
-    >
-      <div className="grid lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <div ref={boxRef} className="relative border-b border-line bg-bg/60 lg:min-h-[28rem] lg:border-b-0 lg:border-r">
+    <figure ref={figureRef} className="print-hidden overflow-hidden rounded-xl bg-surface">
+      <div>
+        <div ref={boxRef} className="relative border-b border-line bg-bg/60">
           {/* From lg up the map fills its column, cropping open sea at the sides. */}
           <svg
             viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
             preserveAspectRatio="xMidYMid slice"
-            className="block h-auto w-full lg:absolute lg:inset-0 lg:h-full"
+            className="block h-auto w-full"
             role="img"
             aria-label={`Map of Europe with routes from ${travel.home} to ${trips.map((t) => t.group.map((g) => g.city).join(' and ')).join(', ')}`}
           >
@@ -217,7 +214,7 @@ export function TravelMap({ active, onActive, onOpen }: Props) {
               <text
                 x={origin[0] + 12}
                 y={origin[1] + 5}
-                className="fill-text font-mono text-[26px] font-semibold sm:text-[18px] md:text-[15px]"
+                className="fill-text font-sans text-[26px] font-semibold"
                 paintOrder="stroke"
                 stroke="var(--bg)"
                 strokeWidth={4}
@@ -244,7 +241,7 @@ export function TravelMap({ active, onActive, onOpen }: Props) {
           {current && tip && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute z-10 overflow-hidden rounded-lg border border-line bg-bg shadow-lg"
+              className="pointer-events-none absolute z-10 overflow-hidden rounded-xl border border-line bg-bg shadow-lg"
               style={{
                 left: tipLeft,
                 width: tipWidth,
@@ -261,10 +258,10 @@ export function TravelMap({ active, onActive, onOpen }: Props) {
                         alt=""
                         width={ph.width}
                         height={ph.height}
-                        className={`block w-full rounded-md object-cover ${preview.length === 1 ? 'h-36' : 'h-32'}`}
+                        className={`block w-full rounded-xl object-cover ${preview.length === 1 ? 'h-36' : 'h-32'}`}
                       />
                       {extra > 0 && i === preview.length - 1 && (
-                        <span className="absolute inset-0 flex items-center justify-center rounded-md bg-black/50 font-mono text-sm font-semibold text-white">
+                        <span className="absolute inset-0 flex items-center justify-center rounded-xl bg-black/50 text-sm font-semibold text-white">
                           +{extra}
                         </span>
                       )}
@@ -276,7 +273,7 @@ export function TravelMap({ active, onActive, onOpen }: Props) {
                 <span className="block text-sm font-semibold text-text">
                   {group.map((g) => g.city).join(', ')}
                 </span>
-                <span className="font-mono text-xs text-muted">
+                <span className="text-xs text-muted">
                   {current.city === home.city ? 'Home base' : current.country}
                 </span>
               </p>
@@ -284,11 +281,11 @@ export function TravelMap({ active, onActive, onOpen }: Props) {
           )}
         </div>
 
-        <figcaption className="p-5 sm:p-6">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">{travel.label}</p>
-          <p className="mt-2 font-display text-2xl font-semibold tracking-tight">{travel.title}</p>
+        <figcaption className="p-5">
+          <p className="text-[0.8125rem] uppercase tracking-[0.12em] text-muted">{travel.label}</p>
+          <p className="mt-1 font-display text-[1.375rem] font-semibold">{travel.title}</p>
           <p className="mt-1 text-sm text-muted">{travel.caption}</p>
-          <ul className="mt-5 flex flex-wrap gap-1.5 text-sm" onMouseLeave={() => onActive(null)}>
+          <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-sm" onMouseLeave={() => onActive(null)}>
             {cities.map((p) => (
               <li key={p.city}>
                 <button
@@ -299,12 +296,12 @@ export function TravelMap({ active, onActive, onOpen }: Props) {
                   onBlur={() => onActive(null)}
                   onClick={() => select(p.city)}
                   aria-pressed={active === p.city}
-                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs transition-colors ${
+                  className={`inline-flex items-center gap-1 underline-offset-4 transition-colors hover:text-accent-ink hover:underline ${
                     active === p.city
-                      ? 'border-accent bg-accent text-bg'
+                      ? 'font-semibold text-accent-ink underline'
                       : activeLead && leadOf(p.city) === activeLead
-                        ? 'border-accent bg-accent/15 text-text'
-                        : 'border-line bg-bg/70 text-text hover:border-accent'
+                        ? 'text-accent-ink'
+                        : 'text-text'
                   }`}
                 >
                   {p.city}

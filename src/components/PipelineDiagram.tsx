@@ -6,25 +6,17 @@ import type { PipelineStep } from '../content'
  */
 export function PipelineDiagram({ title, steps }: { title: string; steps: PipelineStep[] }) {
   return (
-    <figure className="flex h-full flex-col justify-center rounded-xl border border-line bg-surface/60 p-4 sm:p-5">
-      <figcaption className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-accent-ink">
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-        {title}
-      </figcaption>
+    <figure className="flex h-full flex-col justify-center rounded-xl bg-surface p-4 sm:p-6">
+      <figcaption className="mb-4 text-xs uppercase tracking-[0.14em] text-accent-ink">{title}</figcaption>
       <ol className="flex flex-col sm:flex-row sm:items-stretch">
         {steps.map((s, i) => (
           <li key={s.name} className="flex flex-1 flex-col sm:flex-row sm:items-center">
             <div
-              className={`flex h-full flex-1 flex-col rounded-lg border px-3 py-2.5 ${
+              className={`flex h-full flex-1 flex-col rounded-xl border px-3 py-2.5 ${
                 s.highlight ? 'border-accent bg-bg' : 'border-line bg-bg/60'
               }`}
             >
-              <span className="flex items-baseline gap-1.5">
-                <span aria-hidden="true" className="font-mono text-xs text-accent-ink">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="text-sm font-medium leading-snug">{s.name}</span>
-              </span>
+              <span className="text-sm font-medium leading-snug">{s.name}</span>
               <span className="mt-1 text-[0.8125rem] leading-snug text-muted">{s.desc}</span>
             </div>
             {i < steps.length - 1 && (

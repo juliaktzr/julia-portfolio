@@ -135,7 +135,7 @@ function useDocTitle(title: string) {
 }
 
 function Page({ children }: { children: ReactNode }) {
-  return <article className="mx-auto max-w-5xl px-4 pb-20 pt-24 sm:px-6 sm:pt-28">{children}</article>
+  return <article className="mx-auto max-w-content px-4 pb-20 pt-24 sm:px-6 sm:pt-28">{children}</article>
 }
 
 function Header({

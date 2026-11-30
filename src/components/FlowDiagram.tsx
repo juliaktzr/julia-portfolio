@@ -75,7 +75,7 @@ export function FlowDiagram() {
   const collapsed = shown >= COLLAPSE
 
   return (
-    <figure className="print-hidden rounded-xl border border-line bg-surface/60 p-4 sm:p-6">
+    <figure className="print-hidden rounded-xl bg-surface p-4 sm:p-6">
       <figcaption className="sr-only">
         Before: {caseStudy.before.steps.join(', ')}, taking {caseStudy.before.time}. After: a guided chat,{' '}
         {caseStudy.after.time}. {caseStudy.after.tag}: {chat.map((l) => l.text).join(' ')}
@@ -96,8 +96,8 @@ export function FlowDiagram() {
           className={`h-px flex-1 transition-colors duration-500 ${collapsed ? 'bg-accent/60' : 'bg-line'}`}
         />
         <span
-          className={`font-mono text-xs uppercase tracking-[0.18em] transition-colors duration-500 ${
-            collapsed ? 'text-accent-ink' : 'text-muted/60'
+          className={`text-xs uppercase tracking-[0.14em] transition-colors duration-500 ${
+            collapsed ? 'text-accent-ink' : 'text-muted'
           }`}
         >
           rebuilt as
@@ -116,7 +116,7 @@ export function FlowDiagram() {
 
       {!reduce && (
         <div className="print-hidden mt-5 flex items-center justify-between gap-3 border-t border-line pt-4">
-          <span className="font-mono text-xs text-muted" aria-live="polite">
+          <span className="text-sm text-muted" aria-live="polite">
             {running ? 'Running' : 'Done'}
           </span>
           {running ? (
@@ -138,7 +138,7 @@ export function FlowDiagram() {
 }
 
 const btn =
-  'inline-flex h-8 items-center gap-1.5 rounded-md border border-line px-3 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent-ink'
+  'inline-flex h-9 items-center gap-1.5 rounded-full border border-text/30 px-4 text-sm text-muted transition-colors hover:border-accent hover:text-accent-ink'
 
 type RowProps = {
   label: string
@@ -155,13 +155,11 @@ function Row({ label, steps, note, tone, lit, noteShown, collapsed }: RowProps) 
   return (
     <div aria-hidden="true">
       <div className="mb-3 flex items-baseline justify-between gap-3">
-        <span
-          className={`font-mono text-xs uppercase tracking-[0.18em] ${accent ? 'text-accent-ink' : 'text-muted'}`}
-        >
+        <span className={`text-xs uppercase tracking-[0.14em] ${accent ? 'text-accent-ink' : 'text-muted'}`}>
           {label}
         </span>
         <span
-          className={`font-mono text-xs transition-opacity duration-500 ${accent ? 'text-accent-ink' : 'text-muted'} ${
+          className={`text-sm transition-opacity duration-500 ${accent ? 'text-accent-ink' : 'text-muted'} ${
             noteShown ? 'opacity-100' : 'opacity-0'
           }`}
         >
@@ -179,7 +177,7 @@ function Row({ label, steps, note, tone, lit, noteShown, collapsed }: RowProps) 
             ? accent
               ? 'border-accent/70 bg-bg text-text'
               : collapsed
-                ? 'border-dashed border-accent-2/50 bg-bg/60 text-muted line-through decoration-accent-2/70'
+                ? 'border-dashed border-text/25 bg-bg/60 text-muted line-through decoration-accent/60'
                 : 'border-text/30 bg-bg/80 text-text'
             : 'border-line bg-bg/30 text-muted'
           const line =
@@ -191,13 +189,10 @@ function Row({ label, steps, note, tone, lit, noteShown, collapsed }: RowProps) 
           return (
             <li key={step} className="flex flex-1 flex-col sm:flex-row sm:items-center">
               <div
-                className={`flex min-h-[3.25rem] flex-1 items-center rounded-lg border px-3 py-2 text-sm leading-snug transition-[border-color,background-color,color,transform] duration-400 ${box} ${
+                className={`flex min-h-[3.25rem] flex-1 items-center rounded-xl border px-3 py-2 text-sm leading-snug transition-[border-color,background-color,color,transform] duration-400 ${box} ${
                   on ? 'translate-y-0' : 'translate-y-1'
                 }`}
               >
-                <span className={`mr-2 font-mono text-xs ${on && accent ? 'text-accent-ink' : 'text-muted'}`}>
-                  {String(i + 1).padStart(2, '0')}
-                </span>
                 {step}
               </div>
               {i < steps.length - 1 && (
@@ -230,27 +225,20 @@ function ChatDemo({ lines, active, typed, noteShown }: ChatProps) {
     <div aria-hidden="true">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <span className="flex items-baseline gap-2">
-          <span className="font-mono text-xs uppercase tracking-[0.18em] text-accent-ink">
-            {caseStudy.after.label}
-          </span>
-          <span className="rounded-full border border-line px-2 py-px font-mono text-xs text-muted">
-            {caseStudy.after.tag}
-          </span>
+          <span className="text-xs uppercase tracking-[0.14em] text-accent-ink">{caseStudy.after.label}</span>
+          <span className="text-sm text-muted">({caseStudy.after.tag.toLowerCase()})</span>
         </span>
         <span
-          className={`font-mono text-xs text-accent-ink transition-opacity duration-500 ${
+          className={`text-sm text-accent-ink transition-opacity duration-500 ${
             noteShown ? 'opacity-100' : 'opacity-0'
           }`}
         >
           {caseStudy.after.time}
         </span>
       </div>
-      <div className="overflow-hidden rounded-lg border border-line bg-bg/60">
+      <div className="overflow-hidden rounded-xl border border-line bg-bg/60">
         <div className="flex items-center gap-2 border-b border-line px-3 py-2">
-          <span className="h-2 w-2 rounded-full bg-accent/80" />
-          <span className="h-2 w-2 rounded-full bg-accent-2/70" />
-          <span className="h-2 w-2 rounded-full bg-muted/50" />
-          <span className="ml-1.5 font-mono text-xs text-muted">guided sizing chat</span>
+          <span className="text-xs text-muted">Guided sizing chat</span>
         </div>
         <ol className="flex flex-col gap-2.5 p-3 sm:p-4">
           {lines.map((line, i) => {
@@ -266,7 +254,7 @@ function ChatDemo({ lines, active, typed, noteShown }: ChatProps) {
                 }`}
               >
                 {line.from === 'status' ? (
-                  <span className="flex items-center gap-2 py-1 font-mono text-xs text-muted">
+                  <span className="flex items-center gap-2 py-1 text-xs text-muted">
                     <span
                       className={`h-1.5 w-1.5 rounded-full bg-accent ${state === 'typing' ? 'animate-pulse' : ''}`}
                     />
@@ -274,10 +262,10 @@ function ChatDemo({ lines, active, typed, noteShown }: ChatProps) {
                   </span>
                 ) : (
                   <span
-                    className={`max-w-[85%] rounded-2xl px-3.5 py-2 text-sm leading-snug ${
+                    className={`max-w-[85%] rounded-xl px-3.5 py-2 text-sm leading-snug ${
                       line.from === 'user'
-                        ? 'rounded-br-md bg-text text-bg'
-                        : `rounded-bl-md border bg-surface text-text ${last ? 'border-accent/70 font-medium' : 'border-line'}`
+                        ? 'bg-text text-bg'
+                        : `border bg-surface text-text ${last ? 'border-accent/70 font-medium' : 'border-line'}`
                     }`}
                   >
                     {thinking ? (
