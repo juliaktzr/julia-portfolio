@@ -9,8 +9,6 @@
 export const site = {
   name: 'Julia Kantzer',
   firstName: 'Julia',
-  role: 'AI Solutions, Strategy, and Technical Programs',
-  tagline: 'Making AI useful.',
   location: 'Nashville, TN',
   email: 'juliakantzer@gmail.com',
   linkedin: 'https://www.linkedin.com/in/julia-kantzer/',
@@ -20,35 +18,26 @@ export const site = {
   headshot: '/headshot.jpg',
   headshotAlt: 'Julia Kantzer smiling, wearing a dark blazer',
   siteUrl: 'https://www.juliakantzer.com',
-  description:
-    'Julia Kantzer starts Vanderbilt’s M.S. in Business and Technology in fall 2027. She studies CS and Applied Math at Vanderbilt and builds AI tools at Pegasystems, where her team now sizes infrastructure in under 40 minutes instead of 40 hours.',
 }
 
 export const hero = {
-  meta: 'Vanderbilt M.S. in Business and Technology ’28, B.S. CS and B.A. Applied Math ’27',
-  status: 'Currently at Pegasystems',
   greeting: 'Hi, I’m',
+  credential: 'Vanderbilt · B.S. Computer Science + B.A. Applied Math ’27 · M.S. Business & Technology ’28',
   intro:
-    'Starting Vanderbilt’s M.S. in Business and Technology in New York in fall 2027. Until then, I’m finishing CS and Applied Math and building AI tools at Pegasystems. I’m looking for a summer 2027 internship and full-time roles starting in 2028, where I can help teams figure out what’s worth building, then build it.',
+    'CS and Applied Math at Vanderbilt, building AI tools at Pegasystems. Starting Vanderbilt’s M.S. in Business and Technology in fall 2027.',
   /** Words on the ring that circles the headshot. */
-  ring: ['Vanderbilt M.S. ’28', 'Business + Tech', 'CS + Applied Math', 'AI Solutions', 'Strategy'],
+  ring: ['CS + Applied Math', 'Vanderbilt', 'Business + Tech', 'AI Solutions'],
   buttons: [
-    { label: 'See my work', href: '#experience', kind: 'primary' as const },
+    { label: 'See my work', href: '#work', kind: 'primary' as const },
     { label: 'Let’s talk', href: '#contact', kind: 'secondary' as const },
   ],
-  places: {
-    label: 'Where I’ve worked and studied',
-    items: ['Pegasystems', 'Vanderbilt', 'LEAR Lab', 'Handshake AI', 'UC3M Madrid'],
-  },
 }
 
 export const nav = [
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
+  { label: 'Work', href: '#work' },
   { label: 'Education', href: '#education' },
-  { label: 'Leadership', href: '#leadership' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Interests', href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -110,32 +99,63 @@ export type PipelineStep = { name: string; desc: string; highlight?: boolean }
 
 /** Projects section, after Experience. The Pega case study lives under Experience instead. */
 export const work = {
-  id: 'projects',
-  eyebrow: 'Projects',
+  id: 'work',
+  eyebrow: 'Selected work',
   title: 'What I’ve been building.',
 }
 
-/** The case study shown under the Pegasystems role in Experience rather than in Projects. */
-export const EXPERIENCE_CASE_STUDY_ID = 'work-pega'
-/** Fired to open that case study (it starts collapsed), e.g. from the command palette. */
-export const OPEN_CASE_STUDY_EVENT = 'open-case-study'
+/** The two large cards at the top of Selected work. Each links to its case study page. */
+export type FeaturedWork = {
+  name: string
+  href: string
+  image: { src: string; alt: string; width: number; height: number }
+  meta: string
+  title: string
+  proof: string
+  tools: string[]
+  /** Extra outside link shown beside "Read case study". */
+  external?: { label: string; href: string }
+}
 
-/** Smaller projects, shown as compact cards after the case studies. */
+export const featuredWork: FeaturedWork[] = [
+  {
+    name: 'Pegasystems',
+    href: '/work/pega',
+    image: {
+      src: '/work/pega-presentation.webp',
+      alt: 'Julia smiling beside a Pega podium in front of a screen showing her slide, My Summer at Pega',
+      width: 1200,
+      height: 1086,
+    },
+    meta: 'Technology Architect Consulting Intern · 2026',
+    title: 'An AI-guided infrastructure sizing tool',
+    proof: '~40 hours to under 40 minutes · within 5% of the legacy model',
+    tools: ['Python', 'React', 'Claude Code', 'MCP'],
+  },
+  {
+    name: 'Witness to History',
+    href: '/work/witness-to-history',
+    image: {
+      src: '/work/witness-conversation.webp',
+      alt: 'A conversation with Mr. Hale, a 1775 shopkeeper, who explains his dilemma over the boycott, with a cited source and three questions the student can ask',
+      width: 1200,
+      height: 953,
+    },
+    meta: 'Lead engineer · 2026',
+    title: 'A history game where students make the decisions',
+    proof: 'Team of 6 · 4 non-technical authors · every fact sourced',
+    tools: ['React', 'Vite', 'Google Sheets', 'Vercel'],
+    external: { label: 'Play', href: 'https://witness-to-history.vercel.app/' },
+  },
+]
+
+/** Compact cards under the featured work. */
 export type SideProject = {
   name: string
-  kind: string
-  period: string
-  /** One line under the name that says what it is for. */
-  tagline: string
-  /** Key numbers shown as chips under the tagline. */
-  stats?: string[]
-  problem: string
-  solution: string
-  /** Product decisions, shown as a short list. */
-  decisions: string[]
-  stack: string[]
-  links?: CaseStudyLink[]
-  image?: { src: string; alt: string; width: number; height: number }
+  line: string
+  decision: string
+  link: { label: string; href: string }
+  image: { src: string; alt: string; width: number; height: number }
 }
 
 export const sideProjects = {
@@ -143,24 +163,9 @@ export const sideProjects = {
   items: [
     {
       name: 'Networking Dashboard',
-      kind: 'Web app',
-      period: 'November 2026',
-      tagline: 'A personal CRM that says who to reach out to today.',
-      stats: ['8 relationship stages', 'Works on phone and laptop'],
-      problem:
-        'Networking means dozens of cold emails, follow-ups, coffee chats, and thank-you notes, each on its own clock. In a spreadsheet, it’s easy to miss a follow-up or forget a thank-you.',
-      solution:
-        'You log emails, calls, and notes as they happen. The dashboard works out where each relationship stands and what’s due next, whether that’s a follow-up, a thank-you, a check-in, or a call to log. Overdue items go to the top of a daily action queue.',
-      decisions: [
-        'Each contact’s stage comes from the activity log instead of being set by hand, so it can’t go out of date',
-        'Passwordless sign-in with an emailed code, with data synced across phone and laptop',
-        'Installs to a phone’s home screen, with an optional weekday-morning email of what’s due',
-        'A demo with made-up contacts, so anyone can try it without signing up',
-      ],
-      stack: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Vercel'],
-      links: [
-        { label: 'Try the demo', href: 'https://networking-dashboard-tan.vercel.app/?demo', kind: 'primary' },
-      ],
+      line: 'A personal CRM that tells you who to reach out to today.',
+      decision: 'Each contact’s stage comes from the activity log, so it never goes stale.',
+      link: { label: 'Try the demo', href: 'https://networking-dashboard-tan.vercel.app/?demo' },
       image: {
         src: '/work/networking-dashboard.webp',
         alt: 'The Networking Dashboard on a phone in demo mode, showing 17 actions due and an action queue of overdue thank-yous and calls to log, with made-up contacts',
@@ -170,22 +175,9 @@ export const sideProjects = {
     },
     {
       name: 'Applied',
-      kind: 'Chrome extension',
-      period: 'October 2026',
-      tagline: 'A job tracker that fills itself in.',
-      stats: ['6 job boards detected', 'No account needed'],
-      problem:
-        'Keeping a job tracker meant clicking away from every posting to a separate page and copying the title, company, and link over by hand. That extra step was easy to skip.',
-      solution:
-        'Applied removes the step. It notices job postings as I browse and marks them as applied when a confirmation page shows up, so the tracker updates itself. I only open it to change a status.',
-      decisions: [
-        'Automatic first: detects postings on Workday, LinkedIn, Handshake, Greenhouse, Lever, Ashby, and most company career pages',
-        'A one-click “Mark this page as applied” for anything detection misses',
-        'Counts for applied, interviews, offers, and rejections, so the whole pipeline is visible at a glance',
-        'No account and no server, so there’s nothing to sign up for and job data never leaves the browser',
-      ],
-      stack: ['JavaScript', 'Chrome Manifest V3', 'chrome.storage'],
-      links: [{ label: 'Source', href: 'https://github.com/juliaktzr/applied-tracker', kind: 'secondary' }],
+      line: 'A job tracker that fills itself in.',
+      decision: 'No account and no server, so job data never leaves the browser.',
+      link: { label: 'Source', href: 'https://github.com/juliaktzr/applied-tracker' },
       image: {
         src: '/work/applied-popup.webp',
         alt: 'The Applied popup showing counts for applied, interviews, offers, and rejections above a list of tracked jobs, with job details blurred',
@@ -327,32 +319,27 @@ export const caseStudies: CaseStudy[] = [
 ]
 
 /* -------------------------------------------------------------------------
-   Experience timeline
+   Experience
 ------------------------------------------------------------------------- */
 export type Role = {
   org: string
-  /** Name on the timeline bar. */
-  short: string
   title: string
   location?: string
   period: string
-  start: string // YYYY-MM
-  end?: string // YYYY-MM, omitted while the role is current
-  tag: 'Engineering' | 'Research' | 'AI evaluation' | 'Teaching'
   summary: string
   bullets: string[]
+  /** Case study page for this role. */
+  href?: string
 }
 
-/** Same order as the resume: current roles first, then by end date. The timeline sorts by start. */
+/** Shown in this order: current roles first. */
 export const experience: Role[] = [
   {
     org: 'Pegasystems',
-    short: 'Pegasystems',
     title: PEGA_TITLE,
     location: 'Waltham, MA (now remote)',
+    href: '/work/pega',
     period: 'June 2026 to Present',
-    start: '2026-06',
-    tag: 'Engineering',
     summary: 'Built an AI-guided sizing tool for the Government Consulting team.',
     bullets: [
       'Rebuilt the Government Consulting team’s Excel-based infrastructure sizing model as a Python engine that matches the original within 5% across 12 test cases.',
@@ -363,12 +350,9 @@ export const experience: Role[] = [
   },
   {
     org: 'Language and Education Analytics Research Lab',
-    short: 'LEAR Lab',
     title: 'Research Assistant, Strategy and Product Manager',
     location: 'Nashville, TN',
     period: 'September 2024 to Present',
-    start: '2024-09',
-    tag: 'Research',
     summary: 'Product and strategy work on iTELL, an AI textbook platform in 25+ deployments.',
     bullets: [
       'Work with engineers and PhD researchers on iTELL, the lab’s AI-powered textbook platform, and help make product and strategy decisions as it has grown to 25+ deployments.',
@@ -377,29 +361,10 @@ export const experience: Role[] = [
     ],
   },
   {
-    org: 'Vanderbilt School of Engineering',
-    short: 'CS1101 TA',
-    title: 'Teaching Assistant, CS1101',
-    location: 'Nashville, TN',
-    period: 'January 2025 to December 2025',
-    start: '2025-01',
-    end: '2025-12',
-    tag: 'Teaching',
-    summary: 'Helped 150+ intro CS students and flagged common sticking points to faculty.',
-    bullets: [
-      'Helped 150+ students in Vanderbilt’s intro computer science course, breaking hard concepts into steps they could follow.',
-      'Noticed where students kept getting stuck in office hours and brought those patterns to faculty, which led to changes in the course materials.',
-    ],
-  },
-  {
     org: 'Handshake AI',
-    short: 'Handshake AI',
     title: 'MOVE Fellow',
     location: 'Remote',
     period: 'August 2025 to October 2025',
-    start: '2025-08',
-    end: '2025-10',
-    tag: 'AI evaluation',
     summary: 'Evaluated AI outputs for a confidential training project with a leading AI lab.',
     bullets: [
       'Chosen for a selective fellowship supporting a confidential AI training project with a leading research lab.',
@@ -408,18 +373,25 @@ export const experience: Role[] = [
   },
   {
     org: 'Transmodal Corporation',
-    short: 'Transmodal',
     title: 'Software QA Intern',
     location: 'Ramsey, NJ',
     period: 'May 2025 to August 2025',
-    start: '2025-05',
-    end: '2025-08',
-    tag: 'Engineering',
     summary: 'Tested invoice-validation software used by global importers.',
     bullets: [
       'Wrote and ran test plans for commercial invoice-validation software used by global importers.',
       'Built test data and edge-case scenarios that caught validation failures.',
       'Sent weekly QA reports that helped engineers decide what to fix first and kept changing requirements clear.',
+    ],
+  },
+  {
+    org: 'Vanderbilt School of Engineering',
+    title: 'Teaching Assistant, CS1101',
+    location: 'Nashville, TN',
+    period: 'January 2025 to December 2025',
+    summary: 'Helped 150+ intro CS students and flagged common sticking points to faculty.',
+    bullets: [
+      'Helped 150+ students in Vanderbilt’s intro computer science course, breaking hard concepts into steps they could follow.',
+      'Noticed where students kept getting stuck in office hours and brought those patterns to faculty, which led to changes in the course materials.',
     ],
   },
 ]
@@ -431,53 +403,32 @@ export const education = {
   id: 'education',
   eyebrow: 'Education',
   title: 'Where I study.',
-  schools: [
+  // TODO(Julia): rewrite in my voice if needed
+  intro: 'I study how to build technology and how organizations decide what to build.',
+  /** Shown left to right as a path, undergrad first. */
+  degrees: [
     {
-      name: 'Vanderbilt University',
-      programs: [
-        {
-          location: 'New York, NY',
-          period: 'August 2027 to May 2028',
-          degree: 'M.S. Business and Technology',
-          detail: 'Part of the program’s inaugural cohort, as an Innovator Scholar.',
-        },
-      ],
-      logo: '/logos/vanderbilt.png',
-      logoAlt: 'Vanderbilt University',
-      logoStyle: 'mark' as const,
+      degree: 'B.S. Computer Science + B.A. Applied Mathematics',
+      school: 'Vanderbilt',
+      period: '2023 to 2027',
+      location: 'Nashville',
+      detail: 'Minors: Human and Organizational Development, Scientific Computing.',
     },
     {
-      name: 'Vanderbilt University',
-      programs: [
-        {
-          location: 'Nashville, TN',
-          period: 'August 2023 to May 2027',
-          degree: 'B.S. Computer Science, B.A. Applied Mathematics',
-          detail: 'Minors in Human and Organizational Development and Scientific Computing.',
-          coursework:
-            'Relevant coursework: Algorithms, Intermediate Software Design, Operating Systems, User Interface Design, Group Work Leadership.',
-        },
-      ],
-      logo: '/logos/vanderbilt.png',
-      logoAlt: 'Vanderbilt University',
-      logoStyle: 'mark' as const,
-    },
-    {
-      name: 'Universidad Carlos III de Madrid (UC3M)',
-      programs: [
-        {
-          location: 'Madrid, Spain',
-          period: 'January 2026 to May 2026',
-          degree: 'Study abroad',
-          detail:
-            'Took Logic, Applied Machine Learning, and Databases. Spent five months living in Madrid and traveled to 10 countries.',
-        },
-      ],
-      logo: '/logos/uc3m.svg',
-      logoAlt: 'Universidad Carlos III de Madrid',
-      logoStyle: 'seal' as const,
+      degree: 'M.S. Business and Technology',
+      school: 'Vanderbilt',
+      period: '2027 to 2028',
+      location: 'New York',
+      highlight: 'Inaugural cohort · Innovator Scholar',
     },
   ],
+  coursework: [
+    { group: 'Build', courses: ['Algorithms', 'Operating Systems', 'Intermediate Software Design'] },
+    { group: 'Design', courses: ['User Interface Design', 'Web Design and UX'] },
+    { group: 'Lead', courses: ['Group Work Leadership'] },
+  ],
+  abroad:
+    'Study abroad: Universidad Carlos III de Madrid, spring 2026. Logic, Applied Machine Learning, Databases.',
 }
 
 /* -------------------------------------------------------------------------
@@ -485,47 +436,10 @@ export const education = {
 ------------------------------------------------------------------------- */
 export const about = {
   id: 'about',
-  eyebrow: 'Interests',
+  eyebrow: 'About',
   title: 'Beyond the tech.',
-  intro:
-    'If you want to know me outside of work, I love reading, cooking, traveling, and photography. Here are some places I explored during my semester in Madrid.',
-  hobbies: ['Reading', 'Cooking', 'Traveling', 'Photography'],
-  /** Cards under the travel map. */
-  /** The first photo shows large; the rest stack beside it. */
-  favoritePhotos: {
-    label: 'Favorite photos',
-    photos: [
-      {
-        src: '/photos/interlaken-2.webp',
-        place: 'Interlaken, Switzerland',
-        alt: 'Paragliders on a snowy slope above Alpine peaks and a valley of clouds',
-        width: 750,
-        height: 1000,
-      },
-      {
-        src: '/photos/boston-2.webp',
-        place: 'Boston, Massachusetts',
-        alt: 'Benches by the river with sailboats and the city skyline',
-        width: 750,
-        height: 1000,
-      },
-      {
-        src: '/photos/boston-1.webp',
-        place: 'Boston, Massachusetts',
-        alt: 'A ball field at golden hour with the city in the distance',
-        width: 750,
-        height: 1000,
-      },
-    ] as Photo[],
-  },
-  languages: {
-    label: 'Languages',
-    items: [
-      { hello: 'Hello', name: 'English', level: 'Native' },
-      { hello: 'Hola', name: 'Spanish', level: 'Professional' },
-      { hello: 'Cześć', name: 'Polish', level: 'Conversational' },
-    ],
-  },
+  interests: 'Outside of work, I love reading, cooking, traveling, and photography.',
+  languages: 'English (native) · Spanish (professional) · Polish (conversational)',
 }
 
 export type Photo = { src: string; place: string; alt: string; width: number; height: number }
@@ -775,75 +689,28 @@ export const travel = {
 }
 
 /* -------------------------------------------------------------------------
-   Leadership and impact
+   Leadership, shown in About
 ------------------------------------------------------------------------- */
-export type Counter = { value: number; prefix?: string; suffix?: string; label: string }
-
 export const leadership = {
-  id: 'leadership',
-  eyebrow: 'Leadership',
-  title: 'Teams I’ve led.',
+  title: 'Leadership',
   items: [
     {
       org: 'Read for Those in Need',
       role: 'Founder and CEO',
-      period: 'March 2019 to July 2023',
-      body: 'I started a nonprofit to get books to underserved K-8 students. I ran outreach, fundraising, logistics, and partnerships, and over four years our volunteers distributed more than 3,000 books across five public schools.',
-      counters: [
-        { value: 3000, suffix: '+', label: 'books distributed' },
-        { value: 5, label: 'public schools' },
-        { value: 25, label: 'volunteers' },
-      ] as Counter[],
+      period: '2019 to 2023',
+      highlight: '3,000+ books · 5 public schools · 25 volunteers',
     },
     {
       org: 'Zeta Tau Alpha',
       role: 'Director of Fundraising',
-      period: 'February 2025 to Present',
-      body: 'I lead fundraising for my chapter’s philanthropy, from planning campaigns to working with partners. In one semester, we raised $12,000 for breast cancer education.',
-      counters: [{ value: 12000, prefix: '$', label: 'raised in one semester' }] as Counter[],
+      period: '2025 to present',
+      highlight: '$12,000 raised in one semester',
     },
     {
       org: 'Incentive Spirometer for Tracheostomy Patients',
       role: 'Project Lead',
-      period: 'August 2025 to December 2025',
-      body: 'I led a multidisciplinary team designing a breathing-exercise device for tracheostomy patients. We turned clinicians’ needs into engineering requirements, built a working prototype, and refined it through user testing and clinician feedback.',
-      counters: [] as Counter[],
-    },
-  ],
-}
-
-/* -------------------------------------------------------------------------
-   Skills
-------------------------------------------------------------------------- */
-export const skills = {
-  id: 'skills',
-  eyebrow: 'Skills',
-  title: 'Tools I use.',
-  groups: [
-    {
-      name: 'Technical',
-      items: ['Python', 'JavaScript', 'Java', 'C++', 'C', 'HTML/CSS', 'ReactJS', 'Git', 'Linux', 'MATLAB'],
-    },
-    {
-      name: 'AI',
-      items: [
-        'Generative AI',
-        'Prompt Engineering',
-        'Model Context Protocol (MCP)',
-        'Claude Code',
-        'AI Evaluation',
-        'Machine Learning',
-      ],
-    },
-    {
-      name: 'Product and Strategy',
-      items: [
-        'Requirements Gathering',
-        'User-Centered Design',
-        'Stakeholder Management',
-        'Competitive Benchmarking',
-        'User Personas',
-      ],
+      period: '2025',
+      detail: 'Led a multidisciplinary team from clinician interviews to a tested prototype',
     },
   ],
 }
@@ -861,11 +728,11 @@ export const contact = {
     { label: 'LinkedIn', value: 'linkedin.com/in/julia-kantzer', href: site.linkedin },
     { label: 'GitHub', value: 'github.com/juliaktzr', href: site.github },
   ],
+  resumeLabel: 'Download resume',
 }
 
 export const footer = {
   line: `\u00A9 ${new Date().getFullYear()} ${site.name}`,
-  hint: 'press ~ for terminal',
 }
 
 export const notFound = {

@@ -29,20 +29,7 @@
       content="Julia Kantzer starts Vanderbilt&rsquo;s M.S. in Business and Technology in fall 2027. She studies CS and Applied Math at Vanderbilt and builds AI tools at Pegasystems, where her team now sizes infrastructure in under 40 minutes instead of 40 hours."
     />
     <meta name="twitter:image" content="https://www.juliakantzer.com/og-image.png?v=4" />
-    <meta name="theme-color" content="#FAF6F1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1A1310" media="(prefers-color-scheme: dark)" />
-    <script>
-      // Set the theme before first paint to avoid a flash of the wrong mode.
-      (function () {
-        try {
-          var stored = localStorage.getItem('theme');
-          var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-          document.documentElement.dataset.theme = stored === 'light' || stored === 'dark' ? stored : system;
-        } catch (e) {
-          document.documentElement.dataset.theme = 'light';
-        }
-      })();
-    </script>
+    <meta name="theme-color" content="#FAF6F1" />
   </head>
   <body>
     <div id="root"></div>

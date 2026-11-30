@@ -49,7 +49,7 @@ export function Contact() {
           >
             <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
           </svg>
-          Download my resume
+          {contact.resumeLabel}
           <span className="sr-only"> (PDF)</span>
         </ButtonLink>
       </div>
@@ -62,7 +62,6 @@ export function Footer() {
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-8 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>{footer.line}</p>
-        <p>{footer.hint}</p>
       </div>
     </footer>
   )

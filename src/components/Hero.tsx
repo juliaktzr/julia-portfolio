@@ -42,87 +42,61 @@ function useEnter() {
 }
 
 export function Hero() {
-  const reduce = useReducedMotion() ?? false
   const enter = useEnter()
   return (
-    <>
-      <section
-        id="top"
-        className="mx-4 mt-4 flex min-h-[calc(100svh-2rem)] max-w-6xl flex-col items-center justify-center gap-[clamp(0.75rem,2.2svh,1.5rem)] rounded-[2.25rem] border border-transparent bg-surface px-4 py-[clamp(1rem,4svh,3.5rem)] text-center sm:mx-6 sm:mt-6 sm:min-h-[calc(100svh-3rem)] sm:px-6 sm:py-[clamp(1.25rem,5svh,3.5rem)] xl:mx-auto print:mx-0 print:min-h-0 print:border-line print:py-6 dark:border-line"
+    // Shorter than the viewport so the top of Selected work shows below it.
+    <section
+      id="top"
+      className="mx-4 mt-4 flex max-w-6xl flex-col items-center justify-center gap-[clamp(0.75rem,2svh,1.25rem)] rounded-[2.25rem] bg-surface px-4 py-[clamp(1.25rem,4svh,3rem)] text-center sm:mx-6 sm:mt-6 sm:px-6 xl:mx-auto print:mx-0 print:py-6"
+    >
+      <Portrait />
+
+      <m.p {...enter(0)} className="-mb-3 mt-2 font-display text-[1.75rem] italic text-muted">
+        {hero.greeting}
+      </m.p>
+      <m.h1
+        {...enter(1)}
+        className="font-display text-[clamp(3rem,10vw,6.875rem)] font-semibold leading-[0.95] tracking-[-0.04em]"
       >
-        <Portrait />
+        {site.name}
+      </m.h1>
+      <m.p {...enter(2)} className="text-sm uppercase tracking-[0.12em] text-muted">
+        {hero.credential}
+      </m.p>
+      {/* TODO(Julia): optional one-line tagline in my own words */}
+      <m.p {...enter(3)} className="max-w-[36rem] text-lg leading-relaxed text-text/80">
+        {hero.intro}
+      </m.p>
 
-        <m.p {...enter(0)} className="-mb-3 mt-2 font-display text-[1.75rem] italic text-muted">
-          {hero.greeting}
-        </m.p>
-        <m.h1
-          {...enter(1)}
-          className="font-display text-[clamp(3.5rem,min(11.5vw,15.5svh),10.75rem)] font-semibold leading-[0.9] tracking-[-0.045em]"
-        >
-          {site.name}
-          {/* Pops in with a bounce once the name has settled. */}
-          <m.span
-            className="inline-block text-accent"
-            initial={reduce ? false : { scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: 'spring', stiffness: 380, damping: 10, delay: TEXT_START + 0.95 }}
-          >
-            .
-          </m.span>
-        </m.h1>
-        <m.p
-          {...enter(2)}
-          className="font-display text-[1.625rem] italic leading-tight text-accent-ink sm:text-[2.125rem]"
-        >
-          {site.tagline}
-        </m.p>
-        <m.p {...enter(3)} className="max-w-[36rem] text-lg leading-relaxed text-text/80">
-          {hero.intro}
-        </m.p>
-
-        <m.div {...enter(4)} className="print-hidden mt-1 flex flex-wrap items-center justify-center gap-3">
-          {hero.buttons.map((b) => (
-            <a key={b.label} href={b.href} className={`${btn} ${buttonStyles[b.kind]}`}>
-              {b.label}
-            </a>
-          ))}
-          <span aria-hidden="true" className="mx-1.5 hidden h-7 w-px bg-text/25 sm:block" />
-          <ul className="flex gap-3">
-            {socials.map((s) => {
-              const external = s.href.startsWith('http')
-              return (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    aria-label={s.ariaLabel ?? (external ? `${s.label} (opens in a new tab)` : s.label)}
-                    title={s.label}
-                    target={external ? '_blank' : undefined}
-                    rel={external ? 'noreferrer' : undefined}
-                    download={s.download}
-                    className={`flex h-12 w-12 items-center justify-center rounded-full transition-colors ${buttonStyles.secondary}`}
-                  >
-                    {s.icon}
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
-        </m.div>
-      </section>
-
-      <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-6 pb-8 pt-10 print:hidden">
-        <p className="flex w-full items-center gap-4 text-xs uppercase tracking-[0.16em] text-muted">
-          <span aria-hidden="true" className="h-px flex-1 bg-line" />
-          {hero.places.label}
-          <span aria-hidden="true" className="h-px flex-1 bg-line" />
-        </p>
-        <ul className="flex flex-wrap justify-center gap-x-10 gap-y-3 font-display text-[1.375rem] text-muted">
-          {hero.places.items.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
+      <m.div {...enter(4)} className="print-hidden mt-1 flex flex-wrap items-center justify-center gap-3">
+        {hero.buttons.map((b) => (
+          <a key={b.label} href={b.href} className={`${btn} ${buttonStyles[b.kind]}`}>
+            {b.label}
+          </a>
+        ))}
+        <span aria-hidden="true" className="mx-1.5 hidden h-7 w-px bg-text/25 sm:block" />
+        <ul className="flex gap-3">
+          {socials.map((s) => {
+            const external = s.href.startsWith('http')
+            return (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  aria-label={s.ariaLabel ?? (external ? `${s.label} (opens in a new tab)` : s.label)}
+                  title={s.label}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noreferrer' : undefined}
+                  download={s.download}
+                  className={`flex h-12 w-12 items-center justify-center rounded-full transition-colors ${buttonStyles.secondary}`}
+                >
+                  {s.icon}
+                </a>
+              </li>
+            )
+          })}
         </ul>
-      </div>
-    </>
+      </m.div>
+    </section>
   )
 }
 
@@ -134,7 +108,7 @@ function Portrait() {
   const reduce = useReducedMotion() ?? false
   const intro = (props: object) => (reduce ? {} : props)
   return (
-    <div className="hero-portrait group relative flex aspect-square w-full max-w-[clamp(110px,calc(50svh_-_225px),300px)] sm:max-w-[clamp(150px,calc(45svh_-_130px),300px)] shrink-0 items-center justify-center overflow-hidden rounded-full print:hidden">
+    <div className="hero-portrait group relative flex aspect-square w-full max-w-[clamp(120px,30svh,240px)] shrink-0 items-center justify-center overflow-hidden rounded-full print:hidden">
       {!reduce && (
         <svg className="absolute inset-0 -rotate-90" viewBox={`0 0 ${RING} ${RING}`} aria-hidden="true">
           <m.circle
@@ -208,7 +182,7 @@ function Portrait() {
         width={800}
         height={800}
         fetchPriority="high"
-        className="relative h-2/3 w-2/3 rounded-full object-cover object-[50%_30%] shadow-[0_18px_40px_rgb(43_29_23/0.18)] dark:shadow-[0_18px_40px_rgb(0_0_0/0.45)]"
+        className="relative h-2/3 w-2/3 rounded-full object-cover object-[50%_30%] shadow-[0_18px_40px_rgb(43_29_23/0.18)]"
       />
     </div>
   )

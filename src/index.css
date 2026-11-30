@@ -4,13 +4,8 @@
 @import '@fontsource-variable/fraunces/wght-italic.css';
 @import 'tailwindcss';
 
-/* dark: utilities follow the data-theme attribute, not the OS setting. */
-@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
-
 /* ---------------------------------------------------------------------------
-   Design tokens. Light is the default; dark overrides under [data-theme="dark"].
-   The theme attribute is set before first paint by the inline script in
-   index.html and managed by src/hooks/useTheme.ts afterwards.
+   Design tokens. Light mode only.
 --------------------------------------------------------------------------- */
 :root {
   --bg: #faf6f1;
@@ -25,21 +20,6 @@
   --glow: rgb(184 107 119 / 0.18);
 
   color-scheme: light;
-}
-
-:root[data-theme='dark'] {
-  --bg: #1a1310;
-  --surface: #241a16;
-  --text: #f3eae2;
-  --muted: #a89286;
-  --accent: #d9939e;
-  --accent-ink: #d9939e;
-  --accent-2: #c08b6e;
-  --pop: #a585b3;
-  --line: rgb(243 234 226 / 0.12);
-  --glow: rgb(217 147 158 / 0.14);
-
-  color-scheme: dark;
 }
 
 /* Expose tokens to Tailwind utilities: bg-bg, text-muted, border-line, font-display... */
@@ -78,17 +58,14 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    transition: background-color 250ms ease, color 250ms ease;
+    transition:
+      background-color 250ms ease,
+      color 250ms ease;
   }
 
-  /* Selection: rose on cream in light, cream on rose inverted in dark. */
   ::selection {
     background: var(--accent);
     color: #faf6f1;
-  }
-  :root[data-theme='dark'] ::selection {
-    background: #f3eae2;
-    color: #b86b77;
   }
 
   /* Visible, consistent focus for keyboard users. */
@@ -102,7 +79,10 @@
 @layer utilities {
   .font-display {
     font-family: var(--font-display);
-    font-variation-settings: 'opsz' 144, 'SOFT' 30, 'WONK' 1;
+    font-variation-settings:
+      'opsz' 144,
+      'SOFT' 30,
+      'WONK' 1;
   }
 }
 
@@ -111,8 +91,7 @@
    everything, show link targets, tighten spacing.
 --------------------------------------------------------------------------- */
 @media print {
-  :root,
-  :root[data-theme='dark'] {
+  :root {
     --bg: #ffffff;
     --surface: #ffffff;
     --text: #1a1310;
@@ -154,8 +133,7 @@
   header,
   footer,
   [data-grain],
-  [data-decorative],
-  [aria-controls^='exp-panel'] svg {
+  [data-decorative] {
     display: none !important;
   }
 
