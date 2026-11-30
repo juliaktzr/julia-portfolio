@@ -7,7 +7,7 @@ export function Education() {
       <div className="grid gap-6 md:grid-cols-2 print:grid-cols-2 print:gap-3">
         {education.schools.map((s) => (
           <article
-            key={s.name}
+            key={`${s.name}-${s.programs[0].period}`}
             className="flex gap-5 rounded-xl border border-line bg-surface/60 p-5 print:p-3 sm:p-6"
           >
             <div

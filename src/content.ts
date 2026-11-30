@@ -142,7 +142,7 @@ export const sideProjects = {
       tagline: 'A personal CRM that says who to reach out to today.',
       stats: ['8 relationship stages', 'Works on phone and laptop'],
       problem:
-        'Networking for finance recruiting means dozens of cold emails, follow-ups, calls, and thank-you notes, each on its own clock. In a spreadsheet, it’s easy to miss a follow-up or forget a thank-you.',
+        'Networking means dozens of cold emails, follow-ups, coffee chats, and thank-you notes, each on its own clock. In a spreadsheet, it’s easy to miss a follow-up or forget a thank-you.',
       solution:
         'You log emails, calls, and notes as they happen. The dashboard works out where each relationship stands and what’s due next, whether that’s a follow-up, a thank-you, a check-in, or a call to log. Overdue items go to the top of a daily action queue.',
       decisions: [
@@ -461,6 +461,14 @@ export const education = {
           degree: 'M.S. Business and Technology',
           detail: 'Part of the program’s inaugural cohort, as an Innovator Scholar.',
         },
+      ],
+      logo: '/logos/vanderbilt.png',
+      logoAlt: 'Vanderbilt University',
+      logoStyle: 'mark' as const,
+    },
+    {
+      name: 'Vanderbilt University',
+      programs: [
         {
           location: 'Nashville, TN',
           period: 'August 2023 to May 2027',
