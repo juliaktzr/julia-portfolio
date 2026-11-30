@@ -34,11 +34,12 @@ export const hero = {
 }
 
 export const nav = [
-  { label: 'Work', href: '#work' },
-  { label: 'Education', href: '#education' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  // Rooted at / so they also work from the case study pages.
+  { label: 'Work', href: '/#work' },
+  { label: 'Education', href: '/#education' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/#contact' },
 ]
 
 /* -------------------------------------------------------------------------
@@ -46,58 +47,12 @@ export const nav = [
    confidentiality.
 ------------------------------------------------------------------------- */
 
-/** Pega title, shared by the case study and the experience timeline. Matches the resume. */
+/** Pega title, shared by the case study and the experience list. Matches the resume. */
 const PEGA_TITLE = 'Technology Architect Consulting Intern'
-/** `steps` render as a numbered list after `body`. */
-export type CaseStudySection = {
-  heading: string
-  body: string
-  bullets?: string[]
-  steps?: string[]
-}
-export type CaseStudyLink = { label: string; href: string; kind: 'primary' | 'secondary' }
-/** A line in the terminal-style feature listing. */
-/** One tradeoff: what was chosen, what it was chosen over, and why. */
-export type CaseStudyDecision = { chose: string; over: string; why: string }
-/** A product screenshot. Width and height are the image's real pixel size, to prevent layout shift. */
-export type CaseStudyScreenshot = { src: string; alt: string; caption: string; width: number; height: number }
-
-export type CaseStudy = {
-  id: string
-  company: string
-  role: string
-  period?: string
-  /** Small badge in the header, e.g. "In progress". */
-  status?: string
-  title: string
-  /** Key numbers shown as chips under the title, for skimmers. Only true numbers. */
-  stats?: string[]
-  summary: string
-  links?: CaseStudyLink[]
-  /** Prose layout: a 2x2 grid of sections. Used by Pega. */
-  sections?: CaseStudySection[]
-  /** Compact layout: problem line, progress note, tradeoff cards. Used by Witness. */
-  problem?: string
-  builtIntro?: string
-  /** Shown beside the problem as "Where it stands": what is done and what is next. */
-  progress?: { done: string; next: string }
-  decisionsIntro?: string
-  decisions?: CaseStudyDecision[]
-  /** Witness: the first sits in the hero in a browser frame, the second beside the pipeline diagram. */
-  screenshots?: CaseStudyScreenshot[]
-  /** A row of photos under the sections. Each opens full size. */
-  photos?: { title: string; items: CaseStudyScreenshot[] }
-  stack: string[]
-  /** Pega's before and after diagram. */
-  diagram?: 'flow'
-  /** How content gets into the game, shown beside the second screenshot. Used by Witness. */
-  pipeline?: { title: string; steps: PipelineStep[] }
-}
 
 /** One step of a pipeline diagram. `highlight` marks the step the diagram is about. */
 export type PipelineStep = { name: string; desc: string; highlight?: boolean }
 
-/** Projects section, after Experience. The Pega case study lives under Experience instead. */
 export const work = {
   id: 'work',
   eyebrow: 'Selected work',
@@ -215,108 +170,121 @@ export const pegaFlow = {
   },
 }
 
-export const caseStudies: CaseStudy[] = [
-  {
-    id: 'work-pega',
-    company: 'Pegasystems',
-    role: PEGA_TITLE,
-    period: 'June 2026 to Present',
-    title: 'Cutting infrastructure sizing from 40 hours to under 40 minutes',
-    stats: ['4 delivery paths compared', 'Within 5% of legacy', '12 test cases', '3 teammates using it'],
-    summary:
-      'Pega’s Government Consulting team sized infrastructure for each deployment in a set of legacy Excel workbooks. I rebuilt the calculations in Python and put an AI-guided interface on top, so my team can now produce the same estimate in under 40 minutes.',
-    photos: {
-      title: 'Summer at Pega',
-      items: [
-        {
-          src: '/work/pega-presentation.webp',
-          alt: 'Julia smiling beside a Pega podium in front of a screen showing her slide, My Summer at Pega',
-          caption: 'Giving my final internship presentation in August 2026.',
-          width: 1200,
-          height: 1086,
-        },
-        {
-          src: '/work/pega-team.webp',
-          alt: 'Julia standing with seven members of Pega’s Government Americas consulting team in the office',
-          caption: 'With my Government Americas consulting team.',
-          width: 968,
-          height: 1000,
-        },
-        {
-          src: '/work/pega-product-team.webp',
-          alt: 'A large group photo of Pega’s Massachusetts-based product team outdoors by the water',
-          caption: 'With Pega’s Massachusetts-based product team.',
-          width: 1600,
-          height: 832,
-        },
-      ],
-    },
-    stack: ['Python', 'React', 'Claude Code', 'MCP'],
-    diagram: 'flow',
-  },
-  {
-    id: 'work-witness',
-    company: 'Witness to History',
-    role: 'Lead engineer',
-    period: '2026',
-    title: 'A history game where students make the decisions',
-    stats: ['Lead engineer on a team of 6', '4 non-technical content authors', 'Every fact sourced'],
-    summary:
-      'A browser game for middle and high school history classes. Students step into a historical moment, talk with the people living through it, make a decision with only what they knew, then compare it with what actually happened.',
-    links: [
-      { label: 'Play the game', href: 'https://witness-to-history.vercel.app/', kind: 'primary' },
-      { label: 'Source', href: 'https://github.com/juliaktzr/witness-to-history', kind: 'secondary' },
-    ],
-    problem:
-      'Students usually learn how history turned out before they learn what people were deciding, so every choice looks obvious. Our team of four education students and two engineers wanted students to feel how uncertain those choices were at the time.',
-    builtIntro:
-      'I led engineering and built the game engine, the content pipeline, and the interface. Each scenario moves through six steps: a briefing built on primary sources, conversations with townspeople, the decision, its outcome, the real history, and a reflection. Writers fill in a Google Sheet, and my pipeline turns it into game content and flags mistakes in plain English, so they never touch code. The game runs in any browser with no install or login, and includes read-aloud, a glossary for hard terms, a journal, and full keyboard navigation. I also ran our weekly check-ins and set the build order.',
-    decisionsIntro: 'Three decisions that shaped the project.',
-    decisions: [
+/* -------------------------------------------------------------------------
+   Case study pages. Each has its own URL; vercel.json rewrites both to index.html.
+------------------------------------------------------------------------- */
+export type CaseStudyImage = { src: string; alt: string; caption?: string; width: number; height: number }
+
+export const pegaPage = {
+  path: '/work/pega',
+  docTitle: 'Pegasystems case study | Julia Kantzer',
+  name: 'Pegasystems',
+  title: 'An AI-guided infrastructure sizing tool',
+  role: PEGA_TITLE,
+  period: 'June 2026 to Present',
+  team: 'Government Consulting',
+  stack: ['Python', 'React', 'Claude Code', 'MCP'],
+  intro:
+    'Pega’s Government Consulting team sized infrastructure for each deployment in a set of legacy Excel workbooks. I rebuilt the calculations in Python and put an AI-guided interface on top.',
+  problem:
+    'Every run meant gathering inputs by hand, filling in the workbooks, then reconciling and rerunning until the numbers lined up. Only a few people knew the workbooks well enough to do it.',
+  built:
+    'First, a Python engine that reproduces the spreadsheet logic. On top of that, a guided experience that asks for the inputs in plain conversation and returns a finished model.',
+  decided: [
+    'I came up with four ways to deliver it: a Claude conversational skill, Claude Code with MCP tools calling the engine, a Python and React web app, and a native Pega build. I’ve worked through the first three and am building the native Pega version now.',
+    'Pega asked me to explore all of them before choosing, so the recommendation isn’t final yet. I’m comparing them on product fit, user experience, and implementation effort.',
+  ],
+  results:
+    'I tested the engine against 12 cases, and every result came within 5% of the original workbooks. Three people on my team use it today. I presented the work to the Government Consulting team and the full intern cohort in August. Pega asked me to keep working on it remotely through the school year.',
+  teamPhoto: {
+    src: '/work/pega-team.webp',
+    alt: 'Julia standing with seven members of Pega’s Government Americas consulting team in the office',
+    caption: 'The Government Consulting team',
+    width: 968,
+    height: 1000,
+  } as CaseStudyImage,
+  banner: {
+    src: '/work/pega-product-team.webp',
+    alt: 'A large group photo of Pega’s Massachusetts-based product team outdoors by the water',
+    caption: 'With Pega’s Massachusetts-based product team.',
+    width: 1600,
+    height: 832,
+  } as CaseStudyImage,
+  boston: {
+    title: 'Summer in Boston',
+    photos: [
       {
-        chose: 'Get one decision working in one scenario first',
-        over: 'Building a second scenario or character customization early',
-        why: 'If the format didn’t work, every extra piece would have to be redone. Character creation came after the core loop worked.',
-      },
-      {
-        chose: 'An engine that loads any scenario from a single file',
-        over: 'Hardcoding the first scenario, which is faster once but slow to change',
-        why: 'Writers can add and edit scenarios without waiting on an engineer.',
-      },
-      {
-        chose: 'Composite characters, with a source for every fact',
-        over: 'Made-up quotes from real historical figures',
-        why: 'Accuracy mattered as much as gameplay. We set this rule together with the education team.',
-      },
-    ],
-    screenshots: [
-      {
-        src: '/work/witness-conversation.webp',
-        alt: 'A conversation with Mr. Hale, a 1775 shopkeeper, who explains his dilemma over the boycott, with a cited source and three questions the student can ask',
-        caption: 'A conversation, with its source',
-        width: 1200,
-        height: 953,
-      },
-      {
-        src: '/work/witness-briefing.webp',
-        alt: 'A briefing screen titled A Port Closed, beside a 1774 Boston broadside, with linked sources and underlined glossary terms',
-        caption: 'A briefing built on a 1774 primary source.',
-        width: 1600,
+        src: '/photos/boston-2.webp',
+        alt: 'Benches by the river with sailboats and the city skyline',
+        width: 750,
         height: 1000,
       },
-    ],
-    pipeline: {
-      title: 'How four non-technical authors add scenarios',
-      steps: [
-        { name: 'Google Sheet', desc: 'Writers fill in a scenario' },
-        { name: 'Validator', desc: 'Flags mistakes in plain English', highlight: true },
-        { name: 'Game content', desc: 'The pipeline turns the sheet into game files' },
-        { name: 'Live site', desc: 'Static site on Vercel' },
-      ],
-    },
-    stack: ['React', 'Vite', 'Web Speech API', 'Google Sheets', 'Vercel'],
+      {
+        src: '/photos/boston-1.webp',
+        alt: 'A ball field at golden hour with the city in the distance',
+        width: 750,
+        height: 1000,
+      },
+    ] as CaseStudyImage[],
   },
-]
+}
+
+/** One tradeoff: what was chosen, what it was chosen over, and why. */
+export type CaseStudyDecision = { chose: string; over: string; why: string }
+
+export const witnessPage = {
+  path: '/work/witness-to-history',
+  docTitle: 'Witness to History case study | Julia Kantzer',
+  name: 'Witness to History',
+  title: 'A history game where students make the decisions',
+  role: 'Lead engineer',
+  team: 'Team of 6',
+  stack: ['React', 'Vite', 'Web Speech API', 'Google Sheets', 'Vercel'],
+  links: [
+    { label: 'Play', href: 'https://witness-to-history.vercel.app/' },
+    { label: 'Source', href: 'https://github.com/juliaktzr/witness-to-history' },
+  ],
+  intro:
+    'A browser game for middle and high school history classes. Students step into a historical moment, talk with the people living through it, make a decision with only what they knew, then compare it with what actually happened.',
+  problem:
+    'Students usually learn how history turned out before they learn what people were deciding, so every choice looks obvious. Our team of four education students and two engineers wanted students to feel how uncertain those choices were at the time.',
+  built:
+    'I led engineering and built the game engine, the content pipeline, and the interface. Each scenario moves through six steps: a briefing built on primary sources, conversations with townspeople, the decision, its outcome, the real history, and a reflection. Writers fill in a Google Sheet, and my pipeline turns it into game content and flags mistakes in plain English, so they never touch code. The game runs in any browser with no install or login, and includes read-aloud, a glossary for hard terms, a journal, and full keyboard navigation. I also ran our weekly check-ins and set the build order.',
+  decisions: [
+    {
+      chose: 'Get one decision working in one scenario first',
+      over: 'Building a second scenario or character customization early',
+      why: 'If the format didn’t work, every extra piece would have to be redone. Character creation came after the core loop worked.',
+    },
+    {
+      chose: 'An engine that loads any scenario from a single file',
+      over: 'Hardcoding the first scenario, which is faster once but slow to change',
+      why: 'Writers can add and edit scenarios without waiting on an engineer.',
+    },
+  ] as CaseStudyDecision[],
+  /** The third decision, shown beside the briefing screenshot. */
+  sourcing: {
+    chose: 'Composite characters, with a source for every fact',
+    over: 'Made-up quotes from real historical figures',
+    why: 'Accuracy mattered as much as gameplay. We set this rule together with the education team.',
+  } as CaseStudyDecision,
+  pipeline: {
+    title: 'How four non-technical authors add scenarios',
+    steps: [
+      { name: 'Google Sheet', desc: 'Writers fill in a scenario' },
+      { name: 'Validator', desc: 'Flags mistakes in plain English', highlight: true },
+      { name: 'Game content', desc: 'The pipeline turns the sheet into game files' },
+      { name: 'Live site', desc: 'Static site on Vercel' },
+    ] as PipelineStep[],
+  },
+  briefing: {
+    src: '/work/witness-briefing.webp',
+    alt: 'A briefing screen titled A Port Closed, beside a 1774 Boston broadside, with linked sources and underlined glossary terms',
+    caption: 'A briefing built on a 1774 primary source.',
+    width: 1600,
+    height: 1000,
+  } as CaseStudyImage,
+}
 
 /* -------------------------------------------------------------------------
    Experience
@@ -327,7 +295,6 @@ export type Role = {
   location?: string
   period: string
   summary: string
-  bullets: string[]
   /** Case study page for this role. */
   href?: string
 }
@@ -341,12 +308,6 @@ export const experience: Role[] = [
     href: '/work/pega',
     period: 'June 2026 to Present',
     summary: 'Built an AI-guided sizing tool for the Government Consulting team.',
-    bullets: [
-      'Rebuilt the Government Consulting team’s Excel-based infrastructure sizing model as a Python engine that matches the original within 5% across 12 test cases.',
-      'Built AI-guided ways to run the model with Claude Code, MCP, Python, and React, cutting a roughly 40-hour process to under 40 minutes.',
-      'Came up with four ways to deliver the tool, worked through three of them, and am now building the fourth as a native Pega build. Presented the work to the Government Consulting team and the full intern cohort.',
-      'Asked to continue the work remotely during the school year.',
-    ],
   },
   {
     org: 'Language and Education Analytics Research Lab',
@@ -354,11 +315,6 @@ export const experience: Role[] = [
     location: 'Nashville, TN',
     period: 'September 2024 to Present',
     summary: 'Product and strategy work on iTELL, an AI textbook platform in 25+ deployments.',
-    bullets: [
-      'Work with engineers and PhD researchers on iTELL, the lab’s AI-powered textbook platform, and help make product and strategy decisions as it has grown to 25+ deployments.',
-      'Review AI-generated content and turn what I find into specific suggestions for improving the models.',
-      'Led a redesign of the lab’s website to make it easier to navigate.',
-    ],
   },
   {
     org: 'Handshake AI',
@@ -366,10 +322,6 @@ export const experience: Role[] = [
     location: 'Remote',
     period: 'August 2025 to October 2025',
     summary: 'Evaluated AI outputs for a confidential training project with a leading AI lab.',
-    bullets: [
-      'Chosen for a selective fellowship supporting a confidential AI training project with a leading research lab.',
-      'Graded AI-generated webpages for accuracy and clarity, found recurring error patterns, and helped refine the grading rubrics.',
-    ],
   },
   {
     org: 'Transmodal Corporation',
@@ -377,11 +329,6 @@ export const experience: Role[] = [
     location: 'Ramsey, NJ',
     period: 'May 2025 to August 2025',
     summary: 'Tested invoice-validation software used by global importers.',
-    bullets: [
-      'Wrote and ran test plans for commercial invoice-validation software used by global importers.',
-      'Built test data and edge-case scenarios that caught validation failures.',
-      'Sent weekly QA reports that helped engineers decide what to fix first and kept changing requirements clear.',
-    ],
   },
   {
     org: 'Vanderbilt School of Engineering',
@@ -389,10 +336,6 @@ export const experience: Role[] = [
     location: 'Nashville, TN',
     period: 'January 2025 to December 2025',
     summary: 'Helped 150+ intro CS students and flagged common sticking points to faculty.',
-    bullets: [
-      'Helped 150+ students in Vanderbilt’s intro computer science course, breaking hard concepts into steps they could follow.',
-      'Noticed where students kept getting stuck in office hours and brought those patterns to faculty, which led to changes in the course materials.',
-    ],
   },
 ]
 

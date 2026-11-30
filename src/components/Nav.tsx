@@ -18,7 +18,11 @@ export function Nav() {
 
   useEffect(() => {
     const hero = document.getElementById('top')
-    if (!hero) return
+    // Pages without the hero (the case studies) show the bar from the start.
+    if (!hero) {
+      setPastHero(true)
+      return
+    }
     const io = new IntersectionObserver(([entry]) => setPastHero(entry.intersectionRatio < HERO_VISIBLE), {
       threshold: HERO_VISIBLE,
     })
@@ -50,7 +54,7 @@ export function Nav() {
         Skip to content
       </a>
       <div className="relative mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
-        <a href="#top" aria-label={site.name} className="font-display text-xl font-semibold tracking-tight">
+        <a href="/" aria-label={site.name} className="font-display text-xl font-semibold tracking-tight">
           JK<span className="text-accent">.</span>
         </a>
         <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">

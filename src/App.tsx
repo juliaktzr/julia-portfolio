@@ -1,5 +1,7 @@
 import { LazyMotion, domAnimation } from 'framer-motion'
+import { useEffect } from 'react'
 import { AboutMe } from './components/AboutMe'
+import { PegaPage, WitnessPage } from './components/CaseStudyPage'
 import { Contact, Footer } from './components/Contact'
 import { Education } from './components/Education'
 import { Experience } from './components/Experience'
@@ -7,6 +9,10 @@ import { Grain } from './components/Grain'
 import { Hero } from './components/Hero'
 import { Nav } from './components/Nav'
 import { Work } from './components/Work'
+import { pegaPage, witnessPage } from './content'
+
+/** The path without a trailing slash, so /work/pega/ matches too. */
+const path = window.location.pathname.replace(/\/+$/, '') || '/'
 
 export default function App() {
   return (
@@ -14,14 +20,27 @@ export default function App() {
       <Grain />
       <Nav />
       <main id="main">
-        <Hero />
-        <Work />
-        <Education />
-        <Experience />
-        <AboutMe />
-        <Contact />
+        {path === pegaPage.path ? <PegaPage /> : path === witnessPage.path ? <WitnessPage /> : <Home />}
       </main>
       <Footer />
     </LazyMotion>
+  )
+}
+
+function Home() {
+  // Arriving from a case study at /#about: the section didn't exist when the browser tried to scroll.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
+  }, [])
+  return (
+    <>
+      <Hero />
+      <Work />
+      <Education />
+      <Experience />
+      <AboutMe />
+      <Contact />
+    </>
   )
 }
