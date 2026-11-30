@@ -136,6 +136,31 @@ export const sideProjects = {
   title: 'Smaller projects',
   items: [
     {
+      name: 'Networking Dashboard',
+      kind: 'Web app',
+      period: 'November 2026',
+      tagline: 'A personal CRM that says who to reach out to today.',
+      stats: ['8 relationship stages', 'Works on phone and laptop'],
+      problem:
+        'Networking for finance recruiting means dozens of cold emails, follow-ups, calls, and thank-you notes, each on its own clock. In a spreadsheet, it’s easy to miss a follow-up or forget a thank-you.',
+      solution:
+        'You log emails, calls, and notes as they happen. The dashboard works out where each relationship stands and what’s due next, whether that’s a follow-up, a thank-you, a check-in, or a call to log. Overdue items go to the top of a daily action queue.',
+      decisions: [
+        'Each contact’s stage comes from the activity log instead of being set by hand, so it can’t go out of date',
+        'Passwordless sign-in with an emailed code, with data synced across phone and laptop',
+        'Installs to a phone’s home screen, with an optional weekday-morning email of what’s due',
+        'A demo with made-up contacts, so anyone can try it without signing up',
+      ],
+      stack: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Vercel'],
+      links: [{ label: 'Try the demo', href: 'https://networking-dashboard-tan.vercel.app/?demo', kind: 'primary' }],
+      image: {
+        src: '/work/networking-dashboard.webp',
+        alt: 'The Networking Dashboard on a phone in demo mode, showing 17 actions due and an action queue of overdue thank-yous and calls to log, with made-up contacts',
+        width: 780,
+        height: 1200,
+      },
+    },
+    {
       name: 'Applied',
       kind: 'Chrome extension',
       period: 'October 2026',
