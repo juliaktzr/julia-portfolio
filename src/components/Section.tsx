@@ -12,10 +12,22 @@ type Props = {
   className?: string
   /** Optional full-bleed layer behind the content, such as a photo. */
   backdrop?: ReactNode
+  /** Show the heading without the scroll fade, for a heading that is on screen at load. */
+  staticTitle?: boolean
 }
 
 /** Shared section frame: a full-width band in its tone, a heading, and an optional intro line. */
-export function Section({ id, title, intro, tone = 'ivory', children, className = '', backdrop }: Props) {
+export function Section({
+  id,
+  title,
+  intro,
+  tone = 'ivory',
+  children,
+  className = '',
+  backdrop,
+  staticTitle = false,
+}: Props) {
+  const Head = staticTitle ? 'div' : Reveal
   return (
     <section
       id={id}
@@ -24,7 +36,7 @@ export function Section({ id, title, intro, tone = 'ivory', children, className 
     >
       {backdrop}
       <div className="relative mx-auto max-w-content px-4 sm:px-6">
-        <Reveal>
+        <Head>
           <h2
             id={`${id}-title`}
             className="font-display text-[2.25rem] font-semibold leading-tight md:text-5xl"
@@ -32,7 +44,7 @@ export function Section({ id, title, intro, tone = 'ivory', children, className 
             {title}
           </h2>
           {intro && <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-muted">{intro}</p>}
-        </Reveal>
+        </Head>
         <Reveal delay={0.1} className="mt-8">
           {children}
         </Reveal>

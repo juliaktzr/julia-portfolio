@@ -53,10 +53,10 @@ function useEnter() {
 export function Hero() {
   const enter = useEnter()
   return (
-    // Kept short so the top of the Selected work cards shows on a 1280x800 screen.
+    // On desktop the hero leaves 100px of the first screen for the Selected work heading.
     <section
       id="top"
-      className="mx-auto flex max-w-content flex-col items-center px-4 pb-10 pt-8 text-center sm:px-6 md:pt-10 print:py-6"
+      className="mx-auto flex max-w-content flex-col items-center px-4 pb-10 pt-8 text-center sm:px-6 md:pt-10 lg:min-h-[calc(100svh-100px)] lg:justify-center print:min-h-0 print:py-6"
     >
       <Portrait />
 
