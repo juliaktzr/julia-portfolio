@@ -1,12 +1,21 @@
 import { m, useReducedMotion } from 'framer-motion'
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { hero, site } from '../content'
 import { buttonStyles } from './buttonStyles'
 
 const RING = 300
 const RING_R = 124
-// The ring path starts on the left and runs clockwise, so text reads along the top first.
-const ringPath = `M${RING / 2},${RING / 2} m-${RING_R},0 a${RING_R},${RING_R} 0 1,1 ${RING_R * 2},0 a${RING_R},${RING_R} 0 1,1 -${RING_R * 2},0`
+const RING_C = 2 * Math.PI * RING_R
+// The ring path starts on the left and runs clockwise around the circle twice, so any
+// word can be centered anywhere on the circle without running off either end of the path.
+const half = `a${RING_R},${RING_R} 0 1,1 ${RING_R * 2},0 a${RING_R},${RING_R} 0 1,1 -${RING_R * 2},0`
+const ringPath = `M${RING / 2},${RING / 2} m-${RING_R},0 ${half} ${half}`
+
+/**
+ * Where to center something on the ring, as a distance along the path. `turn` is the share
+ * of a full circle clockwise from the top (0 is the top). It lands on the second lap.
+ */
+const ringOffset = (turn: number) => RING_C * (0.5 + ((0.75 + turn) % 1))
 
 const btn = 'inline-flex h-12 items-center rounded-full px-6 font-medium transition-colors'
 
@@ -117,9 +126,51 @@ export function Hero() {
  * Headshot inside a slowly turning ring of words. Hovering pauses it.
  * On load a line draws around the photo, then the dotted ring and the words fade in.
  */
+/** Even starting layout: word centers a quarter-turn apart, stars halfway between. */
+const evenLayout = () => ({
+  words: hero.ring.map((_, i) => i / hero.ring.length),
+  stars: hero.ring.map((_, i) => (i + 0.5) / hero.ring.length),
+})
+
+/**
+ * Measures each ring word once the fonts load, then spreads the leftover space evenly so
+ * every gap between words is the same size, with a star centered in each gap.
+ */
+function useRingLayout() {
+  const refs = useRef<(SVGTextPathElement | null)[]>([])
+  const [layout, setLayout] = useState(evenLayout)
+
+  useEffect(() => {
+    let cancelled = false
+    const measure = () => {
+      const lengths = refs.current.map((el) => el?.getComputedTextLength() ?? 0)
+      if (cancelled || lengths.some((l) => !l)) return
+      const gap = (RING_C - lengths.reduce((a, b) => a + b, 0)) / lengths.length
+      const words: number[] = []
+      const stars: number[] = []
+      let start = 0
+      lengths.forEach((len) => {
+        words.push(start + len / 2)
+        stars.push(start + len + gap / 2)
+        start += len + gap
+      })
+      // Put the first word's center at the top.
+      const toTurn = (at: number) => ((((at - words[0]) / RING_C) % 1) + 1) % 1
+      setLayout({ words: words.map(toTurn), stars: stars.map(toTurn) })
+    }
+    document.fonts.ready.then(measure)
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  return { refs, layout }
+}
+
 function Portrait() {
   const reduce = useReducedMotion() ?? false
   const intro = (props: object) => (reduce ? {} : props)
+  const { refs, layout } = useRingLayout()
   return (
     <div className="hero-portrait group relative flex aspect-square w-full max-w-[clamp(120px,19svh,168px)] shrink-0 items-center justify-center overflow-hidden rounded-full print:hidden">
       {!reduce && (
@@ -173,13 +224,31 @@ function Portrait() {
             <path id="hero-ring-path" d={ringPath} />
           </defs>
           <text className="fill-muted text-[13px] font-medium uppercase tracking-[4.4px] transition-[fill] duration-300 group-hover:fill-accent-ink">
-            <textPath href="#hero-ring-path" textLength={2 * Math.PI * RING_R} lengthAdjust="spacing">
-              {hero.ring.map((w) => (
-                <tspan key={w}>
-                  {w} <tspan className="fill-accent-ink">✦</tspan>{' '}
-                </tspan>
-              ))}
-            </textPath>
+            {/* Equal gaps between words, with a star centered in each gap. */}
+            {hero.ring.map((w, i) => (
+              <textPath
+                key={w}
+                ref={(el) => {
+                  refs.current[i] = el
+                }}
+                href="#hero-ring-path"
+                startOffset={ringOffset(layout.words[i])}
+                textAnchor="middle"
+              >
+                {w}
+              </textPath>
+            ))}
+            {hero.ring.map((w, i) => (
+              <textPath
+                key={`star-${w}`}
+                href="#hero-ring-path"
+                startOffset={ringOffset(layout.stars[i])}
+                textAnchor="middle"
+                className="fill-accent-ink"
+              >
+                ✦
+              </textPath>
+            ))}
           </text>
         </svg>
       </m.div>
