@@ -262,12 +262,6 @@ export const witnessPage = {
       why: 'Writers can add and edit scenarios without waiting on an engineer.',
     },
   ] as CaseStudyDecision[],
-  /** The third decision, shown beside the briefing screenshot. */
-  sourcing: {
-    chose: 'Composite characters, with a source for every fact',
-    over: 'Made-up quotes from real historical figures',
-    why: 'Accuracy mattered as much as gameplay. We set this rule together with the education team.',
-  } as CaseStudyDecision,
   pipeline: {
     title: 'How four non-technical authors add scenarios',
     steps: [

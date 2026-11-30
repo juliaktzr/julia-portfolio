@@ -111,12 +111,7 @@ export function WitnessPage() {
       </Reveal>
 
       <Reveal className="mt-12">
-        <div className="max-w-[65ch] text-lg leading-relaxed">
-          <Decision d={p.sourcing} />
-        </div>
-        <div className="mt-6">
-          <Figure image={p.briefing} />
-        </div>
+        <Figure image={p.briefing} />
       </Reveal>
 
       <NextLinks other={{ label: pegaPage.name, href: pegaPage.path }} />
