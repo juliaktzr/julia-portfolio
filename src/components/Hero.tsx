@@ -68,7 +68,11 @@ export function Hero() {
       </m.p>
       {/* TODO(Julia): optional one-line tagline in my own words */}
       <m.p {...enter(3)} className="mt-5 max-w-[44rem] text-lg leading-relaxed">
-        {hero.intro}
+        {hero.intro.map((line) => (
+          <span key={line} className="block">
+            {line}
+          </span>
+        ))}
       </m.p>
 
       <m.div {...enter(4)} className="print-hidden mt-8 flex flex-wrap items-center justify-center gap-3">

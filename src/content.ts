@@ -21,8 +21,11 @@ export const site = {
 export const hero = {
   greeting: 'Hi, I’m',
   credential: 'Vanderbilt · B.S. Computer Science + B.A. Applied Math ’27 · M.S. Business & Technology ’28',
-  intro:
-    'CS and Applied Math at Vanderbilt, building AI tools at Pegasystems. Starting Vanderbilt’s M.S. in Business and Technology in fall 2027.',
+  /** Each sentence gets its own line. */
+  intro: [
+    'CS and Applied Math at Vanderbilt, building AI tools at Pegasystems.',
+    'Starting Vanderbilt’s M.S. in Business and Technology in fall 2027.',
+  ],
   /** Words on the ring that circles the headshot. */
   ring: ['CS + Applied Math', 'Vanderbilt', 'Business + Tech', 'AI Solutions'],
   buttons: [
