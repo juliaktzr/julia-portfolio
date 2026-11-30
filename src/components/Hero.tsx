@@ -44,10 +44,10 @@ function useEnter() {
 export function Hero() {
   const enter = useEnter()
   return (
-    // Shorter than the viewport so the top of Selected work shows below it.
+    // Fills the first screen with the content centered, so Selected work starts below the fold.
     <section
       id="top"
-      className="mx-auto flex max-w-content flex-col items-center px-4 pb-10 pt-6 text-center sm:px-6 md:pb-10 md:pt-6 print:py-6"
+      className="mx-auto flex min-h-svh max-w-content flex-col items-center justify-center px-4 py-10 text-center sm:px-6 print:min-h-0 print:py-6"
     >
       <Portrait />
 
