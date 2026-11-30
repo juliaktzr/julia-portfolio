@@ -684,7 +684,7 @@ export const leadership = {
     {
       org: 'Zeta Tau Alpha',
       role: 'Director of Fundraising',
-      period: '2025 to 2026',
+      period: '2025 to present',
       highlight: '$12,000 raised in one semester',
     },
     {
