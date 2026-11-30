@@ -266,25 +266,20 @@ export const caseStudies: CaseStudy[] = [
     id: 'work-witness',
     company: 'Witness to History',
     role: 'Lead engineer',
-    period: 'August 2026 to December 2026',
-    status: 'In progress',
+    period: '2026',
     title: 'A history game where students make the decisions',
-    stats: ['Lead engineer of 2', '4 non-coding content authors', 'Every fact sourced'],
+    stats: ['Lead engineer on a team of 6', '4 non-technical content authors', 'Every fact sourced'],
     summary:
-      'A browser game for middle and high school history classes, built this semester for a Vanderbilt course. Students talk with people living through a historical moment, make a decision with only what those people knew, then learn what actually happened.',
+      'A browser game for middle and high school history classes. Students step into a historical moment, talk with the people living through it, make a decision with only what they knew, then compare it with what actually happened.',
     links: [
-      { label: 'Try the current build', href: 'https://witness-to-history.vercel.app/', kind: 'primary' },
+      { label: 'Play the game', href: 'https://witness-to-history.vercel.app/', kind: 'primary' },
       { label: 'Source', href: 'https://github.com/juliaktzr/witness-to-history', kind: 'secondary' },
     ],
     problem:
-      'Students usually learn how history turned out before they learn what people were deciding, so every choice looks obvious. Our team of four Education students and two engineers wanted students to feel how uncertain those choices were at the time.',
+      'Students usually learn how history turned out before they learn what people were deciding, so every choice looks obvious. Our team of four education specialists and two engineers wanted students to feel how uncertain those choices were at the time.',
     builtIntro:
-      'I led the engineering and built the game engine, the content pipeline, and the interface. Writers on the Education team fill in a Google Sheet, and my pipeline turns it into game content and flags mistakes in plain English, so they never touch code. The game runs in any browser with no install or login, and includes read-aloud and full keyboard navigation. I also ran our weekly check-ins, set the build order, and handed work between the engineers and the Education students.',
-    progress: {
-      done: 'The game engine, content pipeline, dialogue and sources, read-aloud, town map, and character creator all work in the live build.',
-      next: 'More scenarios and polish before the course ends in December.',
-    },
-    decisionsIntro: 'Three decisions that have shaped the project so far.',
+      'I led engineering and built the game engine, the content pipeline, and the interface. Each scenario moves through six steps: a briefing built on primary sources, conversations with townspeople, the decision, its outcome, the real history, and a reflection. Writers fill in a Google Sheet, and my pipeline turns it into game content and flags mistakes in plain English, so they never touch code. The game runs in any browser with no install or login, and includes read-aloud, a glossary for hard terms, a journal, and full keyboard navigation. I also ran our weekly check-ins and set the build order.',
+    decisionsIntro: 'Three decisions that shaped the project.',
     decisions: [
       {
         chose: 'Get one decision working in one scenario first',
@@ -294,37 +289,37 @@ export const caseStudies: CaseStudy[] = [
       {
         chose: 'An engine that loads any scenario from a single file',
         over: 'Hardcoding the first scenario, which is faster once but slow to change',
-        why: 'The Education team can add and edit scenarios without waiting on an engineer.',
+        why: 'Writers can add and edit scenarios without waiting on an engineer.',
       },
       {
         chose: 'Composite characters, with a source for every fact',
         over: 'Made-up quotes from real historical figures',
-        why: 'Accuracy mattered as much as gameplay. We set this rule together with the Education team.',
+        why: 'Accuracy mattered as much as gameplay. We set this rule together with the education team.',
       },
     ],
     screenshots: [
       {
-        src: '/work/witness-map.webp',
-        alt: 'Illustrated town map from 1775 Massachusetts with three townspeople to visit and the student’s character at the edge of town',
-        caption: 'The town map, where students choose who to talk to.',
+        src: '/work/witness-conversation.webp',
+        alt: 'A conversation with Mr. Hale, a 1775 shopkeeper, who explains his dilemma over the boycott, with a cited source and three questions the student can ask',
+        caption: 'A conversation, with its source',
         width: 1200,
-        height: 1089,
+        height: 953,
       },
       {
-        src: '/work/witness-character.webp',
-        alt: 'Character creation screen with a customizable student avatar, poses, and an experience tracker',
-        caption: 'The character creator.',
+        src: '/work/witness-briefing.webp',
+        alt: 'A briefing screen titled A Port Closed, beside a 1774 Boston broadside, with linked sources and underlined glossary terms',
+        caption: 'A briefing built on a 1774 primary source.',
         width: 1600,
-        height: 856,
+        height: 1000,
       },
     ],
     pipeline: {
-      title: 'How four non-coders add scenarios',
+      title: 'How four non-technical authors add scenarios',
       steps: [
         { name: 'Google Sheet', desc: 'Writers fill in a scenario' },
         { name: 'Validator', desc: 'Flags mistakes in plain English', highlight: true },
         { name: 'Game content', desc: 'The pipeline turns the sheet into game files' },
-        { name: 'Live build', desc: 'Static site on Vercel' },
+        { name: 'Live site', desc: 'Static site on Vercel' },
       ],
     },
     stack: ['React', 'Vite', 'Web Speech API', 'Google Sheets', 'Vercel'],
