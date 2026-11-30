@@ -364,8 +364,14 @@ export const education = {
     { group: 'Design', courses: ['User Interface Design', 'User Experience', 'How to Make Anything'] },
     { group: 'Lead', courses: ['Group Work Leadership', 'Leadership Theory and Practice'] },
   ],
-  abroad:
-    'Study abroad: Universidad Carlos III de Madrid, spring 2026. Logic, Applied Machine Learning, Databases.',
+  abroad: {
+    label: 'Study abroad',
+    school: 'Universidad Carlos III de Madrid',
+    period: 'Spring 2026',
+    location: 'Madrid',
+    coursesLabel: 'Coursework',
+    courses: ['Logic', 'Applied Machine Learning', 'Databases'],
+  },
 }
 
 /* -------------------------------------------------------------------------

@@ -33,12 +33,37 @@ export function Education() {
         {education.coursework.map((c) => (
           <div key={c.group}>
             <dt className="text-[0.8125rem] font-semibold uppercase tracking-[0.12em]">{c.group}</dt>
-            <dd className="mt-2 text-muted">{c.courses.join(', ')}</dd>
+            {c.courses.map((course, i) => (
+              <dd key={course} className={`text-muted ${i === 0 ? 'mt-2' : 'mt-1'}`}>
+                {course}
+              </dd>
+            ))}
           </div>
         ))}
       </dl>
 
-      <p className="mt-10 text-sm text-muted">{education.abroad}</p>
+      <div className="mt-10 grid gap-6 border-t border-text/15 pt-8 sm:grid-cols-3">
+        <div className="sm:col-span-2">
+          <p className="text-[0.8125rem] uppercase tracking-[0.12em] text-muted">
+            {education.abroad.label} · {education.abroad.period} · {education.abroad.location}
+          </p>
+          <h3 className="mt-2 font-display text-[1.375rem] font-semibold leading-snug">
+            {education.abroad.school}
+          </h3>
+        </div>
+        <div>
+          <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.12em]">
+            {education.abroad.coursesLabel}
+          </p>
+          <ul className="mt-2 text-muted">
+            {education.abroad.courses.map((course) => (
+              <li key={course} className="mt-1 first:mt-0">
+                {course}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </Section>
   )
 }
