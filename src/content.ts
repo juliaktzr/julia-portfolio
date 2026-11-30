@@ -21,7 +21,7 @@ export const site = {
 export const hero = {
   greeting: 'Hi, I’m',
   /** Shown on one line, or one part per line on phones. */
-  credential: ['Vanderbilt CS + Applied Math ’27', 'M.S. Business & Tech ’28'],
+  credential: ['Vanderbilt CS + Applied Math ’27', 'Vanderbilt M.S. Business & Tech ’28'],
   /** Each sentence gets its own line. */
   intro: [
     'CS and Applied Math at Vanderbilt, building AI tools at Pegasystems.',
