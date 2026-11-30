@@ -719,7 +719,7 @@ export const leadership = {
 export const contact = {
   id: 'contact',
   title: 'Let’s talk.',
-  body: 'I’m looking for a summer 2027 internship before my M.S., and full-time roles starting in 2028, in AI solutions engineering, technology consulting and strategy, or product and program management. I’m open to relocating for the right role. Email is the best way to reach me.',
+  body: 'I’m looking for a summer 2027 internship and full-time roles starting in 2028, in AI solutions, technology consulting and strategy, or product management. If you’re hiring, or just want to chat, email me.',
   links: [
     { label: 'Email', value: site.email, href: `mailto:${site.email}` },
     { label: 'LinkedIn', value: 'linkedin.com/in/julia-kantzer', href: site.linkedin },
