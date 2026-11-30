@@ -1,6 +1,13 @@
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
-import { useState } from 'react'
-import { EXPERIENCE_CASE_STUDY_ID, caseStudies, experience, type Role } from '../content'
+import { useEffect, useState } from 'react'
+import {
+  EXPERIENCE_CASE_STUDY_ID,
+  OPEN_CASE_STUDY_EVENT,
+  caseStudies,
+  experience,
+  type Role,
+} from '../content'
+import { buttonStyles } from './buttonStyles'
 import { CaseStudyArticle } from './CaseStudy'
 import { usePrinting } from '../hooks/usePrinting'
 import { Section, Tag } from './Section'
@@ -34,6 +41,23 @@ const featured = caseStudies.find((c) => c.id === EXPERIENCE_CASE_STUDY_ID)
  */
 export function Experience() {
   const [selected, setSelected] = useState(rows.length - 1)
+  const [caseOpen, setCaseOpen] = useState(false)
+
+  // Open the case study (selecting its role) when asked, or when the page loads on its link.
+  useEffect(() => {
+    if (!featured) return
+    const open = () => {
+      const i = rows.findIndex((r) => r.org === featured.company)
+      if (i >= 0) setSelected(i)
+      setCaseOpen(true)
+    }
+    window.addEventListener(OPEN_CASE_STUDY_EVENT, open)
+    if (window.location.hash === `#${featured.id}`) {
+      open()
+      requestAnimationFrame(() => document.getElementById(featured.id)?.scrollIntoView({ block: 'start' }))
+    }
+    return () => window.removeEventListener(OPEN_CASE_STUDY_EVENT, open)
+  }, [])
   const printing = usePrinting()
   const reduce = useReducedMotion() ?? false
   const role = rows[selected]
@@ -53,17 +77,52 @@ export function Experience() {
             <RoleDetails role={role} id="exp-details" className="mt-6" />
           </m.div>
         </AnimatePresence>
+        {featured && featured.company === role.org && (
+          <div className="mt-4">
+            <button
+              type="button"
+              onClick={() => setCaseOpen((o) => !o)}
+              aria-expanded={caseOpen}
+              aria-controls={featured.id}
+              className={`inline-flex h-11 items-center gap-2 rounded-md px-5 text-sm font-medium transition-colors ${buttonStyles.secondary}`}
+            >
+              {caseOpen ? 'Hide the case study' : 'Read the case study'}
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className={`transition-transform ${caseOpen ? 'rotate-180' : ''}`}
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <AnimatePresence initial={false}>
+              {caseOpen && (
+                <m.div
+                  initial={reduce ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduce ? { opacity: 1, transition: { duration: 0 } } : { opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="mt-8 border-t border-line pt-10"
+                >
+                  <CaseStudyArticle study={featured} />
+                </m.div>
+              )}
+            </AnimatePresence>
+          </div>
+        )}
       </div>
       {printing && (
         <div className="space-y-2">
           {experience.map((r) => (
             <RoleDetails key={r.org} role={r} />
           ))}
-        </div>
-      )}
-      {featured && (
-        <div className="mt-16 border-t border-line pt-12 print:mt-6 print:pt-4">
-          <CaseStudyArticle study={featured} />
         </div>
       )}
     </Section>

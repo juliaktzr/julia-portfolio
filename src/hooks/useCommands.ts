@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { caseStudies, nav, site } from '../content'
+import { EXPERIENCE_CASE_STUDY_ID, OPEN_CASE_STUDY_EVENT, caseStudies, nav, site } from '../content'
 import type { Theme } from './useTheme'
 
 export type Command = {
@@ -33,7 +33,14 @@ export function useCommands({ theme, onToggleTheme, onOpenTerminal }: Deps) {
         label: c.company,
         hint: 'Case study',
         group: 'Navigate',
-        run: go(`#${c.id}`),
+        run:
+          c.id === EXPERIENCE_CASE_STUDY_ID
+            ? () => {
+                // It starts collapsed: open it, then jump once it has rendered.
+                window.dispatchEvent(new Event(OPEN_CASE_STUDY_EVENT))
+                setTimeout(go(`#${c.id}`), 50)
+              }
+            : go(`#${c.id}`),
       })),
       {
         id: 'theme',

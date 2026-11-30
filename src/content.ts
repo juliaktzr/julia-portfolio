@@ -117,6 +117,8 @@ export const work = {
 
 /** The case study shown under the Pegasystems role in Experience rather than in Projects. */
 export const EXPERIENCE_CASE_STUDY_ID = 'work-pega'
+/** Fired to open that case study (it starts collapsed), e.g. from the command palette. */
+export const OPEN_CASE_STUDY_EVENT = 'open-case-study'
 
 /** Smaller projects, shown as compact cards after the case studies. */
 export type SideProject = {
@@ -156,7 +158,9 @@ export const sideProjects = {
         'A demo with made-up contacts, so anyone can try it without signing up',
       ],
       stack: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Vercel'],
-      links: [{ label: 'Try the demo', href: 'https://networking-dashboard-tan.vercel.app/?demo', kind: 'primary' }],
+      links: [
+        { label: 'Try the demo', href: 'https://networking-dashboard-tan.vercel.app/?demo', kind: 'primary' },
+      ],
       image: {
         src: '/work/networking-dashboard.webp',
         alt: 'The Networking Dashboard on a phone in demo mode, showing 17 actions due and an action queue of overdue thank-yous and calls to log, with made-up contacts',
@@ -229,30 +233,6 @@ export const caseStudies: CaseStudy[] = [
     stats: ['4 delivery paths compared', 'Within 5% of legacy', '12 test cases', '3 teammates using it'],
     summary:
       'Pega’s Government Consulting team sized infrastructure for each deployment in a set of legacy Excel workbooks. I rebuilt the calculations in Python and put an AI-guided interface on top, so my team can now produce the same estimate in under 40 minutes.',
-    sections: [
-      {
-        heading: 'The problem',
-        body: 'Every run meant gathering inputs by hand, filling in the workbooks, then reconciling and rerunning until the numbers lined up. It took about 40 hours, and only a few people knew the workbooks well enough to do it.',
-      },
-      {
-        heading: 'What I built',
-        body: 'First, a Python engine that reproduces the spreadsheet logic. I tested it against 12 cases, and every result came within 5% of the original workbooks. On top of that, a guided experience that asks for the inputs in plain conversation and returns a finished model.',
-      },
-      {
-        heading: 'How I decided',
-        body: 'I came up with four ways to deliver it and have worked through three so far. Pega asked me to explore all of them before choosing, so the recommendation isn’t final yet. I’m comparing them on product fit, user experience, and implementation effort.',
-        steps: [
-          'Claude conversational skill',
-          'Claude Code with MCP tools calling the engine',
-          'Python and React web app',
-          'Native Pega build (in progress)',
-        ],
-      },
-      {
-        heading: 'Result',
-        body: 'Three people on my team use it today. I presented the work to the Government Consulting team and the full intern cohort in August. Pega asked me to keep working on it remotely through the school year.',
-      },
-    ],
     photos: {
       title: 'Summer at Pega',
       items: [
@@ -446,7 +426,8 @@ export const experience: Role[] = [
       'Built test data and edge-case scenarios that caught validation failures.',
       'Sent weekly QA reports that helped engineers decide what to fix first and kept changing requirements clear.',
     ],
-  },]
+  },
+]
 
 /* -------------------------------------------------------------------------
    Education
@@ -556,36 +537,216 @@ export type Photo = { src: string; place: string; alt: string; width: number; he
 
 /** Photos shown on the travel map when someone hovers or taps a city. `place` must match a city in `travel`. */
 export const photos: Photo[] = [
-  { src: '/photos/madrid-3.webp', place: 'Madrid', alt: 'The Royal Palace of Madrid across a wide plaza at sunset', width: 750, height: 1000 },
-  { src: '/photos/madrid-4.webp', place: 'Madrid', alt: 'The Royal Palace courtyard under a deep blue sky with white clouds', width: 750, height: 1000 },
-  { src: '/photos/madrid-2.webp', place: 'Madrid', alt: 'A narrow street of colorful apartment buildings with iron balconies', width: 750, height: 1000 },
-  { src: '/photos/madrid-5.webp', place: 'Madrid', alt: 'Pink blossom trees lining a quiet street', width: 750, height: 1000 },
-  { src: '/photos/madrid-1.webp', place: 'Madrid', alt: 'Spanish flag above pine trees against a clear blue sky', width: 750, height: 1000 },
-  { src: '/photos/segovia-4.webp', place: 'Segovia', alt: 'The Roman aqueduct of Segovia, its stone arches running above the street', width: 750, height: 1000 },
-  { src: '/photos/segovia-1.webp', place: 'Segovia', alt: 'A gilded altarpiece beneath an ornate ribbed cathedral ceiling', width: 750, height: 1000 },
-  { src: '/photos/segovia-2.webp', place: 'Segovia', alt: 'Gothic cloister arches framing a sunlit courtyard', width: 750, height: 1000 },
-  { src: '/photos/segovia-3.webp', place: 'Segovia', alt: 'A narrow lane between old stone walls leading to an arched gate', width: 750, height: 1000 },
-  { src: '/photos/rome-1.webp', place: 'Rome', alt: 'Crowds gathered around the Trevi Fountain on a sunny day', width: 750, height: 1000 },
-  { src: '/photos/rome-2.webp', place: 'Rome', alt: 'A long table set for dinner in a vaulted cellar restaurant lit by a chandelier', width: 750, height: 1000 },
-  { src: '/photos/capri-1.webp', place: 'Capri', alt: 'The Faraglioni rock stacks rising out of the sea off Capri', width: 750, height: 1000 },
-  { src: '/photos/capri-2.webp', place: 'Capri', alt: 'A pebble cove with turquoise water below limestone cliffs', width: 750, height: 1000 },
-  { src: '/photos/positano-1.webp', place: 'Positano', alt: 'A cliffside town stepping down to a blue bay under a clear sky', width: 562, height: 1000 },
-  { src: '/photos/venice-1.webp', place: 'Venice', alt: 'A quiet canal lined with boats and faded yellow and red buildings, with a brick bridge ahead', width: 562, height: 1000 },
-  { src: '/photos/burano-1.webp', place: 'Burano', alt: 'Brightly painted houses reflected in a canal', width: 750, height: 1000 },
-  { src: '/photos/burano-2.webp', place: 'Burano', alt: 'A row of colorful houses along a canal with small boats moored', width: 750, height: 1000 },
-  { src: '/photos/paris-1.webp', place: 'Paris', alt: 'A sidewalk café with wicker chairs and a chalkboard menu', width: 750, height: 1000 },
-  { src: '/photos/paris-2.webp', place: 'Paris', alt: 'The Eiffel Tower above a bridge on a sunny day', width: 1000, height: 699 },
-  { src: '/photos/crete-1.webp', place: 'Crete', alt: 'Three friends waving from ATVs above a green mountain valley', width: 1000, height: 750 },
-  { src: '/photos/budapest-1.webp', place: 'Budapest', alt: 'The Hungarian Parliament lit up gold at night across the Danube', width: 563, height: 1000 },
-  { src: '/photos/interlaken-2.webp', place: 'Interlaken', alt: 'Paragliders on a snowy slope above Alpine peaks and a valley of clouds', width: 750, height: 1000 },
-  { src: '/photos/interlaken-1.webp', place: 'Interlaken', alt: 'Footprints across fresh snow with the sun low over the Alps', width: 750, height: 1000 },
-  { src: '/photos/interlaken-3.webp', place: 'Interlaken', alt: 'A paraglider drifting under storm clouds over a snowy ridge', width: 750, height: 1000 },
-  { src: '/photos/copenhagen-1.webp', place: 'Copenhagen', alt: 'Colorful canal houses and boats reflected in the water', width: 750, height: 1000 },
-  { src: '/photos/copenhagen-2.webp', place: 'Copenhagen', alt: 'A yellow arched walkway with a hanging lantern', width: 750, height: 1000 },
-  { src: '/photos/dublin-1.webp', place: 'Dublin', alt: 'A Gothic stone cathedral with daffodils lining the path to its door', width: 750, height: 1000 },
-  { src: '/photos/edinburgh-1.webp', place: 'Edinburgh', alt: 'Colorful shopfronts along a curving cobblestone street', width: 750, height: 1000 },
-  { src: '/photos/vienna-1.webp', place: 'Vienna', alt: 'A quiet Vienna street lined with ornate cream buildings', width: 750, height: 1000 },
-  { src: '/photos/vienna-2.webp', place: 'Vienna', alt: 'An ornate stone building under a deep blue sky', width: 750, height: 1000 },
+  {
+    src: '/photos/madrid-3.webp',
+    place: 'Madrid',
+    alt: 'The Royal Palace of Madrid across a wide plaza at sunset',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/madrid-4.webp',
+    place: 'Madrid',
+    alt: 'The Royal Palace courtyard under a deep blue sky with white clouds',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/madrid-2.webp',
+    place: 'Madrid',
+    alt: 'A narrow street of colorful apartment buildings with iron balconies',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/madrid-5.webp',
+    place: 'Madrid',
+    alt: 'Pink blossom trees lining a quiet street',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/madrid-1.webp',
+    place: 'Madrid',
+    alt: 'Spanish flag above pine trees against a clear blue sky',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/segovia-4.webp',
+    place: 'Segovia',
+    alt: 'The Roman aqueduct of Segovia, its stone arches running above the street',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/segovia-1.webp',
+    place: 'Segovia',
+    alt: 'A gilded altarpiece beneath an ornate ribbed cathedral ceiling',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/segovia-2.webp',
+    place: 'Segovia',
+    alt: 'Gothic cloister arches framing a sunlit courtyard',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/segovia-3.webp',
+    place: 'Segovia',
+    alt: 'A narrow lane between old stone walls leading to an arched gate',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/rome-1.webp',
+    place: 'Rome',
+    alt: 'Crowds gathered around the Trevi Fountain on a sunny day',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/rome-2.webp',
+    place: 'Rome',
+    alt: 'A long table set for dinner in a vaulted cellar restaurant lit by a chandelier',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/capri-1.webp',
+    place: 'Capri',
+    alt: 'The Faraglioni rock stacks rising out of the sea off Capri',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/capri-2.webp',
+    place: 'Capri',
+    alt: 'A pebble cove with turquoise water below limestone cliffs',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/positano-1.webp',
+    place: 'Positano',
+    alt: 'A cliffside town stepping down to a blue bay under a clear sky',
+    width: 562,
+    height: 1000,
+  },
+  {
+    src: '/photos/venice-1.webp',
+    place: 'Venice',
+    alt: 'A quiet canal lined with boats and faded yellow and red buildings, with a brick bridge ahead',
+    width: 562,
+    height: 1000,
+  },
+  {
+    src: '/photos/burano-1.webp',
+    place: 'Burano',
+    alt: 'Brightly painted houses reflected in a canal',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/burano-2.webp',
+    place: 'Burano',
+    alt: 'A row of colorful houses along a canal with small boats moored',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/paris-1.webp',
+    place: 'Paris',
+    alt: 'A sidewalk café with wicker chairs and a chalkboard menu',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/paris-2.webp',
+    place: 'Paris',
+    alt: 'The Eiffel Tower above a bridge on a sunny day',
+    width: 1000,
+    height: 699,
+  },
+  {
+    src: '/photos/crete-1.webp',
+    place: 'Crete',
+    alt: 'Three friends waving from ATVs above a green mountain valley',
+    width: 1000,
+    height: 750,
+  },
+  {
+    src: '/photos/budapest-1.webp',
+    place: 'Budapest',
+    alt: 'The Hungarian Parliament lit up gold at night across the Danube',
+    width: 563,
+    height: 1000,
+  },
+  {
+    src: '/photos/interlaken-2.webp',
+    place: 'Interlaken',
+    alt: 'Paragliders on a snowy slope above Alpine peaks and a valley of clouds',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/interlaken-1.webp',
+    place: 'Interlaken',
+    alt: 'Footprints across fresh snow with the sun low over the Alps',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/interlaken-3.webp',
+    place: 'Interlaken',
+    alt: 'A paraglider drifting under storm clouds over a snowy ridge',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/copenhagen-1.webp',
+    place: 'Copenhagen',
+    alt: 'Colorful canal houses and boats reflected in the water',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/copenhagen-2.webp',
+    place: 'Copenhagen',
+    alt: 'A yellow arched walkway with a hanging lantern',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/dublin-1.webp',
+    place: 'Dublin',
+    alt: 'A Gothic stone cathedral with daffodils lining the path to its door',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/edinburgh-1.webp',
+    place: 'Edinburgh',
+    alt: 'Colorful shopfronts along a curving cobblestone street',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/vienna-1.webp',
+    place: 'Vienna',
+    alt: 'A quiet Vienna street lined with ornate cream buildings',
+    width: 750,
+    height: 1000,
+  },
+  {
+    src: '/photos/vienna-2.webp',
+    place: 'Vienna',
+    alt: 'An ornate stone building under a deep blue sky',
+    width: 750,
+    height: 1000,
+  },
 ]
 
 /* Travel map. Arcs fly out from `home` in list order, or from `from` when a place was part of a longer trip. */
