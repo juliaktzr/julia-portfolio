@@ -736,8 +736,6 @@ export const notFound = {
   title: 'This page doesn’t exist.',
   label: '404',
   body: 'Here’s somewhere that does.',
-  photo: photo('capri-1'),
-  caption: 'Capri, spring 2026',
   home: 'Back home',
   links: [
     { label: 'Pegasystems case study', href: '/work/pega' },
