@@ -72,11 +72,19 @@ export function AboutMe() {
           <Suspense fallback={<div className="print-hidden aspect-[10/7] rounded-xl bg-surface" />}>
             <TravelMap active={active} onActive={setActive} onOpen={setGallery} />
           </Suspense>
-          <div className="print-hidden mt-4 grid grid-cols-3 gap-3">
-            <PhotoButton photo={aboutPhotos.lead} onOpen={open} className="col-span-3 aspect-[3/1]" />
-            {aboutPhotos.strip.map((ph) => (
-              <PhotoButton key={ph.src} photo={ph} onOpen={open} className="aspect-[4/3]" />
-            ))}
+          <div className="print-hidden mt-4">
+            <PhotoButton photo={aboutPhotos.lead} onOpen={open} className="aspect-[3/1] w-full" />
+            {/* Scrolls sideways on phones; a row of three from sm up. */}
+            <div className="-mx-4 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
+              {aboutPhotos.strip.map((ph) => (
+                <PhotoButton
+                  key={ph.src}
+                  photo={ph}
+                  onOpen={open}
+                  className="aspect-[4/3] w-[62%] shrink-0 snap-start sm:w-auto"
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>

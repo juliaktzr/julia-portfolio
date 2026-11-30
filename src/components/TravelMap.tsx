@@ -155,8 +155,11 @@ export function TravelMap({ active, onActive, onOpen }: Props) {
   return (
     <figure ref={figureRef} className="print-hidden overflow-hidden rounded-xl bg-surface">
       <div>
-        <div ref={boxRef} className="relative border-b border-line bg-bg/60">
-          {/* From lg up the map fills its column, cropping open sea at the sides. */}
+        {/* On phones the map is drawn smaller, centered in the card, so every city still shows. */}
+        <div
+          ref={boxRef}
+          className="relative mx-auto w-4/5 pt-4 sm:w-full sm:border-b sm:border-line sm:bg-bg/60 sm:pt-0"
+        >
           <svg
             viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
             preserveAspectRatio="xMidYMid slice"
