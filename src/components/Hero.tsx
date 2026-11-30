@@ -119,7 +119,8 @@ export function Hero() {
 }
 
 /**
- * Headshot inside a slowly turning ring of words. Hovering pauses it.
+ * Headshot inside a slowly turning ring of words. Hovering pauses it. The photo fills 220 of
+ * the 300-unit box, so the words sit just outside it (about 270 across) with a small gap.
  * On load a line draws around the photo, then the dotted ring and the words fade in.
  */
 /** Even starting layout: word centers a quarter-turn apart, stars halfway between. */
@@ -168,7 +169,7 @@ function Portrait() {
   const intro = (props: object) => (reduce ? {} : props)
   const { refs, layout } = useRingLayout()
   return (
-    <div className="hero-portrait group relative flex aspect-square w-full max-w-[clamp(120px,20svh,160px)] shrink-0 items-center justify-center overflow-hidden rounded-full print:hidden">
+    <div className="hero-portrait group relative flex aspect-square w-full max-w-[clamp(120px,20svh,160px)] shrink-0 lg:max-w-[300px] items-center justify-center overflow-hidden rounded-full print:hidden">
       {!reduce && (
         <svg className="absolute inset-0 -rotate-90" viewBox={`0 0 ${RING} ${RING}`} aria-hidden="true">
           <m.circle
@@ -248,7 +249,7 @@ function Portrait() {
           </text>
         </svg>
       </m.div>
-      <div className="absolute h-[70.7%] w-[70.7%] rounded-full bg-bg" />
+      <div className="absolute h-[78%] w-[78%] rounded-full bg-bg" />
       <m.img
         {...intro({
           initial: { opacity: 0, scale: 0.85 },
@@ -260,7 +261,7 @@ function Portrait() {
         width={800}
         height={800}
         fetchPriority="high"
-        className="relative h-2/3 w-2/3 rounded-full object-cover object-[50%_30%] shadow-[0_14px_32px_rgb(27_34_54/0.18)]"
+        className="relative h-[73.3%] w-[73.3%] rounded-full object-cover object-[50%_30%] shadow-[0_14px_32px_rgb(27_34_54/0.18)]"
       />
     </div>
   )
