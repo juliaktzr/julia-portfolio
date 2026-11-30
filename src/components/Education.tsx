@@ -7,7 +7,7 @@ export function Education() {
       <div className="grid gap-6 md:grid-cols-2 print:grid-cols-2 print:gap-3">
         {education.schools.map((s) => (
           <article
-            key={`${s.name}-${s.period}`}
+            key={s.name}
             className="flex gap-5 rounded-xl border border-line bg-surface/60 p-5 print:p-3 sm:p-6"
           >
             <div
@@ -26,12 +26,16 @@ export function Education() {
             </div>
             <div className="min-w-0">
               <h3 className="font-semibold leading-snug">{s.name}</h3>
-              <p className="mt-1 text-sm text-text">{s.degree}</p>
-              <p className="mt-1 text-sm leading-relaxed text-muted">{s.detail}</p>
-              {'coursework' in s && <p className="mt-1 text-sm leading-relaxed text-muted">{s.coursework}</p>}
-              <p className="mt-3 font-mono text-xs text-muted">
-                {s.period} · {s.location}
-              </p>
+              {s.programs.map((p, i) => (
+                <div key={p.degree} className={i > 0 ? 'mt-4 border-t border-line pt-4 print:mt-2 print:pt-2' : ''}>
+                  <p className="mt-1 text-sm text-text">{p.degree}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{p.detail}</p>
+                  {'coursework' in p && <p className="mt-1 text-sm leading-relaxed text-muted">{p.coursework}</p>}
+                  <p className="mt-3 font-mono text-xs text-muted">
+                    {p.period} · {p.location}
+                  </p>
+                </div>
+              ))}
             </div>
           </article>
         ))}

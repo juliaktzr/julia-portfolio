@@ -74,7 +74,7 @@ const wordBank: WordBank = dedupe([
   ),
   ...about.languages.items.map((l) => ({ word: l.name, hint: 'A language I speak' })),
   ...about.hobbies.map((h) => ({ word: h, hint: 'A hobby of mine' })),
-  { word: 'Vanderbilt', hint: 'Where I study' },
+  { word: 'Vanderbilt', hint: 'Where I study, and where I’m doing my M.S.' },
   { word: 'Nashville', hint: 'City I study in' },
   { word: 'Madrid', hint: 'Where I studied abroad' },
   { word: 'Pegasystems', hint: 'Where I am now' },
@@ -146,7 +146,9 @@ export function runCommand(raw: string, ctx: Context): Result {
       return { lines: experience.map((r) => out(`${r.period.padEnd(30)} ${r.title}, ${r.org}`)) }
     case 'education':
       return {
-        lines: education.schools.map((s) => out(`${s.period.padEnd(30)} ${s.degree}, ${s.name}`)),
+        lines: education.schools.flatMap((s) =>
+          s.programs.map((p) => out(`${p.period.padEnd(30)} ${p.degree}, ${s.name}`)),
+        ),
       }
     case 'skills':
       return { lines: skills.groups.map((g) => out(`${g.name}: ${g.items.join(', ')}`)) }

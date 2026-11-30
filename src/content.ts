@@ -21,17 +21,17 @@ export const site = {
   headshotAlt: 'Julia Kantzer smiling, wearing a dark blazer',
   siteUrl: 'https://www.juliakantzer.com',
   description:
-    'Julia Kantzer studies CS and Applied Math at Vanderbilt and builds AI tools at Pegasystems, where her team now sizes infrastructure in under 40 minutes instead of 40 hours.',
+    'Julia Kantzer starts Vanderbilt’s M.S. in Business and Technology in fall 2027. She studies CS and Applied Math at Vanderbilt and builds AI tools at Pegasystems, where her team now sizes infrastructure in under 40 minutes instead of 40 hours.',
 }
 
 export const hero = {
-  meta: 'CS and Applied Math at Vanderbilt ’27, M.S. in Business and Technology ’28',
+  meta: 'Vanderbilt M.S. in Business and Technology ’28, B.S. CS and B.A. Applied Math ’27',
   status: 'Currently at Pegasystems',
   greeting: 'Hi, I’m',
   intro:
-    'Senior at Vanderbilt and building AI tools at Pegasystems. I’m looking for a summer 2027 internship and full-time roles starting in 2028, where I can help teams figure out what’s worth building, then build it.',
+    'Starting Vanderbilt’s M.S. in Business and Technology in New York in fall 2027. Until then, I’m finishing CS and Applied Math and building AI tools at Pegasystems. I’m looking for a summer 2027 internship and full-time roles starting in 2028, where I can help teams figure out what’s worth building, then build it.',
   /** Words on the ring that circles the headshot. */
-  ring: ['CS + Applied Math', 'Vanderbilt ’27', 'AI Solutions', 'Tech Strategy', 'Product'],
+  ring: ['Vanderbilt M.S. ’28', 'Business + Tech', 'CS + Applied Math', 'AI Solutions', 'Strategy'],
   buttons: [
     { label: 'See my work', href: '#work', kind: 'primary' as const },
     { label: 'Let’s talk', href: '#contact', kind: 'secondary' as const },
@@ -429,33 +429,37 @@ export const education = {
   schools: [
     {
       name: 'Vanderbilt University',
-      location: 'New York, NY',
-      period: 'August 2027 to May 2028',
-      degree: 'M.S. Business and Technology',
-      detail: 'Part of the program’s inaugural cohort, as an Innovator Scholar.',
-      logo: '/logos/vanderbilt.png',
-      logoAlt: 'Vanderbilt University',
-      logoStyle: 'mark' as const,
-    },
-    {
-      name: 'Vanderbilt University',
-      location: 'Nashville, TN',
-      period: 'August 2023 to May 2027',
-      degree: 'B.S. Computer Science, B.A. Applied Mathematics',
-      detail: 'Minors in Human and Organizational Development and Scientific Computing.',
-      coursework:
-        'Relevant coursework: Algorithms, Intermediate Software Design, Operating Systems, User Interface Design, Group Work Leadership.',
+      programs: [
+        {
+          location: 'New York, NY',
+          period: 'August 2027 to May 2028',
+          degree: 'M.S. Business and Technology',
+          detail: 'Part of the program’s inaugural cohort, as an Innovator Scholar.',
+        },
+        {
+          location: 'Nashville, TN',
+          period: 'August 2023 to May 2027',
+          degree: 'B.S. Computer Science, B.A. Applied Mathematics',
+          detail: 'Minors in Human and Organizational Development and Scientific Computing.',
+          coursework:
+            'Relevant coursework: Algorithms, Intermediate Software Design, Operating Systems, User Interface Design, Group Work Leadership.',
+        },
+      ],
       logo: '/logos/vanderbilt.png',
       logoAlt: 'Vanderbilt University',
       logoStyle: 'mark' as const,
     },
     {
       name: 'Universidad Carlos III de Madrid (UC3M)',
-      location: 'Madrid, Spain',
-      period: 'January 2026 to May 2026',
-      degree: 'Study abroad',
-      detail:
-        'Took Logic, Applied Machine Learning, and Databases. Spent five months living in Madrid and traveled to 10 countries.',
+      programs: [
+        {
+          location: 'Madrid, Spain',
+          period: 'January 2026 to May 2026',
+          degree: 'Study abroad',
+          detail:
+            'Took Logic, Applied Machine Learning, and Databases. Spent five months living in Madrid and traveled to 10 countries.',
+        },
+      ],
       logo: '/logos/uc3m.svg',
       logoAlt: 'Universidad Carlos III de Madrid',
       logoStyle: 'seal' as const,
