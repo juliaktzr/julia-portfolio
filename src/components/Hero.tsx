@@ -121,6 +121,7 @@ export function Hero() {
 /**
  * Headshot inside a slowly turning ring of words. Hovering pauses it. The photo fills 220 of
  * the 300-unit box, so the words sit just outside it (about 270 across) with a small gap.
+ * Under 1024px the box is 218px, so the photo is about 160px.
  * On load a line draws around the photo, then the dotted ring and the words fade in.
  */
 /** Even starting layout: word centers a quarter-turn apart, stars halfway between. */
@@ -169,7 +170,7 @@ function Portrait() {
   const intro = (props: object) => (reduce ? {} : props)
   const { refs, layout } = useRingLayout()
   return (
-    <div className="hero-portrait group relative flex aspect-square w-full max-w-[clamp(120px,20svh,160px)] shrink-0 lg:max-w-[300px] items-center justify-center overflow-hidden rounded-full print:hidden">
+    <div className="hero-portrait group relative flex aspect-square w-full max-w-[218px] shrink-0 lg:max-w-[300px] items-center justify-center overflow-hidden rounded-full print:hidden">
       {!reduce && (
         <svg className="absolute inset-0 -rotate-90" viewBox={`0 0 ${RING} ${RING}`} aria-hidden="true">
           <m.circle
