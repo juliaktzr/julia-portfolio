@@ -5,7 +5,6 @@ import { PegaPage, WitnessPage } from './components/CaseStudyPage'
 import { Contact, Footer } from './components/Contact'
 import { Education } from './components/Education'
 import { Experience } from './components/Experience'
-import { Grain } from './components/Grain'
 import { Hero } from './components/Hero'
 import { Nav } from './components/Nav'
 import { PhotoDivider } from './components/PhotoDivider'
@@ -18,7 +17,6 @@ const path = window.location.pathname.replace(/\/+$/, '') || '/'
 export default function App() {
   return (
     <LazyMotion features={domAnimation} strict>
-      <Grain />
       <Nav />
       <main id="main">
         {path === pegaPage.path ? <PegaPage /> : path === witnessPage.path ? <WitnessPage /> : <Home />}

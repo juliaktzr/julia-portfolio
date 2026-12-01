@@ -209,7 +209,6 @@
   .print-hidden,
   header,
   footer,
-  [data-grain],
   [data-decorative] {
     display: none !important;
   }

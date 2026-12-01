@@ -2,7 +2,7 @@
 
 I designed and specified this site and built it with Claude Code.
 
-Personal portfolio site, live at https://juliakantzer.com. Vite + React + TypeScript, Tailwind CSS v4 with CSS-variable design tokens, Framer Motion. Static build, no backend.
+Personal portfolio site, live at https://juliakantzer.com. Vite + React + TypeScript, Tailwind CSS v4 with CSS-variable design tokens, Framer Motion. Static build, no backend. Light mode only.
 
 ## Run locally
 
@@ -16,75 +16,85 @@ npm run og         # re-render public/og-image.png
 npm run map        # rebuild the travel map's Europe basemap
 ```
 
+## Pages
+
+**Homepage** (`/`), in order:
+
+- **Hero:** name, credential line, a short intro, the headshot inside a ring of words, and two buttons.
+- **Selected work:** two featured cards that open the case studies, then smaller projects with screenshots and outside links.
+- **Education:** a full-width campus photo, then degrees and coursework, including the semester abroad.
+- **Experience:** roles in resume order.
+- **About:** languages, leadership, interests, a travel map of the semester abroad, and photos that open in a viewer.
+- **Contact:** email, LinkedIn, GitHub, and resume over a photo with a burgundy overlay.
+
+**Case studies:**
+
+- `/work/pega`: the AI-guided infrastructure sizing tool built at Pegasystems, with a before and after pipeline diagram.
+- `/work/witness-to-history`: the history game, with decisions, the authoring flow, and screenshots.
+
+Both are served by the same app; `vercel.json` rewrites the paths to `index.html` and `App.tsx` picks the page.
+
+**404:** `404.html` is a second Vite entry (see `vite.config.ts`) rendered by `src/notFound.tsx`. It returns a real 404 status and is marked noindex.
+
+**Short links:** `/resume`, `/cv`, `/pega`, `/witness`, and `/contact` redirect via `vercel.json`.
+
 ## Edit the content
 
 Every word on the site lives in `src/content.ts`. Components never hard-code text, so you can change copy, reorder bullets, or add a role without touching JSX.
 
 | Export | What it controls |
 |---|---|
-| `site` | Name, tagline, email, LinkedIn, GitHub, resume path, headshot, site URL |
-| `hero` | The line above your name and the three buttons |
-| `nav` | Header links and the command palette's Navigate group |
-| `about` | Interests section: title, intro, hobbies, favorite photos and author, and languages |
-| `photos` | Photos shown on the travel map when a city is hovered or tapped. `place` must match a city in `travel` |
-| `travel` | Places on the travel map in Interests, with coordinates. Arcs fly out from `home` in list order, or from `from` for legs of a longer trip |
-| `caseStudies` | Selected work: Pega (2x2 prose sections) and Witness to History (problem, file listing and progress note, decision cards, screenshots) |
-| `sideProjects` | Smaller projects shown as compact cards after the case studies |
-| `pegaFlow` | Steps for the Pega before/after diagram |
-| `experience` | Timeline roles in resume order. Each `summary` always shows; `bullets` show when expanded |
-| `education` | Schools, degrees, and logo paths |
-| `research`, `leadership`, `skills`, `interests`, `contact` | The remaining sections |
+| `site` | Name, email, LinkedIn, GitHub, resume path, headshot |
+| `hero` | Greeting, credential line, intro, ring words, buttons |
+| `nav` | Header links |
+| `featuredWork`, `sideProjects` | Cards in Selected work |
+| `pegaPage`, `witnessPage`, `pegaFlow` | The two case study pages and the Pega diagram |
+| `education`, `experience` | Degrees and roles |
+| `about`, `leadership`, `travel`, `photos`, `aboutPhotos` | The About section, the travel map, and its photos |
+| `contact`, `footer`, `notFound` | Contact, footer, and the 404 page |
 
-**Resume:** replace `public/JuliaKantzerResume.pdf` (keep the name, since it is what visitors save it as). The download button and the terminal `resume` command point at it.
+**Resume:** replace `public/JuliaKantzerResume.pdf` (keep the name, since it is what visitors save it as).
 
 **Headshot:** replace `public/headshot.jpg` with a square image, 800px or larger.
 
-**Photos:** `public/photos/`. WebP, about 1000px on the long edge, with location metadata stripped.
+**Photos:** `public/photos/`. WebP, about 1000px on the long edge, with location metadata stripped. Each photo's alt text lives once in `photos`.
 
-**Screenshots:** `public/work/`. Case study images, referenced from `screenshots` in `caseStudies`. Give each its real `width` and `height` so the page does not shift while it loads.
+**Screenshots:** `public/work/`. Give each its real `width` and `height` so the page does not shift while it loads.
 
-**Logos:** `public/logos/`. Vanderbilt V mark and UC3M seal are from Wikimedia Commons.
+## Fonts
 
-## Design tokens
+Self-hosted in `public/fonts/`:
 
-Colors and fonts are CSS variables at the top of `src/index.css`. Light values live on `:root`, dark values under `[data-theme='dark']`. Tailwind reads them through the `@theme inline` block, so utilities like `bg-surface`, `text-muted`, and `text-accent-ink` update everywhere when you change a variable.
+- **Gambetta** for display type: the name, section headings, and card titles.
+- **Switzer** for body text and UI.
 
-`--accent-ink` is a darker rose used for small text, because the spec rose fails WCAG AA contrast on cream. Use `--accent` for cursors, borders, and large elements only.
+## Color tokens
 
-Theme defaults to the system preference. The toggle stores a choice in `localStorage` under `theme`.
+Defined at the top of `src/index.css`:
 
-## Interactive features
+| Token | Value | Use |
+|---|---|---|
+| `--ivory` | `#f7f2ec` | Default background |
+| `--navy` | `#1b2236` | Text, dark bands |
+| `--burgundy` | `#7a2e3a` | Accent, Contact band |
+| `--blush` | `#ebcfcb` | Accent on dark bands, screenshot backdrops |
+| `--blush-tint` | `#f2e2dd` | Light alternate bands, card surfaces |
+| `--line` | `#ddd3ca` | Rules and borders |
 
-- **Cmd K / Ctrl K** opens the command palette. Commands are defined in `src/hooks/useCommands.ts`.
-- **`~`** opens the terminal. Commands live in `src/terminal/commands.ts`, hangman in `src/terminal/games.ts`. Type `help` inside it.
-- Scroll reveal and counters both switch off under `prefers-reduced-motion`.
+Components use role names (`--bg`, `--surface`, `--text`, `--muted`, `--accent`, `--accent-ink`, `--line`). The `tone-blush`, `tone-navy`, and `tone-burgundy` classes reassign those roles for a band, so the same component reads correctly on any background. Tailwind reads them through the `@theme inline` block, so utilities like `bg-surface` and `text-muted` follow along. All pairs pass WCAG AA; the ratios are noted in the CSS.
 
-## Deploy to Vercel
+## Motion
 
-The repo already has a `vercel.json` with the Vite framework preset, long-lived caching for hashed assets, and basic security headers.
-
-1. Go to [vercel.com/new](https://vercel.com/new) and import `juliaktzr/julia-portfolio` from GitHub.
-2. Accept the detected settings (framework Vite, build `npm run build`, output `dist`). Click Deploy.
-3. Every push to `main` deploys automatically after that.
-
-The canonical and Open Graph URLs point at https://juliakantzer.com. In the Vercel project settings, add that domain and follow the DNS instructions. If the domain ever changes, update `index.html` and `site.siteUrl` in `src/content.ts`.
-
-Alternative from the terminal:
-
-```bash
-npm i -g vercel
-vercel login
-vercel --prod
-```
-
-## 404 page
-
-`404.html` is a second Vite entry (see `vite.config.ts`) rendered by `src/notFound.tsx`. Vercel serves it automatically for unknown paths on static deployments.
+Scroll reveals and the hero entrance switch off under `prefers-reduced-motion`.
 
 ## Print
 
-Cmd P produces a light, single-column document: nav, footer, and decoration hidden, every timeline card expanded, link URLs printed inline. Styles live under `@media print` in `src/index.css`.
+Cmd P on the homepage prints a one-page summary: name, credential, contact line, Selected work as text, Education, Experience, Leadership, and Languages. Images, the map, nav, buttons, and colored backgrounds are hidden. Styles live under `@media print` in `src/index.css`.
 
 ## Open Graph image
 
-`public/og-image.png` is the 1200x630 preview shown when the link is shared. Its source is `scripts/og-image.html`. Edit that file, then run `npm run og` to render it with Playwright. The first run on a new machine may need `npx playwright install chromium`.
+`public/og-image.png` is the 1200x630 preview shown when the link is shared. Its source is `scripts/og-image.html`. Edit that file, then run `npm run og` to render it with Playwright. The first run on a new machine may need `npx playwright install chromium`. Bump the `?v=` on `og:image` in `index.html` afterward.
+
+## Deploy
+
+Hosted on Vercel. Every push to `main` deploys automatically. `vercel.json` holds the rewrites, redirects, caching, and security headers.
