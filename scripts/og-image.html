@@ -3,7 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <title>OG image</title>
-    <!-- Source for public/og-image.png. Render it with `npm run og`. Fonts load from public/fonts. Matches the hero. -->
+    <!--
+      Source for public/og-image.png. Render it with `npm run og`. Fonts load from public/fonts.
+      Mirrors the homepage hero: ivory background, the headshot in its ring of words, the
+      greeting, name, and credential line, then a navy band like the one under the hero.
+    -->
     <style>
       @font-face {
         font-family: 'Gambetta';
@@ -28,13 +32,11 @@
       }
 
       :root {
-        --bg: #f7f2ec;
-        --surface: #f2e2dd;
-        --text: #1b2236;
+        --ivory: #f7f2ec;
+        --navy: #1b2236;
+        --burgundy: #7a2e3a;
+        --blush: #ebcfcb;
         --muted: #565b6d;
-        --accent: #7a2e3a;
-        --accent-ink: #7a2e3a;
-        --line: #ddd3ca;
       }
 
       * {
@@ -46,30 +48,28 @@
         width: 1200px;
         height: 630px;
         overflow: hidden;
-        background: var(--bg);
-        color: var(--text);
+        background: var(--ivory);
+        color: var(--navy);
         font-family: 'Switzer', sans-serif;
         display: flex;
+        flex-direction: column;
+      }
+
+      .hero {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
+        text-align: center;
+        padding-bottom: 4px;
       }
 
-      .card {
-        width: 1120px;
-        height: 550px;
-        border-radius: 12px;
-        background: var(--surface);
-        display: flex;
-        align-items: center;
-        gap: 64px;
-        padding: 0 72px 0 64px;
-      }
-
+      /* Same proportions as the site: photo 73.3% of the box, ivory disc 78%, words at r=124 of 300. */
       .portrait {
         position: relative;
-        flex-shrink: 0;
-        width: 380px;
-        height: 380px;
+        width: 268px;
+        height: 268px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -80,67 +80,71 @@
       }
       .portrait text {
         font-family: 'Switzer', sans-serif;
-        font-size: 13px;
+        font-size: 15.5px;
         font-weight: 500;
-        letter-spacing: 4.4px;
+        letter-spacing: 4.8px;
+        text-transform: uppercase;
         fill: var(--muted);
       }
       .portrait .star {
-        fill: var(--accent-ink);
+        fill: var(--burgundy);
       }
-      .halo {
+      .disc {
         position: absolute;
-        width: 269px;
-        height: 269px;
+        width: 78%;
+        height: 78%;
         border-radius: 50%;
-        background: var(--bg);
+        background: var(--ivory);
       }
       .photo {
         position: relative;
-        width: 253px;
-        height: 253px;
+        width: 73.3%;
+        height: 73.3%;
         border-radius: 50%;
         object-fit: cover;
         object-position: 50% 30%;
         box-shadow: 0 14px 32px rgb(27 34 54 / 0.18);
       }
 
-      .copy {
-        display: flex;
-        flex-direction: column;
-      }
       .hi {
+        margin-top: 14px;
         font-family: 'Gambetta', serif;
         font-style: italic;
-        font-size: 34px;
+        font-size: 30px;
         color: var(--muted);
       }
       h1 {
-        margin-top: 4px;
+        margin-top: 2px;
         font-family: 'Gambetta', serif;
-        font-size: 112px;
+        font-size: 100px;
         font-weight: 600;
-        line-height: 0.92;
+        line-height: 0.95;
         letter-spacing: -0.02em;
       }
-      .meta {
-        margin-top: 40px;
-        padding-top: 24px;
-        border-top: 1px solid var(--line);
-        display: flex;
-        justify-content: space-between;
-        gap: 40px;
-        font-size: 21px;
+      .credential {
+        margin-top: 18px;
+        font-size: 22px;
         color: var(--muted);
       }
-      .meta b {
+      .credential span {
+        margin: 0 12px;
+      }
+
+      .band {
+        height: 64px;
+        background: var(--navy);
+        color: var(--ivory);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
         font-weight: 500;
-        color: var(--text);
+        letter-spacing: 0.04em;
       }
     </style>
   </head>
   <body>
-    <div class="card">
+    <main class="hero">
       <div class="portrait">
         <svg viewBox="0 0 300 300" aria-hidden="true">
           <circle
@@ -155,30 +159,57 @@
             opacity="0.55"
           />
         </svg>
-        <svg viewBox="0 0 300 300" aria-hidden="true" style="transform: rotate(42deg)">
-          <defs><path id="ring" d="M150,150 m-124,0 a124,124 0 1,1 248,0 a124,124 0 1,1 -248,0" /></defs>
-          <text>
-            <textPath href="#ring" textLength="779" lengthAdjust="spacing">
-              AI SOLUTIONS
-              <tspan class="star">✦</tspan>
-              STRATEGY
-              <tspan class="star">✦</tspan>
-              PRODUCT
-              <tspan class="star">✦</tspan>
-              CONSULTING
-              <tspan class="star">✦</tspan>
-            </textPath>
-          </text>
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <defs><path id="ring" /></defs>
+          <text id="words"></text>
         </svg>
-        <div class="halo"></div>
+        <div class="disc"></div>
         <img class="photo" src="../public/headshot.jpg" alt="" />
       </div>
+      <p class="hi">Hi, I’m</p>
+      <h1>Julia Kantzer</h1>
+      <p class="credential">Vanderbilt B.S. CS + B.A. Applied Math ’27<span>·</span>M.S. Business &amp; Tech ’28</p>
+    </main>
+    <footer class="band">juliakantzer.com</footer>
 
-      <div class="copy">
-        <p class="hi">Hi, I’m</p>
-        <h1>Julia<br />Kantzer</h1>
-        <p class="meta"><span>AI solutions · Strategy · Consulting</span><b>juliakantzer.com</b></p>
-      </div>
-    </div>
+    <script>
+      // Same layout as the site's ring: equal gaps between words, a star centered in each
+      // gap, and the first word centered at the top.
+      const WORDS = ['AI Solutions', 'Strategy', 'Product', 'Consulting']
+      const R = 124
+      const C = 2 * Math.PI * R
+      const half = `a${R},${R} 0 1,1 ${R * 2},0 a${R},${R} 0 1,1 -${R * 2},0`
+      document.getElementById('ring').setAttribute('d', `M150,150 m-${R},0 ${half} ${half}`)
+      const offset = (turn) => C * (0.5 + ((0.75 + turn) % 1))
+      const NS = 'http://www.w3.org/2000/svg'
+      const text = document.getElementById('words')
+      const make = (content, cls) => {
+        const tp = document.createElementNS(NS, 'textPath')
+        tp.setAttribute('href', '#ring')
+        tp.setAttribute('text-anchor', 'middle')
+        if (cls) tp.setAttribute('class', cls)
+        tp.textContent = content
+        text.appendChild(tp)
+        return tp
+      }
+      document.fonts.load('500 15.5px Switzer').then(() => {
+        const words = WORDS.map((w) => make(w))
+        const stars = WORDS.map(() => make('✦', 'star'))
+        const lengths = words.map((el) => el.getComputedTextLength())
+        const gap = (C - lengths.reduce((a, b) => a + b, 0)) / lengths.length
+        let start = 0
+        const at = []
+        lengths.forEach((len) => {
+          at.push([start + len / 2, start + len + gap / 2])
+          start += len + gap
+        })
+        const turn = (x) => ((((x - at[0][0]) / C) % 1) + 1) % 1
+        at.forEach(([w, s], i) => {
+          words[i].setAttribute('startOffset', offset(turn(w)))
+          stars[i].setAttribute('startOffset', offset(turn(s)))
+        })
+        document.body.dataset.ready = 'true'
+      })
+    </script>
   </body>
 </html>

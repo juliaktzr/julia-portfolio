@@ -13,6 +13,8 @@ try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } })
   await page.goto(pathToFileURL(source).href)
   await page.evaluate(() => document.fonts.ready)
+  // The ring words are placed by a script once the fonts have loaded.
+  await page.waitForSelector('body[data-ready]')
   await page.screenshot({ path: target, clip: { x: 0, y: 0, width: 1200, height: 630 } })
   console.log(`Wrote ${target}`)
 } finally {
