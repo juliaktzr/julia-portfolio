@@ -736,7 +736,7 @@ export const footer = {
 export const notFound = {
   title: 'This page doesn’t exist.',
   label: '404',
-  body: 'Here’s somewhere that does.',
+  body: 'Try one of these instead.',
   home: 'Back home',
   links: [
     { label: 'Pegasystems case study', href: '/work/pega' },
