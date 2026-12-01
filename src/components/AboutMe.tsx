@@ -106,7 +106,7 @@ function PhotoButton({
     <button
       type="button"
       onClick={() => onOpen(ph)}
-      className={`group block overflow-hidden rounded-xl ${className}`}
+      className={`group relative block overflow-hidden rounded-xl ${className}`}
     >
       <img
         src={ph.src}
