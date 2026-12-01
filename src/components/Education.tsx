@@ -42,16 +42,15 @@ export function Education() {
         ))}
       </dl>
 
+      {/* Study abroad on one row, in the same three columns as the coursework above. */}
       <div className="mt-10 grid gap-6 border-t border-text/15 pt-8 sm:grid-cols-3">
         <div>
-          <p className="text-[0.8125rem] uppercase tracking-[0.12em] text-muted">
-            {education.abroad.label} · {education.abroad.period} ·{' '}
-            <span className="whitespace-nowrap">{education.abroad.location}</span>
+          <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.12em]">{education.abroad.label}</p>
+          <p className="mt-2 text-muted">
+            {education.abroad.period} · <span className="whitespace-nowrap">{education.abroad.location}</span>
           </p>
-          <h3 className="mt-2 font-display text-[1.375rem] font-semibold leading-snug">
-            {education.abroad.school}
-          </h3>
         </div>
+        <h3 className="font-display text-[1.375rem] font-semibold leading-snug">{education.abroad.school}</h3>
         <div>
           <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.12em]">
             {education.abroad.coursesLabel}
