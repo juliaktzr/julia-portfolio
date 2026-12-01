@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "og": "node scripts/og-image.mjs",
-    "map": "node scripts/europe-map.mjs"
+    "map": "node scripts/europe-map.mjs",
+    "clients": "node scripts/client-screenshots.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
