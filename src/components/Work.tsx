@@ -57,7 +57,7 @@ function FeaturedCard({ work: w }: { work: FeaturedWork }) {
               href={w.external.href}
               target="_blank"
               rel="noreferrer"
-              className="relative z-10 underline-offset-4 hover:underline"
+              className="relative z-10 underline-offset-4 before:absolute before:-inset-x-2 before:-inset-y-3 before:content-[''] hover:underline"
             >
               {w.external.label} <span aria-hidden="true">↗</span>
               <span className="sr-only"> {w.name} (opens in a new tab)</span>

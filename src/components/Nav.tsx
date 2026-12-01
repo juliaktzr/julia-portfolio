@@ -53,7 +53,7 @@ export function Nav() {
         Skip to content
       </a>
       <div className="relative mx-auto flex h-14 max-w-content items-center justify-between px-4 sm:px-6">
-        <a href="/" aria-label={site.name} className="font-display text-xl font-semibold tracking-tight">
+        <a href="/" aria-label={site.name} className="flex h-11 min-w-11 items-center font-display text-xl font-semibold tracking-tight">
           JK<span className="text-accent">.</span>
         </a>
         <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
