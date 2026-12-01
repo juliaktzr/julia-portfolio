@@ -106,17 +106,17 @@ function PhotoButton({
     <button
       type="button"
       onClick={() => onOpen(ph)}
-      aria-label={`${ph.alt}. Open ${ph.place} photos`}
       className={`group block overflow-hidden rounded-xl ${className}`}
     >
       <img
         src={ph.src}
-        alt=""
+        alt={ph.alt}
         width={ph.width}
         height={ph.height}
         loading="lazy"
         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       />
+      <span className="sr-only">. Open {ph.place} photos</span>
     </button>
   )
 }
