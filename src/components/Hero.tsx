@@ -82,9 +82,10 @@ export function Hero() {
           </span>
         ))}
       </m.p>
-      <m.p {...enter(3)} className="mt-3 max-w-[44rem] text-lg leading-relaxed">
-        {hero.intro}
-      </m.p>
+      <m.div {...enter(3)} className="mt-3 max-w-[44rem]">
+        <p className="text-lg leading-relaxed">{hero.intro}</p>
+        <p className="mt-1 text-balance text-[0.9375rem] leading-relaxed text-muted">{hero.looking}</p>
+      </m.div>
 
       <m.div {...enter(4)} className="print-hidden mt-6 flex flex-wrap items-center justify-center gap-3">
         {hero.buttons.map((b) => (
@@ -219,7 +220,7 @@ function Portrait() {
   const intro = (props: object) => (reduce ? {} : props)
   const { refs, layout } = useRingLayout()
   return (
-    <div className="hero-portrait group relative flex aspect-square w-full max-w-[218px] shrink-0 lg:max-w-[clamp(200px,calc(100svh-500px),300px)] items-center justify-center overflow-hidden rounded-full print:hidden">
+    <div className="hero-portrait group relative flex aspect-square w-full max-w-[218px] shrink-0 lg:max-w-[clamp(180px,calc(100svh-526px),300px)] items-center justify-center overflow-hidden rounded-full print:hidden">
       {!reduce && (
         <svg className="absolute inset-0 -rotate-90" viewBox={`0 0 ${RING} ${RING}`} aria-hidden="true">
           <m.circle

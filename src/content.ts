@@ -21,8 +21,9 @@ export const site = {
 export const hero = {
   greeting: 'Hi, I’m',
   /** Shown on one line, or one part per line on phones. */
-  credential: ['Vanderbilt B.S. CS + Applied Math ’27', 'Vanderbilt M.S. Business & Tech ’28'],
+  credential: ['Vanderbilt B.S. CS + B.A. Applied Math ’27', 'M.S. Business & Tech ’28'],
   intro: 'Building AI tools at Pegasystems.',
+  looking: 'Looking for summer 2027 internships and 2028 full-time roles.',
   /** Words on the ring that circles the headshot. Nothing here repeats the credential line. */
   ring: ['AI Solutions', 'Strategy', 'Product', 'Consulting'],
   buttons: [
