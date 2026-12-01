@@ -105,13 +105,17 @@ export const featuredWork: FeaturedWork[] = [
   },
 ]
 
-/** Compact cards under the featured work. */
+/**
+ * Compact cards under the featured work. One image shows on its own; two show
+ * overlapping, the first in front.
+ */
 export type SideProject = {
+  label?: string
   name: string
   line: string
   decision: string
-  link: { label: string; href: string }
-  image: { src: string; alt: string; width: number; height: number }
+  links: { label: string; href: string }[]
+  images: { src: string; alt: string; width: number; height: number }[]
 }
 
 export const sideProjects = {
@@ -121,25 +125,44 @@ export const sideProjects = {
       name: 'Networking Dashboard',
       line: 'A personal CRM that tells you who to reach out to today.',
       decision: 'Each contact’s stage comes from the activity log, so it never goes stale.',
-      link: { label: 'Try the demo', href: 'https://networking-dashboard-tan.vercel.app/?demo' },
-      image: {
-        src: '/work/networking-dashboard.webp',
-        alt: 'The Networking Dashboard on a phone in demo mode, showing 17 actions due and an action queue of overdue thank-yous and calls to log, with made-up contacts',
-        width: 780,
-        height: 1200,
-      },
+      links: [{ label: 'Try the demo', href: 'https://networking-dashboard-tan.vercel.app/?demo' }],
+      images: [
+        {
+          src: '/work/networking-dashboard.webp',
+          alt: 'The Networking Dashboard on a phone in demo mode, showing 17 actions due and an action queue of overdue thank-yous and calls to log, with made-up contacts',
+          width: 780,
+          height: 1200,
+        },
+      ],
     },
     {
       name: 'Applied',
       line: 'A job tracker that fills itself in.',
       decision: 'No account and no server, so job data never leaves the browser.',
-      link: { label: 'Source', href: 'https://github.com/juliaktzr/applied-tracker' },
-      image: {
-        src: '/work/applied-popup.webp',
-        alt: 'The Applied popup showing counts for applied, interviews, offers, and rejections above a list of tracked jobs, with job details blurred',
-        width: 782,
-        height: 1200,
-      },
+      links: [{ label: 'Source', href: 'https://github.com/juliaktzr/applied-tracker' }],
+      images: [
+        {
+          src: '/work/applied-popup.webp',
+          alt: 'The Applied popup showing counts for applied, interviews, offers, and rejections above a list of tracked jobs, with job details blurred',
+          width: 782,
+          height: 1200,
+        },
+      ],
+    },
+    {
+      label: 'Client work · 2026',
+      name: 'Portfolio sites for two clients',
+      line: 'Personal websites for two Vanderbilt students recruiting in finance and HR.',
+      decision:
+        'I met with each client to learn the roles they’re targeting, then designed each site around what those recruiters look for.',
+      links: [
+        { label: 'averyzenz.com', href: 'https://www.averyzenz.com' },
+        { label: 'jordynacambeiro.com', href: 'https://www.jordynacambeiro.com' },
+      ],
+      images: [
+        { src: '/work/client-avery.webp', alt: 'Homepage of Avery Zenz’s portfolio site', width: 1200, height: 750 },
+        { src: '/work/client-jordyn.webp', alt: 'Homepage of Jordyn Cambeiro’s portfolio site', width: 1200, height: 750 },
+      ],
     },
   ] as SideProject[],
 }

@@ -348,6 +348,10 @@
     gap: 0.4rem 2rem !important;
   }
 
+  #work .lg\:grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
   #work article {
     display: block !important;
     border-radius: 0 !important;
@@ -417,6 +421,10 @@
     grid-template-columns: 19rem 1fr !important;
     column-gap: 1.5rem !important;
     row-gap: 0 !important;
+  }
+
+  #experience li > div {
+    grid-column: auto !important;
   }
 
   #experience li:last-child {

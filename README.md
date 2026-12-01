@@ -14,6 +14,7 @@ npm run preview    # serve the production build locally
 npm run lint       # oxlint
 npm run og         # re-render public/og-image.png
 npm run map        # rebuild the travel map's Europe basemap
+npm run clients    # re-capture the client site screenshots in public/work/
 ```
 
 ## Pages
@@ -21,7 +22,7 @@ npm run map        # rebuild the travel map's Europe basemap
 **Homepage** (`/`), in order:
 
 - **Hero:** name, credential line, a short intro, the headshot inside a ring of words, and two buttons.
-- **Selected work:** two featured cards that open the case studies, then smaller projects with screenshots and outside links.
+- **Selected work:** two featured cards that open the case studies, then three smaller projects (including client work) with screenshots and outside links.
 - **Education:** a full-width campus photo, then degrees and coursework, including the semester abroad.
 - **Experience:** roles in resume order.
 - **About:** languages, leadership, interests, a travel map of the semester abroad, and photos that open in a viewer.
