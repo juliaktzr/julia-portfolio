@@ -6,19 +6,13 @@
     <!--
       Source for public/og-image.png. Render it with `npm run og`. Fonts load from public/fonts.
       Mirrors the homepage hero: ivory background, the headshot in its ring of words, the
-      greeting, name, and credential line, then a navy band like the one under the hero.
+      name and credential line, then a navy band like the one under the hero.
     -->
     <style>
       @font-face {
         font-family: 'Gambetta';
         src: url('../public/fonts/gambetta-600.woff2') format('woff2');
         font-weight: 600;
-      }
-      @font-face {
-        font-family: 'Gambetta';
-        src: url('../public/fonts/gambetta-400-italic.woff2') format('woff2');
-        font-weight: 400;
-        font-style: italic;
       }
       @font-face {
         font-family: 'Switzer';
@@ -106,15 +100,8 @@
         box-shadow: 0 14px 32px rgb(27 34 54 / 0.18);
       }
 
-      .hi {
-        margin-top: 14px;
-        font-family: 'Gambetta', serif;
-        font-style: italic;
-        font-size: 30px;
-        color: var(--muted);
-      }
       h1 {
-        margin-top: 2px;
+        margin-top: 28px;
         font-family: 'Gambetta', serif;
         font-size: 100px;
         font-weight: 600;
@@ -166,7 +153,6 @@
         <div class="disc"></div>
         <img class="photo" src="../public/headshot.jpg" alt="" />
       </div>
-      <p class="hi">Hi, I’m</p>
       <h1>Julia Kantzer</h1>
       <p class="credential">Vanderbilt B.S. CS + B.A. Applied Math ’27<span>·</span>M.S. Business &amp; Tech ’28</p>
     </main>
