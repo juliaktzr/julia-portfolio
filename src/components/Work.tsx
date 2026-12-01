@@ -71,15 +71,15 @@ function FeaturedCard({ work: w }: { work: FeaturedWork }) {
 
 function SmallCard({ project: p }: { project: SideProject }) {
   return (
-    <article className="flex flex-col gap-5 lg:flex-row lg:gap-6">
-      <div className="flex shrink-0 items-center justify-center rounded-xl bg-blush p-4 lg:w-[252px]">
+    <article className="flex flex-row items-start gap-4 sm:flex-col sm:items-stretch sm:gap-5 lg:flex-row lg:gap-6">
+      <div className="flex shrink-0 items-center justify-center rounded-xl bg-blush p-2 sm:p-4 lg:w-[252px]">
         <img
           src={p.image.src}
           alt={p.image.alt}
           width={p.image.width}
           height={p.image.height}
           loading="lazy"
-          className="h-auto w-[220px] rounded-xl shadow-[0_8px_20px_rgb(27_34_54/0.25)]"
+          className="h-auto w-[120px] rounded-lg shadow-[0_8px_20px_rgb(27_34_54/0.25)] sm:w-[220px] sm:rounded-xl"
         />
       </div>
       <div className="flex min-w-0 flex-col py-1">
