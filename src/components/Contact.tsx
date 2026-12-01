@@ -8,6 +8,7 @@ export function Contact() {
       title={contact.title}
       intro={contact.body}
       tone="burgundy"
+      className="print-hidden"
       backdrop={
         <div aria-hidden="true" className="print-hidden absolute inset-0">
           <img

@@ -163,9 +163,16 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Print: one clean light document. Hide chrome and decoration, expand
-   everything, show link targets, tighten spacing.
+   Print. Every page prints light, without chrome, motion, or link URLs.
+   The homepage prints as a one-page summary: name, credential, contact line,
+   Selected work as text, Education, Experience, Leadership, and Languages.
+   Components mark screen-only parts with .print-hidden and print-only parts
+   with .print-only.
 --------------------------------------------------------------------------- */
+.print-only {
+  display: none;
+}
+
 @media print {
   :root,
   .tone-blush,
@@ -177,23 +184,28 @@
     --muted: #444a5c;
     --accent: #7a2e3a;
     --accent-ink: #7a2e3a;
-    --line: rgb(0 0 0 / 0.2);
-    background: #fff !important;
+    --line: rgb(0 0 0 / 0.18);
     color: var(--text) !important;
   }
 
   @page {
     size: letter;
-    margin: 10mm 12mm;
+    margin: 11mm 13mm;
   }
 
   html {
     font-size: 9px;
   }
 
-  body {
-    background: #fff !important;
-    color: var(--text) !important;
+  /* No colored bands, tints, or shadows on paper. */
+  *,
+  *::before,
+  *::after {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
   }
 
   /* Anything that animates in must be visible on paper. */
@@ -202,15 +214,19 @@
     transform: none !important;
     animation: none !important;
     transition: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
   }
 
   .print-hidden,
   header,
   footer,
+  nav,
+  button,
   [data-decorative] {
     display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
   }
 
   .max-w-content {
@@ -218,44 +234,261 @@
   }
 
   section {
-    padding-top: 0.6rem !important;
-    padding-bottom: 0.6rem !important;
+    padding-top: 1.4rem !important;
+    padding-bottom: 0 !important;
+    border: 0 !important;
     scroll-margin: 0 !important;
   }
 
-  section > div > .mt-8,
-  section > div > div.mt-8 {
+  section > div {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  section > div > .mt-8 {
     margin-top: 0.6rem !important;
   }
 
   h1 {
-    font-size: 2.4rem !important;
+    font-size: 3rem !important;
   }
 
   h2 {
-    font-size: 1.3rem !important;
+    font-size: 1.55rem !important;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.2rem;
   }
 
-  h3 {
-    font-size: 1rem !important;
+  h3,
+  h4 {
+    font-size: 1.2rem !important;
   }
 
   p,
-  li {
-    line-height: 1.35 !important;
+  li,
+  dd {
+    line-height: 1.4 !important;
+  }
+
+  /* Keep headings with what follows, and keep each item whole. */
+  h1,
+  h2,
+  h3,
+  h4,
+  dt {
+    break-after: avoid;
   }
 
   article,
   li,
-  figure {
+  figure,
+  dl > div {
     break-inside: avoid;
   }
 
-  a[href^='http']::after,
-  a[href^='mailto:']::after {
-    content: ' (' attr(href) ')';
-    font-size: 0.85em;
-    color: var(--muted);
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  a::after {
+    content: none !important;
+  }
+
+  /* ------------------------------------------------------------- homepage */
+  main:has(> #work) img,
+  main:has(> #work) svg,
+  main:has(> #work) picture,
+  main:has(> #work) figure {
+    display: none !important;
+  }
+
+  /* Text sizes in the summary: compact, but at least 9px. */
+  main:has(> #work) :is(p, li, dd, dt, .text-lg, .text-sm, .text-\[1\.0625rem\]) {
+    font-size: 1rem !important;
+  }
+
+  main:has(> #work) :is(.mt-14, .mt-12, .mt-10) {
+    margin-top: 0.8rem !important;
+  }
+
+  main:has(> #work) :is(.pt-8, .py-6, .py-5) {
+    padding-top: 0.4rem !important;
+  }
+
+  main:has(> #work) :is(.py-6, .py-5) {
+    padding-bottom: 0.4rem !important;
+  }
+
+  main:has(> #work) .mt-4 {
+    margin-top: 0.3rem !important;
+  }
+
+  /* Small uppercase labels: less tracking so dates fit on one line. */
+  main:has(> #work) .uppercase {
+    letter-spacing: 0.06em !important;
+  }
+
+  /* Hero: name, credential, contact line. */
+  main > section:first-child {
+    padding: 0 !important;
+  }
+
+  main > section:first-child h1 {
+    margin-top: 0 !important;
+  }
+
+  main > section:first-child p {
+    margin-top: 0.25rem !important;
+  }
+
+  /* Selected work: two columns of text. */
+  #work :is(.grid) {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.4rem 2rem !important;
+  }
+
+  #work article {
+    display: block !important;
+    border-radius: 0 !important;
+  }
+
+  #work article > div {
+    padding: 0 !important;
+  }
+
+  #work article :is(.mt-3, .mt-2) {
+    margin-top: 0.15rem !important;
+  }
+
+  #work h3.mt-14 {
+    margin-top: 0.6rem !important;
+  }
+
+  #work .mt-6 {
+    margin-top: 0.3rem !important;
+  }
+
+  #work .text-\[0\.8125rem\] {
+    font-size: 0.85rem !important;
+  }
+
+  /* Education: the two degrees side by side, no connecting arrow. */
+  #education ol {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2rem !important;
+  }
+
+  #education ol > li[aria-hidden] {
+    display: none !important;
+  }
+
+  #education :is(h3, .mt-2, .mt-3) {
+    margin-top: 0.15rem !important;
+  }
+
+  #education :is(.text-\[1\.75rem\], .text-\[1\.375rem\], .text-xl) {
+    font-size: 1.2rem !important;
+  }
+
+  #education :is(dl, .mt-10) {
+    margin-top: 0.5rem !important;
+    gap: 2rem !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  #education dd,
+  #education ul li {
+    display: inline;
+  }
+
+  #education dd + dd::before,
+  #education ul li + li::before {
+    content: ' · ' !important;
+  }
+
+
+  /* Experience: org and dates on the left, role and summary on the right. */
+  #experience ul {
+    border-top: 0 !important;
+  }
+
+  #experience li {
+    grid-template-columns: 19rem 1fr !important;
+    column-gap: 1.5rem !important;
+    row-gap: 0 !important;
+  }
+
+  #experience li:last-child {
+    border-bottom: 0 !important;
+  }
+
+  #experience h3 [aria-hidden] {
+    display: none !important;
+  }
+
+  #experience li :is(.mt-1) {
+    margin-top: 0.1rem !important;
+  }
+
+  #experience .text-\[0\.8125rem\] {
+    font-size: 0.85rem !important;
+  }
+
+  /* About: Leadership and Languages only, each styled as a section. */
+  #about-title {
+    display: none !important;
+  }
+
+  #about > div > .mt-8 {
+    margin-top: 0 !important;
+  }
+
+  #about h3 {
+    font-size: 1.55rem !important;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.2rem;
+  }
+
+  #about h3 + ul {
+    margin-top: 0 !important;
+    border-top: 0 !important;
+  }
+
+  /* Leadership: three across. */
+  #about h3 + ul:not(.sm\:grid-cols-3) {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  #about h3 + ul:not(.sm\:grid-cols-3) li {
+    border: 0 !important;
+  }
+
+  #about ul.sm\:grid-cols-3 {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 0 2.5rem !important;
+    border-bottom: 0 !important;
+  }
+
+  #about ul.sm\:grid-cols-3 li {
+    display: flex !important;
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+
+  #about ul.sm\:grid-cols-3 p {
+    margin: 0 !important;
+  }
+
+  #about :is(.text-\[1\.75rem\], .text-\[1\.375rem\]) {
+    font-size: 1.2rem !important;
+  }
+
+  #about .mt-2 {
+    margin-top: 0.15rem !important;
   }
 }
 

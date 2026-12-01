@@ -28,7 +28,7 @@ export function Work() {
 function FeaturedCard({ work: w }: { work: FeaturedWork }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-xl bg-surface transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_18px_40px_rgb(0_0_0/0.3)] motion-reduce:transform-none motion-reduce:transition-none">
-      <div className="aspect-[16/10] overflow-hidden">
+      <div className="print-hidden aspect-[16/10] overflow-hidden">
         <img
           src={w.image.src}
           alt={w.image.alt}
@@ -48,7 +48,7 @@ function FeaturedCard({ work: w }: { work: FeaturedWork }) {
         </h3>
         <p className="mt-3">{w.proof}</p>
         <p className="mt-2 text-sm text-muted">{w.tools.join(' · ')}</p>
-        <p className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-6 font-medium text-accent-ink">
+        <p className="print-hidden mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-6 font-medium text-accent-ink">
           <span>
             Read case study <span aria-hidden="true">→</span>
           </span>
@@ -72,7 +72,7 @@ function FeaturedCard({ work: w }: { work: FeaturedWork }) {
 function SmallCard({ project: p }: { project: SideProject }) {
   return (
     <article className="flex flex-row items-start gap-4 sm:flex-col sm:items-stretch sm:gap-5 lg:flex-row lg:gap-6">
-      <div className="flex shrink-0 items-center justify-center rounded-xl bg-blush p-2 sm:p-4 lg:w-[252px]">
+      <div className="print-hidden flex shrink-0 items-center justify-center rounded-xl bg-blush p-2 sm:p-4 lg:w-[252px]">
         <img
           src={p.image.src}
           alt={p.image.alt}
@@ -90,7 +90,7 @@ function SmallCard({ project: p }: { project: SideProject }) {
           href={p.link.href}
           target="_blank"
           rel="noreferrer"
-          className="mt-auto pt-4 font-medium text-accent-ink underline-offset-4 hover:underline"
+          className="print-hidden mt-auto pt-4 font-medium text-accent-ink underline-offset-4 hover:underline"
         >
           {p.link.label} <span aria-hidden="true">↗</span>
           <span className="sr-only"> {p.name} (opens in a new tab)</span>

@@ -1,6 +1,6 @@
 import { m, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { hero, site } from '../content'
+import { contact, hero, site } from '../content'
 import { buttonStyles } from './buttonStyles'
 
 const RING = 300
@@ -60,7 +60,7 @@ export function Hero() {
     >
       <Portrait />
 
-      <m.p {...enter(0)} className="mt-3 font-display text-2xl italic text-muted">
+      <m.p {...enter(0)} className="print-hidden mt-3 font-display text-2xl italic text-muted">
         {hero.greeting}
       </m.p>
       <m.h1
@@ -82,7 +82,11 @@ export function Hero() {
           </span>
         ))}
       </m.p>
-      <m.div {...enter(3)} className="mt-3 max-w-[44rem]">
+      {/* Printed instead of the buttons and icons below. */}
+      <p className="print-only mt-1 text-muted">
+        {[...contact.links.map((l) => l.value), site.domain].join('  ·  ')}
+      </p>
+      <m.div {...enter(3)} className="print-hidden mt-3 max-w-[44rem]">
         <p className="text-lg leading-relaxed">{hero.intro}</p>
         <p className="mt-1 text-balance text-[0.9375rem] leading-relaxed text-muted">{hero.looking}</p>
       </m.div>

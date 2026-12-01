@@ -16,6 +16,7 @@ export const site = {
   resumeFilename: 'JuliaKantzerResume.pdf', // name the browser saves the download as
   headshot: '/headshot.jpg',
   headshotAlt: 'Julia Kantzer smiling, wearing a dark blazer',
+  domain: 'juliakantzer.com',
 }
 
 export const hero = {

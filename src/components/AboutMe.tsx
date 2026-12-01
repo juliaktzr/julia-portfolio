@@ -20,8 +20,8 @@ export function AboutMe() {
   return (
     <Section id={about.id} title={about.title} className="border-t border-line">
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-7">
-          <h3 className="font-display text-2xl font-semibold">{about.languages.title}</h3>
+        <div className="lg:col-span-7 print:flex print:flex-col">
+          <h3 className="font-display text-2xl font-semibold print:mt-4">{about.languages.title}</h3>
           <ul className="mt-4 grid gap-3 border-y border-line py-6 sm:grid-cols-3 sm:gap-4">
             {about.languages.items.map((l) => (
               <li key={l.name} className="flex items-baseline justify-between gap-4 sm:block">
@@ -31,8 +31,8 @@ export function AboutMe() {
             ))}
           </ul>
 
-          <h3 className="mt-14 font-display text-2xl font-semibold">{leadership.title}</h3>
-          <ul className="mt-4 border-t border-line">
+          <h3 className="mt-14 font-display text-2xl font-semibold print:-order-1 print:mt-0">{leadership.title}</h3>
+          <ul className="mt-4 border-t border-line print:-order-1">
             {leadership.items.map((item) => (
               <li key={item.org} className="border-b border-line py-6">
                 <p className="font-display text-[1.375rem] font-semibold leading-snug">{item.org}</p>
@@ -47,7 +47,7 @@ export function AboutMe() {
             ))}
           </ul>
 
-          <div className="mt-10">
+          <div className="print-hidden mt-10">
             <p className="text-[0.8125rem] uppercase tracking-[0.1em] text-muted">{about.interests.label}</p>
             <p className="mt-2 font-display text-[1.5rem] italic leading-snug">
               {about.interests.items.map((item, i) => (
@@ -68,7 +68,7 @@ export function AboutMe() {
           </div>
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="print-hidden lg:col-span-5">
           <Suspense fallback={<div className="print-hidden aspect-[10/7] rounded-xl bg-surface" />}>
             <TravelMap active={active} onActive={setActive} onOpen={setGallery} />
           </Suspense>
