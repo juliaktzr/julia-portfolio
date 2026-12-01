@@ -82,9 +82,9 @@ export const featuredWork: FeaturedWork[] = [
       // Crop toward the podium and slide, not the TV and webcam at the top.
       position: 'center 70%',
     },
-    meta: 'Pegasystems · Technology Architect Consulting Intern · 2026',
+    meta: 'Pegasystems · Tech Architect Intern · 2026',
     title: 'An AI-guided infrastructure sizing tool',
-    proof: '~40 hours to under 40 minutes · within 5% of the legacy model',
+    proof: '~40 hrs → under 40 min · within 5% of legacy',
     tools: ['Python', 'React', 'Claude Code', 'MCP'],
   },
   {
